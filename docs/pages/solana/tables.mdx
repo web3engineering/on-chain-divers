@@ -2,64 +2,70 @@
 
 Solana tables and views covering DEX swaps, pools, liquidity and limit-order events, launches, migrations, funding, quote prices, supply and token statistics.
 
-*Last updated: 2026-11-23 11:09 UTC*
+*Last updated: 2026-12-13 23:41 UTC*
 
 import { ClickHouseSqlExample } from '../../components/ClickHouseSqlExample'
 
-## Tables and views (50)
+## Tables and views (56)
 
 | Table | Rows | Size |
 |-------|------|------|
-| [indexer3_sol_fundings](#indexer3_sol_fundings) | 406,542,009 | — |
-| [indexer3_sol_top_ups](#indexer3_sol_top_ups) | 780,169,098 | — |
-| [indexer3_token_transfers](#indexer3_token_transfers) | 992,547,644 | — |
-| [jito_tips](#jito_tips) | 100,672,920 | 7.49 GB |
+| [indexer3_sol_fundings](#indexer3_sol_fundings) | 466,744,722 | — |
+| [indexer3_sol_top_ups](#indexer3_sol_top_ups) | 928,619,974 | — |
+| [indexer3_token_transfers](#indexer3_token_transfers) | 1,100,586,410 | — |
+| [indexer3_tx_timestamps_shreds_reflow_ams](#indexer3_tx_timestamps_shreds_reflow_ams) | 0 | — |
+| [indexer3_tx_timestamps_shreds_reflow_fra](#indexer3_tx_timestamps_shreds_reflow_fra) | 213,035,097 | — |
+| [jito_tips](#jito_tips) | 110,525,249 | 8.27 GB |
 | [landing_services](#landing_services) | 148 | 6.9 KB |
 | [max_caps](#max_caps) | 9,353,726 | 438.8 MB |
-| [meteora_damm_v2_liquidity_events](#meteora_damm_v2_liquidity_events) | 3,024,613 | 604.1 MB |
-| [meteora_damm_v2_pools](#meteora_damm_v2_pools) | 387,001 | 149.0 MB |
-| [meteora_damm_v2_swaps](#meteora_damm_v2_swaps) | 491,335,132 | 138.34 GB |
-| [meteora_dlmm_limit_orders](#meteora_dlmm_limit_orders) | 782,131 | 88.3 MB |
-| [meteora_dlmm_liquidity_events](#meteora_dlmm_liquidity_events) | 55,515,552 | 7.84 GB |
-| [meteora_dlmm_pools](#meteora_dlmm_pools) | 13,003 | 4.8 MB |
-| [meteora_dynamic_bonding_config_creations](#meteora_dynamic_bonding_config_creations) | 98,157 | 33.5 MB |
-| [meteora_dynamic_bonding_creations](#meteora_dynamic_bonding_creations) | 295,700 | 140.0 MB |
-| [meteora_dynamic_bonding_damm_v2_migrations](#meteora_dynamic_bonding_damm_v2_migrations) | 225,138 | 200.7 MB |
+| [meteora_damm_v2_liquidity_events](#meteora_damm_v2_liquidity_events) | 3,406,361 | 693.6 MB |
+| [meteora_damm_v2_pools](#meteora_damm_v2_pools) | 450,995 | 174.8 MB |
+| [meteora_damm_v2_swaps](#meteora_damm_v2_swaps) | 568,238,289 | 159.65 GB |
+| [meteora_dlmm_limit_orders](#meteora_dlmm_limit_orders) | 7,364,123 | 527.3 MB |
+| [meteora_dlmm_liquidity_events](#meteora_dlmm_liquidity_events) | 66,583,712 | 9.35 GB |
+| [meteora_dlmm_pools](#meteora_dlmm_pools) | 14,914 | 5.6 MB |
+| [meteora_dynamic_bonding_config_creations](#meteora_dynamic_bonding_config_creations) | 116,871 | 39.9 MB |
+| [meteora_dynamic_bonding_creations](#meteora_dynamic_bonding_creations) | 335,780 | 162.0 MB |
+| [meteora_dynamic_bonding_damm_v2_migrations](#meteora_dynamic_bonding_damm_v2_migrations) | 257,844 | 229.8 MB |
 | [meteora_dynamic_bonding_migrations](#meteora_dynamic_bonding_migrations) | 760 | 734.0 KB |
-| [meteora_dynamic_bonding_swaps](#meteora_dynamic_bonding_swaps) | 149,282,555 | 39.81 GB |
+| [meteora_dynamic_bonding_swaps](#meteora_dynamic_bonding_swaps) | 144,061,377 | 37.99 GB |
 | [meteora_dynamic_bonding_swaps_enriched](#meteora_dynamic_bonding_swaps_enriched) | — | View |
-| [meteora_swaps](#meteora_swaps) | 135,260,425 | 62.34 GB |
-| [pfamm_migrations](#pfamm_migrations) | 198,195 | 48.8 MB |
-| [pumpfun_all_swaps](#pumpfun_all_swaps) | 2,793,152,198 | 386.83 GB |
+| [meteora_swaps](#meteora_swaps) | 129,178,262 | 53.52 GB |
+| [orca_whirlpool_liquidity_events](#orca_whirlpool_liquidity_events) | 2,569,547 | — |
+| [orca_whirlpool_pools](#orca_whirlpool_pools) | 1,500 | — |
+| [orca_whirlpool_swaps](#orca_whirlpool_swaps) | 26,620,868 | — |
+| [pfamm_migrations](#pfamm_migrations) | 211,950 | 52.4 MB |
+| [pumpfun_all_swaps](#pumpfun_all_swaps) | 2,867,311,464 | 399.93 GB |
 | [pumpfun_amm_admin_set_coin_creator](#pumpfun_amm_admin_set_coin_creator) | 815 | 154.2 KB |
-| [pumpfun_creator_fee_distributions](#pumpfun_creator_fee_distributions) | 4,506,092 | 665.5 MB |
-| [pumpfun_token_creation](#pumpfun_token_creation) | 20,195,365 | 5.84 GB |
-| [pumpfun_v2_swaps](#pumpfun_v2_swaps) | 2,814,403,073 | 418.70 GB |
+| [pumpfun_creator_fee_distributions](#pumpfun_creator_fee_distributions) | 5,558,791 | 793.6 MB |
+| [pumpfun_token_creation](#pumpfun_token_creation) | 21,058,893 | 6.21 GB |
+| [pumpfun_v2_swaps](#pumpfun_v2_swaps) | 3,181,608,711 | 475.27 GB |
 | [pumpfun_v2_swaps_enriched](#pumpfun_v2_swaps_enriched) | — | View |
-| [pumpswap_all_swaps](#pumpswap_all_swaps) | 5,891,859,434 | 2261.00 GB |
+| [pumpswap_all_swaps](#pumpswap_all_swaps) | 6,071,056,638 | 2359.98 GB |
 | [pumpswap_all_swaps_enriched](#pumpswap_all_swaps_enriched) | — | View |
-| [quote_closing_prices](#quote_closing_prices) | 138,094 | 116.7 MB |
-| [raydium_all_swaps](#raydium_all_swaps) | 45,870,609 | 16.83 GB |
-| [raydium_clmm_limit_orders](#raydium_clmm_limit_orders) | 78,731 | 11.2 MB |
-| [raydium_clmm_liquidity_events](#raydium_clmm_liquidity_events) | 2,438,011 | 510.8 MB |
-| [raydium_clmm_pools](#raydium_clmm_pools) | 10,215 | 5.1 MB |
-| [raydium_clmm_swaps](#raydium_clmm_swaps) | 257,861,826 | 88.53 GB |
-| [raydium_cpmm_swaps](#raydium_cpmm_swaps) | 49,492,393 | 14.66 GB |
-| [raydium_launchpad_cpmm_migrations](#raydium_launchpad_cpmm_migrations) | 8,607 | 7.6 MB |
-| [raydium_launchpad_migrations](#raydium_launchpad_migrations) | 65 | 334.5 KB |
-| [raydium_launchpad_swaps](#raydium_launchpad_swaps) | 38,801,322 | 10.12 GB |
+| [pumpswap_failed_swaps](#pumpswap_failed_swaps) | 54,999,066 | — |
+| [quote_closing_prices](#quote_closing_prices) | 224,283 | 149.6 MB |
+| [raydium_all_swaps](#raydium_all_swaps) | 35,537,506 | 11.84 GB |
+| [raydium_clmm_limit_orders](#raydium_clmm_limit_orders) | 1,113,523 | 100.6 MB |
+| [raydium_clmm_liquidity_events](#raydium_clmm_liquidity_events) | 2,974,777 | 612.3 MB |
+| [raydium_clmm_pools](#raydium_clmm_pools) | 10,622 | 5.5 MB |
+| [raydium_clmm_swaps](#raydium_clmm_swaps) | 317,636,756 | 104.38 GB |
+| [raydium_cpmm_swaps](#raydium_cpmm_swaps) | 44,582,775 | 13.14 GB |
+| [raydium_launchpad_cpmm_migrations](#raydium_launchpad_cpmm_migrations) | 8,730 | 7.7 MB |
+| [raydium_launchpad_migrations](#raydium_launchpad_migrations) | 57 | 297.9 KB |
+| [raydium_launchpad_swaps](#raydium_launchpad_swaps) | 39,277,930 | 10.38 GB |
 | [raydium_launchpad_swaps_enriched](#raydium_launchpad_swaps_enriched) | — | View |
-| [raydium_launchpad_token_creation](#raydium_launchpad_token_creation) | 303,463 | 156.2 MB |
-| [sol_first_top_ups](#sol_first_top_ups) | 1,861,530 | 721.8 MB |
-| [sol_top_ups](#sol_top_ups) | 220,769,032 | 108.98 GB |
-| [solana_blocks](#solana_blocks) | 217,905,957 | 11.50 GB |
+| [raydium_launchpad_token_creation](#raydium_launchpad_token_creation) | 323,863 | 170.3 MB |
+| [sol_first_top_ups](#sol_first_top_ups) | 2,426,870 | 952.5 MB |
+| [sol_top_ups](#sol_top_ups) | 220,678,194 | 107.32 GB |
+| [solana_blocks](#solana_blocks) | 226,181,206 | 12.01 GB |
 | [solana_quote_prices](#solana_quote_prices) | — | View |
 | [solana_token_stats](#solana_token_stats) | 1,968,192 | 130.3 MB |
 | [solana_token_stats_hours](#solana_token_stats_hours) | 716 | 18.0 KB |
 | [solana_token_stats_v](#solana_token_stats_v) | — | View |
 | [solana_token_supply](#solana_token_supply) | — | View |
-| [token_transfers](#token_transfers) | 279,978,942 | 39.47 GB |
-| [tx_timestamps](#tx_timestamps) | 761,702,058 | 66.58 GB |
+| [token_transfers](#token_transfers) | 192,246,059 | 27.75 GB |
+| [tx_timestamps](#tx_timestamps) | 704,710,000 | 61.59 GB |
 
 ---
 
@@ -70,9 +76,9 @@ One row per sender/receiver pair in a successful transaction where wallets lost 
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | Distributed |
-| **Rows** | 406,542,009 |
+| **Rows** | 466,744,722 |
 | **First Record** | 2026-07-31 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-13 |
 
 **Columns:**
 
@@ -102,14 +108,14 @@ One row per sender/receiver pair in a successful transaction where wallets lost 
 
 | Column | Value |
 |--------|-------|
-| `block_time` | `2026-11-23 03:09:43` |
-| `block_date_utc` | `2026-11-23` |
-| `slot` | `472,920,650` |
-| `tx_idx` | `66` |
-| `src_wallet` | `DjmXXC9m2Kkn7n9VZsqh4sdRVRcVrjeJ2uwfRAFyr1Ej` |
-| `dst_wallet` | `HZM3LBJfum243VvR82m8Bq8YZ1i9jgCn39wK8mtQv5GF` |
-| `src_decrease` | `6,011,734,582` |
-| `dst_increase` | `5,493,046,206` |
+| `block_time` | `2026-12-13 15:41:29` |
+| `block_date_utc` | `2026-12-13` |
+| `slot` | `481,195,841` |
+| `tx_idx` | `62` |
+| `src_wallet` | `4qiV4oqt7v8ENfBJt5j9LbFJD3Y5qs33E6MLLAgqM8rq` |
+| `dst_wallet` | `HSsDgeAi9MBvFbnSKZShaBERWYSzqCMgFRfWJP5octtm` |
+| `src_decrease` | `9,658,261,324` |
+| `dst_increase` | `9,648,251,324` |
 
 **Example Query:**
 
@@ -126,9 +132,9 @@ SOL balances going from zero to above zero, from the indexer3 server (UTC), with
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | Distributed |
-| **Rows** | 780,169,098 |
+| **Rows** | 928,619,974 |
 | **First Record** | 2026-08-19 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-13 |
 
 **Columns:**
 
@@ -160,18 +166,18 @@ SOL balances going from zero to above zero, from the indexer3 server (UTC), with
 
 **Latest Record Sample:**
 
-[View on Solscan](https://solscan.io/tx/26Eq1FTX2WVMiGgDD3h3nfQUoonG6kYhmPmYH66nRzpWzroSRBDkfqHWhdQ3GfSFM87wqrRXsDxrYWw3XUqtA562)
+[View on Solscan](https://solscan.io/tx/5sXJpaKABrNqPvinSrEj1M3Vg2E3KU4MrZdMpzbHnfdTtYgEEGY7944PGiAvCQ4Qutjo91KVznZjACzGXJrbNALn)
 
 | Column | Value |
 |--------|-------|
-| `block_time` | `2026-11-23 03:09:43` |
-| `block_date_utc` | `2026-11-23` |
-| `slot` | `472,920,650` |
-| `tx_idx` | `10` |
+| `block_time` | `2026-12-13 15:41:29` |
+| `block_date_utc` | `2026-12-13` |
+| `slot` | `481,195,841` |
+| `tx_idx` | `381` |
 | `failed` | `0` |
-| `provided_gas_fee` | `0` |
-| `provided_gas_limit` | `0` |
-| `fee` | `10,000` |
+| `provided_gas_fee` | `637,485` |
+| `provided_gas_limit` | `200,000` |
+| `fee` | `132,497` |
 
 **Example Query:**
 
@@ -188,9 +194,9 @@ SPL token transfers from the indexer3 server (UTC), with longer retention than t
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | Distributed |
-| **Rows** | 992,547,644 |
+| **Rows** | 1,100,586,410 |
 | **First Record** | 2026-07-31 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-13 |
 
 **Columns:**
 
@@ -221,14 +227,14 @@ SPL token transfers from the indexer3 server (UTC), with longer retention than t
 
 | Column | Value |
 |--------|-------|
-| `block_time` | `2026-11-23 03:09:45` |
-| `block_date_utc` | `2026-11-23` |
-| `slot` | `472,920,663` |
-| `tx_idx` | `61` |
-| `ix_idx` | `3` |
+| `block_time` | `2026-12-13 15:41:32` |
+| `block_date_utc` | `2026-12-13` |
+| `slot` | `481,195,855` |
+| `tx_idx` | `168` |
+| `ix_idx` | `2` |
 | `inner_ix_idx` | `-1` |
-| `mint` | `4pTYqn4byY5dUE85CDzGpNQuiXEHXJ3wrMjr2VyVjUok` |
-| `src_wallet` | `14JNbvLFSv11zeoiVPaQKFf5H9GxZARny7FooDzgeJfn` |
+| `mint` | `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v` |
+| `src_wallet` | `7ArqZVmzaxCs4n1nfcKrzwDvW9WibxVEmKG9WBqYKTjp` |
 
 **Example Query:**
 
@@ -238,15 +244,75 @@ SELECT * FROM default.indexer3_token_transfers LIMIT 10
 
 ---
 
+### indexer3_tx_timestamps_shreds_reflow_ams
+
+When each transaction reached our shred receiver in Amsterdam: one row per transaction, from the indexer3 server. Same layout as indexer3_tx_timestamps_shreds_reflow_fra; compare the two to see how arrival differs by location. Keeps 7 days. No signature column; join on slot and tx_idx. Filter by slot, and use GLOBAL IN when the filter is a subquery on another table.
+
+| Statistic | Value |
+|-----------|-------|
+| **Engine** | Distributed |
+| **Rows** | 0 |
+
+**Columns:**
+
+| Column | Type | Description |
+|--------|------|-------------|
+| `slot` | `UInt64` | Solana slot number |
+| `tx_idx` | `UInt32` | Transaction index within the block (same numbering as tx_timestamps and the swap tables) |
+| `ts` | `DateTime64(9, 'UTC')` | Kernel receive time (UTC, nanosecond precision) of the shred that completed the transaction's bytes, at the Amsterdam receiver |
+
+**Example Query:**
+
+<ClickHouseSqlExample database="solana">
+SELECT * FROM default.indexer3_tx_timestamps_shreds_reflow_ams LIMIT 10
+</ClickHouseSqlExample>
+
+---
+
+### indexer3_tx_timestamps_shreds_reflow_fra
+
+When each transaction reached our shred receiver in Frankfurt: one row per transaction, from the indexer3 server. ts is taken from the raw shreds, before any RPC node has replayed the block, so it shows the order and the gaps in which the leader sent transactions out; on BAM leaders the transactions of a slot arrive in bursts about 40 ms apart, one per auction. Keeps 7 days. No signature column; join on slot and tx_idx. Filter by slot, and use GLOBAL IN when the filter is a subquery on another table.
+
+| Statistic | Value |
+|-----------|-------|
+| **Engine** | Distributed |
+| **Rows** | 213,035,097 |
+| **First Record** | 2026-12-12 |
+| **Last Record** | 2026-12-13 |
+
+**Columns:**
+
+| Column | Type | Description |
+|--------|------|-------------|
+| `slot` | `UInt64` | Solana slot number |
+| `tx_idx` | `UInt32` | Transaction index within the block (same numbering as tx_timestamps and the swap tables) |
+| `ts` | `DateTime64(9, 'UTC')` | Kernel receive time (UTC, nanosecond precision) of the shred that completed the transaction's bytes, at the Frankfurt receiver |
+
+**Latest Record Sample:**
+
+| Column | Value |
+|--------|-------|
+| `slot` | `481,195,883` |
+| `tx_idx` | `340` |
+| `ts` | `2026-12-13 23:41:38` |
+
+**Example Query:**
+
+<ClickHouseSqlExample database="solana">
+SELECT * FROM default.indexer3_tx_timestamps_shreds_reflow_fra LIMIT 10
+</ClickHouseSqlExample>
+
+---
+
 ### jito_tips
 
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | MergeTree |
-| **Rows** | 100,672,920 |
-| **Size** | 7.49 GB |
-| **First Record** | 2026-11-09 |
-| **Last Record** | 2026-11-23 |
+| **Rows** | 110,525,249 |
+| **Size** | 8.27 GB |
+| **First Record** | 2026-11-29 |
+| **Last Record** | 2026-12-13 |
 | **Partition Key** | `block_date_utc` |
 | **Sorting Key** | `slot, tx_idx` |
 | **TTL** | `block_date_utc + toIntervalDay(14)` |
@@ -267,17 +333,17 @@ SELECT * FROM default.indexer3_token_transfers LIMIT 10
 
 **Latest Record Sample:**
 
-[View on Solscan](https://solscan.io/tx/2gzCw4xcVyY3Px6ZAMgB9oV9uzfzrAXChEnpL2fT4JUVWWEWwx9X6UWFqwoCNJjTaW6rfgERgrXFHN8SRfHnHDsv)
+[View on Solscan](https://solscan.io/tx/5wmWk1efZKqQzdXKEsRiDRQTbyr4tXmwwcLYbgbNnDrZv7FrcHKXeRxup1Hjo3XZPGnhDDYnGB9mrhakPEcAcCBE)
 
 | Column | Value |
 |--------|-------|
-| `block_time` | `2026-11-23 03:09:45` |
-| `block_date_utc` | `2026-11-23` |
-| `slot` | `472,920,663` |
-| `tx_idx` | `249` |
-| `signature` | `2gzCw4xcVyY3Px6ZAMgB9oV9uzfzrAXChEnpL2fT4JUVWWE...` |
-| `signer` | `3qvuM3U5UZPVagL1spxmgVgUvzT3h49gyJZyagxRtqKr` |
-| `sender` | `3qvuM3U5UZPVagL1spxmgVgUvzT3h49gyJZyagxRtqKr` |
+| `block_time` | `2026-12-13 15:41:35` |
+| `block_date_utc` | `2026-12-13` |
+| `slot` | `481,195,869` |
+| `tx_idx` | `273` |
+| `signature` | `5wmWk1efZKqQzdXKEsRiDRQTbyr4tXmwwcLYbgbNnDrZv7F...` |
+| `signer` | `BCoRyb1LVb5R3Fz8Gn25ByuPQQ9EhEUgWjsB6h4Vmnct` |
+| `sender` | `BCoRyb1LVb5R3Fz8Gn25ByuPQQ9EhEUgWjsB6h4Vmnct` |
 | `tip_account` | `DfXygSm4jCyNCybVYYK6DwvWqjKee8pbDmJGcLWNDXjh` |
 
 **Example Query:**
@@ -363,10 +429,10 @@ DAMM v2 position, liquidity, fee, reward and lock instructions. Fields depend on
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | MergeTree |
-| **Rows** | 3,024,613 |
-| **Size** | 604.1 MB |
+| **Rows** | 3,406,361 |
+| **Size** | 693.6 MB |
 | **First Record** | 2026-08-30 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-13 |
 | **Partition Key** | `(block_date_utc, failed)` |
 | **Sorting Key** | `slot, tx_idx` |
 
@@ -419,18 +485,18 @@ DAMM v2 position, liquidity, fee, reward and lock instructions. Fields depend on
 
 **Latest Record Sample:**
 
-[View on Solscan](https://solscan.io/tx/ath4fAVHdgCb7397V1MqEht547cyvbwH5MwrBNnDj3Wf57txBjWRk7paQWYLQ2J7MsgQF5HsCKE36CcdRbRyfPw)
+[View on Solscan](https://solscan.io/tx/2Ft5r84fasXBMKUWtooJ5e21yhwsX1uWwwnTP31kSgDHQ5YGo1KP7PfCPv6EkW58tVGbFwH13Db8Ts1ExnauW5rr)
 
 | Column | Value |
 |--------|-------|
-| `block_time` | `2026-11-23 03:09:40` |
-| `block_date_utc` | `2026-11-23` |
-| `slot` | `472,920,637` |
-| `tx_idx` | `25` |
-| `ix_idx` | `22` |
-| `signature` | `ath4fAVHdgCb7397V1MqEht547cyvbwH5MwrBNnDj3Wf57t...` |
-| `fee_payer` | `9rpVELNUXLoMjAcc19UCVLJ73xjXNoYKENvRMHcci2V2` |
-| `signing_wallet` | `FhVo3mqL8PW5pH5U2CN4XE33DokiyZnUwuGpH2hmHLuM` |
+| `block_time` | `2026-12-13 15:41:47` |
+| `block_date_utc` | `2026-12-13` |
+| `slot` | `481,195,927` |
+| `tx_idx` | `73` |
+| `ix_idx` | `8` |
+| `signature` | `2Ft5r84fasXBMKUWtooJ5e21yhwsX1uWwwnTP31kSgDHQ5Y...` |
+| `fee_payer` | `CwvyvNt9DrvcVjtaPCmkdhsquoNshxFRta7HyzJxSVEw` |
+| `signing_wallet` | `CwvyvNt9DrvcVjtaPCmkdhsquoNshxFRta7HyzJxSVEw` |
 
 **Example Query:**
 
@@ -447,10 +513,10 @@ Meteora DAMM v2 pool creation instructions and initial pool state. Filter failed
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | MergeTree |
-| **Rows** | 387,001 |
-| **Size** | 149.0 MB |
+| **Rows** | 450,995 |
+| **Size** | 174.8 MB |
 | **First Record** | 2026-08-30 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-13 |
 | **Partition Key** | `(block_date_utc, failed)` |
 | **Sorting Key** | `slot, tx_idx` |
 
@@ -502,18 +568,18 @@ Meteora DAMM v2 pool creation instructions and initial pool state. Filter failed
 
 **Latest Record Sample:**
 
-[View on Solscan](https://solscan.io/tx/ath4fAVHdgCb7397V1MqEht547cyvbwH5MwrBNnDj3Wf57txBjWRk7paQWYLQ2J7MsgQF5HsCKE36CcdRbRyfPw)
+[View on Solscan](https://solscan.io/tx/3jUpYf5BbZpRCavYdaWCanayHALHEojZodMdNgGEGAcjtTzG8BKDi19dX5nVBspPHPQ3KNyMeWyjH8ZFsrS1DgHf)
 
 | Column | Value |
 |--------|-------|
-| `block_time` | `2026-11-23 03:09:40` |
-| `block_date_utc` | `2026-11-23` |
-| `slot` | `472,920,637` |
-| `tx_idx` | `25` |
-| `ix_idx` | `1` |
-| `signature` | `ath4fAVHdgCb7397V1MqEht547cyvbwH5MwrBNnDj3Wf57t...` |
-| `fee_payer` | `9rpVELNUXLoMjAcc19UCVLJ73xjXNoYKENvRMHcci2V2` |
-| `signing_wallet` | `FhVo3mqL8PW5pH5U2CN4XE33DokiyZnUwuGpH2hmHLuM` |
+| `block_time` | `2026-12-13 15:42:08` |
+| `block_date_utc` | `2026-12-13` |
+| `slot` | `481,196,024` |
+| `tx_idx` | `460` |
+| `ix_idx` | `9` |
+| `signature` | `3jUpYf5BbZpRCavYdaWCanayHALHEojZodMdNgGEGAcjtTz...` |
+| `fee_payer` | `Hpzm7EQSi7JyzT2PkZjayFwXaEUy2cU3bE2LnXQQ2Z3` |
+| `signing_wallet` | `Hpzm7EQSi7JyzT2PkZjayFwXaEUy2cU3bE2LnXQQ2Z3` |
 
 **Example Query:**
 
@@ -530,10 +596,10 @@ DAMM v2 swaps with input/output mints, raw amounts, fees and post-swap reserves.
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | MergeTree |
-| **Rows** | 491,335,132 |
-| **Size** | 138.34 GB |
+| **Rows** | 568,238,289 |
+| **Size** | 159.65 GB |
 | **First Record** | 2026-08-26 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-13 |
 | **Partition Key** | `(block_date_utc, failed)` |
 | **Sorting Key** | `slot, tx_idx` |
 
@@ -580,21 +646,22 @@ DAMM v2 swaps with input/output mints, raw amounts, fees and post-swap reserves.
 | `max_amount_in` | `UInt64` | Maximum input allowed by the swap instruction, in raw token units |
 | `signers` | `Array(String)` | Transaction signer addresses in message order; ClickHouse arrays use one-based indexing |
 | `terminal` | `LowCardinality(String)` | Default: `''` |
+| `top_level_ix_idx` | `Int16` | Default: `-1` |
 
 **Latest Record Sample:**
 
-[View on Solscan](https://solscan.io/tx/2NsZfGaYQQ6LxNJC3hqb4T6eZCNwMKRu8oHjaP9pTEfQ2To5MMFH6vbHx3Wn3Xi4yqNysE7tncBGuTG5NUXcjqaG)
+[View on Solscan](https://solscan.io/tx/4mk5zarv3KmuRBBN8w13qw2Fwq1TVkrpUZWDUnAcFx9iSLcR58xMXdnTWEJWEPiwS919sQXWL9NcFwwbQWi9rbfR)
 
 | Column | Value |
 |--------|-------|
-| `block_time` | `2026-11-23 03:09:48` |
-| `block_date_utc` | `2026-11-23` |
-| `slot` | `472,920,676` |
-| `tx_idx` | `157` |
-| `ix_idx` | `9` |
-| `signature` | `2NsZfGaYQQ6LxNJC3hqb4T6eZCNwMKRu8oHjaP9pTEfQ2To...` |
-| `fee_payer` | `J1TSaN8E21Hkv6h3hgyqVMPhP1j9vPegNMCYbsdiLtTG` |
-| `signing_wallet` | `J1TSaN8E21Hkv6h3hgyqVMPhP1j9vPegNMCYbsdiLtTG` |
+| `block_time` | `2026-12-13 15:42:39` |
+| `block_date_utc` | `2026-12-13` |
+| `slot` | `481,196,171` |
+| `tx_idx` | `70` |
+| `ix_idx` | `13` |
+| `signature` | `4mk5zarv3KmuRBBN8w13qw2Fwq1TVkrpUZWDUnAcFx9iSLc...` |
+| `fee_payer` | `3t4SJFBENxug1a2uGvMrYS5FBhwmHJ19qQcjn3b3EVVE` |
+| `signing_wallet` | `3t4SJFBENxug1a2uGvMrYS5FBhwmHJ19qQcjn3b3EVVE` |
 
 **Example Query:**
 
@@ -611,10 +678,10 @@ DLMM place, cancel and close limit-order instructions, with order ownership, sid
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | MergeTree |
-| **Rows** | 782,131 |
-| **Size** | 88.3 MB |
+| **Rows** | 7,364,123 |
+| **Size** | 527.3 MB |
 | **First Record** | 2026-08-31 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-13 |
 | **Partition Key** | `(block_date_utc, failed)` |
 | **Sorting Key** | `slot, tx_idx` |
 
@@ -656,18 +723,18 @@ DLMM place, cancel and close limit-order instructions, with order ownership, sid
 
 **Latest Record Sample:**
 
-[View on Solscan](https://solscan.io/tx/2oQZAfsCgS2c92fFtP83xYXMxREfY6tTbGk3BquVE7CY7D2AUAoBeEuTv9JvsNoTaHHfFVcyyiBjjvhpU15me2iS)
+[View on Solscan](https://solscan.io/tx/3Wru6wcFoDumwTAnJeXWZLspedGd2xFMmQ9fg51AHwXcWdH2UeQJCDxfhnqp8KLjnbPZTT3nvgb9LTu1PXoGFE9C)
 
 | Column | Value |
 |--------|-------|
-| `block_time` | `2026-11-23 02:55:51` |
-| `block_date_utc` | `2026-11-23` |
-| `slot` | `472,916,765` |
-| `tx_idx` | `178` |
-| `ix_idx` | `0` |
-| `signature` | `2oQZAfsCgS2c92fFtP83xYXMxREfY6tTbGk3BquVE7CY7D2...` |
-| `fee_payer` | `5jGEgM3SmWiJtqoSHUSwvs4PAp6e9bRF9Du7gb3k1VQJ` |
-| `signing_wallet` | `5jGEgM3SmWiJtqoSHUSwvs4PAp6e9bRF9Du7gb3k1VQJ` |
+| `block_time` | `2026-12-13 15:43:06` |
+| `block_date_utc` | `2026-12-13` |
+| `slot` | `481,196,293` |
+| `tx_idx` | `224` |
+| `ix_idx` | `7` |
+| `signature` | `3Wru6wcFoDumwTAnJeXWZLspedGd2xFMmQ9fg51AHwXcWdH...` |
+| `fee_payer` | `Dd8rJACneDTp1mmqiJT5EPw2X6xcxGbYZfWEzBPQiai9` |
+| `signing_wallet` | `Dd8rJACneDTp1mmqiJT5EPw2X6xcxGbYZfWEzBPQiai9` |
 
 **Example Query:**
 
@@ -684,10 +751,10 @@ DLMM position and liquidity instructions, including fee and reward claims. Field
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | MergeTree |
-| **Rows** | 55,515,552 |
-| **Size** | 7.84 GB |
+| **Rows** | 66,583,712 |
+| **Size** | 9.35 GB |
 | **First Record** | 2024-11-01 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-13 |
 | **Partition Key** | `(block_date_utc, failed)` |
 | **Sorting Key** | `slot, tx_idx` |
 
@@ -733,18 +800,18 @@ DLMM position and liquidity instructions, including fee and reward claims. Field
 
 **Latest Record Sample:**
 
-[View on Solscan](https://solscan.io/tx/2QpxnMACkMt1nxgMtGTFmghXdQ138kSS3rwoijuDVRwPDsHzXWBUMX3UAn6kkCSJ7jdvYKBqsoznNQ9thj3DzsMP)
+[View on Solscan](https://solscan.io/tx/bHoYhLUvfzBvzcfDzxrfTiGiPg4hbnqc7E3MyJKS1E1MmppjvxvRLNz8XQnJrVeNi8ebTJSWgwrgeSwUnvMK3N8)
 
 | Column | Value |
 |--------|-------|
-| `block_time` | `2026-11-23 03:09:49` |
-| `block_date_utc` | `2026-11-23` |
-| `slot` | `472,920,680` |
-| `tx_idx` | `151` |
-| `ix_idx` | `18` |
-| `signature` | `2QpxnMACkMt1nxgMtGTFmghXdQ138kSS3rwoijuDVRwPDsH...` |
-| `fee_payer` | `FRwWujxwuMpGWBeanHtRsHJgokuBWMRvXLpduu7WbjPs` |
-| `signing_wallet` | `FRwWujxwuMpGWBeanHtRsHJgokuBWMRvXLpduu7WbjPs` |
+| `block_time` | `2026-12-13 15:45:45` |
+| `block_date_utc` | `2026-12-13` |
+| `slot` | `481,197,043` |
+| `tx_idx` | `475` |
+| `ix_idx` | `8` |
+| `signature` | `bHoYhLUvfzBvzcfDzxrfTiGiPg4hbnqc7E3MyJKS1E1Mmpp...` |
+| `fee_payer` | `Eyn637kA98z9aP9mDKCLAUDfczzLFYvbnP35TfCtMNRx` |
+| `signing_wallet` | `Eyn637kA98z9aP9mDKCLAUDfczzLFYvbnP35TfCtMNRx` |
 
 **Example Query:**
 
@@ -761,10 +828,10 @@ Meteora DLMM pair creation instructions, token mints and bin spacing.
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | MergeTree |
-| **Rows** | 13,003 |
-| **Size** | 4.8 MB |
+| **Rows** | 14,914 |
+| **Size** | 5.6 MB |
 | **First Record** | 2024-11-01 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-13 |
 | **Partition Key** | `(block_date_utc, failed)` |
 | **Sorting Key** | `slot, tx_idx` |
 
@@ -803,18 +870,18 @@ Meteora DLMM pair creation instructions, token mints and bin spacing.
 
 **Latest Record Sample:**
 
-[View on Solscan](https://solscan.io/tx/5koZwq4fjT6EKLzafL2T1ff4ibo1gwBepaN4DagU1j4rJCGSLt5RAUxo981Pv2ntHqABUmMA7wQXsCtjTJyhfjQx)
+[View on Solscan](https://solscan.io/tx/23fgb6gFMqYR9i6sGmPSpYT6G3vNFFcvSD5HGRynWbCNu3fK5bzSeurkct2hZh9XCaY4iFYr8p1mEZ7q5eqMNHzT)
 
 | Column | Value |
 |--------|-------|
-| `block_time` | `2026-11-23 03:04:00` |
-| `block_date_utc` | `2026-11-23` |
-| `slot` | `472,919,041` |
-| `tx_idx` | `120` |
+| `block_time` | `2026-12-13 15:19:45` |
+| `block_date_utc` | `2026-12-13` |
+| `slot` | `481,189,755` |
+| `tx_idx` | `234` |
 | `ix_idx` | `0` |
-| `signature` | `5koZwq4fjT6EKLzafL2T1ff4ibo1gwBepaN4DagU1j4rJCG...` |
-| `fee_payer` | `4xiS7PwnDsJujrWH4knT9a9LMtipK46CLaBfyq2JiRdm` |
-| `signing_wallet` | `4xiS7PwnDsJujrWH4knT9a9LMtipK46CLaBfyq2JiRdm` |
+| `signature` | `23fgb6gFMqYR9i6sGmPSpYT6G3vNFFcvSD5HGRynWbCNu3f...` |
+| `fee_payer` | `HQYw7QyYPgx89KpQCPQpMqxacJbMfyyekx6hcTLsR91T` |
+| `signing_wallet` | `HQYw7QyYPgx89KpQCPQpMqxacJbMfyyekx6hcTLsR91T` |
 
 **Example Query:**
 
@@ -831,10 +898,10 @@ DBC configuration creation records, including quote mint, fee recipients, token 
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | ReplacingMergeTree |
-| **Rows** | 98,157 |
-| **Size** | 33.5 MB |
+| **Rows** | 116,871 |
+| **Size** | 39.9 MB |
 | **First Record** | 2025-04-23 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-13 |
 | **Partition Key** | `toYYYYMM(block_time)` |
 | **Sorting Key** | `slot, tx_idx, ix_idx` |
 
@@ -877,17 +944,17 @@ DBC configuration creation records, including quote mint, fee recipients, token 
 
 **Latest Record Sample:**
 
-[View on Solscan](https://solscan.io/tx/5CZkUkhLeK3GY7ubxj6oa4pTtzfbSRJATL59BXoEhqo7nqFmATt1NVfgDWaFnCP3n1ppbvFR8F5VehKwkUHva9KS)
+[View on Solscan](https://solscan.io/tx/2ZwTQCmQDmjdVE1wfgUnS4eFp4ox6wy7YsHDTsibqGSnGv76GJbpzknDvrwatzY9pTEqvJZHs7CZKxvS1pQBLzdj)
 
 | Column | Value |
 |--------|-------|
-| `block_time` | `2026-11-23 03:08:08` |
-| `slot` | `472,920,206` |
-| `tx_idx` | `297` |
+| `block_time` | `2026-12-13 15:40:46` |
+| `slot` | `481,195,637` |
+| `tx_idx` | `97` |
 | `ix_idx` | `1` |
-| `config` | `b'4Q1rS6m1Egtwu38AWjykcPZxrzmw95PbZiPoSNA9ZJhB\x00` |
-| `fee_claimer` | `b'Bgw5eLvpYhfcdi7rBfqztrSnHTNJfZxBznTkuQZCmNWJ\x00` |
-| `leftover_receiver` | `b'Bgw5eLvpYhfcdi7rBfqztrSnHTNJfZxBznTkuQZCmNWJ\x00` |
+| `config` | `b'ESarAJAtH6MfVpEc5ND3bYZYKPDf1dEmeUG9CmpSYi9C\x00` |
+| `fee_claimer` | `b'4AXrsZhRAVoSiAp5YC3C56X7EUbaXrRW9Mt4HJ8pRfkg\x00` |
+| `leftover_receiver` | `b'4AXrsZhRAVoSiAp5YC3C56X7EUbaXrRW9Mt4HJ8pRfkg\x00` |
 | `quote_mint` | `b'So11111111111111111111111111111111111111112\x00\` |
 
 **Example Query:**
@@ -905,10 +972,10 @@ DBC token and virtual-pool launches with creation metadata and bundle context. J
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | ReplacingMergeTree |
-| **Rows** | 295,700 |
-| **Size** | 140.0 MB |
+| **Rows** | 335,780 |
+| **Size** | 162.0 MB |
 | **First Record** | 2026-08-30 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-13 |
 | **Partition Key** | `toYYYYMM(block_time)` |
 | **Sorting Key** | `slot, tx_idx` |
 
@@ -960,18 +1027,18 @@ DBC token and virtual-pool launches with creation metadata and bundle context. J
 
 **Latest Record Sample:**
 
-[View on Solscan](https://solscan.io/tx/2bSUWVypnprrQenz73REKESbqCBoroRBrbVn3ogsihBWEdDznKbBcDv6itYhShMDMgNpFpFvZ4ha8B54J1eYmK1A)
+[View on Solscan](https://solscan.io/tx/26uqTWZJ3TCdnUMN2emDeqkW8XevW4YcXRHkq5myE3cgr9wE4vYzofo3D33uhZrNa1hMUDoeNBsup6LDNdA1QC4S)
 
 | Column | Value |
 |--------|-------|
-| `block_time` | `2026-11-23 03:08:45` |
-| `slot` | `472,920,377` |
-| `tx_idx` | `164` |
-| `creator` | `b'4QZoGfSHdsfw5atvjFJVhBCCMnRCazPiaQSF3pdEjtic\x00` |
-| `name` | `Rancoin` |
-| `symbol` | `RAN` |
-| `url` | `https://ipfs.io/ipfs/bafkreicdlrb4mfs5l4gpdbnei...` |
-| `base_mint` | `b'4g3XvPgvCr746FhDLmVLhmfvFUjQxtJVEv8HdsnffqS8\x00` |
+| `block_time` | `2026-12-13 15:46:29` |
+| `slot` | `481,197,252` |
+| `tx_idx` | `553` |
+| `creator` | `b'By4ZJZ7gVrDhnwUYvCo7s5eAdV79Pm3hgwdox2EVMKL5\x00` |
+| `name` | `BROK` |
+| `symbol` | `BROK` |
+| `url` | `https://ipfs.io/ipfs/bafkreidhvjw23dm5yccp4paw2...` |
+| `base_mint` | `b'E5Xnovy6z2yPW5FE3RuTGJRQ2qZoFHCnUwG7n6TcGaH2\x00` |
 
 **Example Query:**
 
@@ -988,10 +1055,10 @@ DBC migrations into DAMM v2, linking the virtual pool to its destination pool an
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | MergeTree |
-| **Rows** | 225,138 |
-| **Size** | 200.7 MB |
+| **Rows** | 257,844 |
+| **Size** | 229.8 MB |
 | **First Record** | 2026-08-30 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-13 |
 | **Partition Key** | `block_date_utc` |
 | **Sorting Key** | `slot, tx_idx` |
 | **TTL** | `block_date_utc + toIntervalYear(1)` |
@@ -1048,18 +1115,18 @@ DBC migrations into DAMM v2, linking the virtual pool to its destination pool an
 
 **Latest Record Sample:**
 
-[View on Solscan](https://solscan.io/tx/ath4fAVHdgCb7397V1MqEht547cyvbwH5MwrBNnDj3Wf57txBjWRk7paQWYLQ2J7MsgQF5HsCKE36CcdRbRyfPw)
+[View on Solscan](https://solscan.io/tx/3L1KHGRQ5WyyMitHwtUXMpZKzgdMSgTBKGvXexuBaEm6U1jpCjkYCEYnkj2aerLuscVwqex98bFGpSEQF3DDBSF8)
 
 | Column | Value |
 |--------|-------|
-| `signature` | `ath4fAVHdgCb7397V1MqEht547cyvbwH5MwrBNnDj3Wf57t...` |
-| `block_time` | `2026-11-23 03:09:40` |
-| `block_date_utc` | `2026-11-23` |
-| `slot` | `472,920,637` |
-| `tx_idx` | `25` |
-| `virtual_pool` | `7mpodPXJ9hxRpVxpdEMDjLgaSwQcuQX5ogGcvwoTCzBM` |
-| `migration_metadata` | `H2ZK6jfm5ukPZFbHDrzDdSE2xMYjRrJMeE3ibf5x5kGJ` |
-| `config` | `9UUvsLGQ9dD2uTsV9WGSLPoWHijve4H4NNDmJ9oY3i8` |
+| `signature` | `3L1KHGRQ5WyyMitHwtUXMpZKzgdMSgTBKGvXexuBaEm6U1j...` |
+| `block_time` | `2026-12-13 15:46:29` |
+| `block_date_utc` | `2026-12-13` |
+| `slot` | `481,197,252` |
+| `tx_idx` | `554` |
+| `virtual_pool` | `DkBbXpkvo5WmKx2J97NnedEoz4NtFR2FpfNtw9T2wtUW` |
+| `migration_metadata` | `EcKzjEei7KRiDv4FraZXqfCNcGVUuAauH85HHQV4pqnn` |
+| `config` | `DrxbPRrDENRT2CajL6nLB58zgk899XxZbXQv8rnVGZbN` |
 
 **Example Query:**
 
@@ -1166,10 +1233,10 @@ SELECT * FROM default.meteora_dynamic_bonding_migrations LIMIT 10
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | MergeTree |
-| **Rows** | 149,282,555 |
-| **Size** | 39.81 GB |
-| **First Record** | 2025-11-23 |
-| **Last Record** | 2026-11-23 |
+| **Rows** | 144,061,377 |
+| **Size** | 37.99 GB |
+| **First Record** | 2025-12-13 |
+| **Last Record** | 2026-12-13 |
 | **Partition Key** | `block_date_utc` |
 | **Sorting Key** | `slot, tx_idx` |
 | **TTL** | `block_date_utc + toIntervalYear(1)` |
@@ -1224,21 +1291,23 @@ SELECT * FROM default.meteora_dynamic_bonding_migrations LIMIT 10
 | `quote_reserve_after` | `UInt64` | Default: `0` |
 | `signers` | `Array(String)` | Transaction signer addresses in message order; ClickHouse arrays use one-based indexing |
 | `terminal` | `LowCardinality(String)` | Default: `''` |
+| `ix_idx` | `Int16` | Instruction index within the transaction |
+| `top_level_ix_idx` | `Int16` | Default: `-1` |
 
 **Latest Record Sample:**
 
-[View on Solscan](https://solscan.io/tx/5JBfW9hUybRkkxjn9Co7p3rjxBsnA5bz4ueDAjTHL38iJLucaNejigbzRkvHB9rL3B6kUXqKwrfL7DEtF7vf3usU)
+[View on Solscan](https://solscan.io/tx/2XTj4z5XvgxPPfHibUASQJMaeNiBi4XCQarVz7RqDFDGja9tuoFVC3LfrrrAjWSvrvmGh7ztuEeJYbtsvsWKdPJp)
 
 | Column | Value |
 |--------|-------|
-| `block_time` | `2026-11-23 03:09:54` |
-| `block_date_utc` | `2026-11-23` |
-| `slot` | `472,920,702` |
-| `tx_idx` | `103` |
-| `swap_idx` | `13` |
-| `signature` | `5JBfW9hUybRkkxjn9Co7p3rjxBsnA5bz4ueDAjTHL38iJLu...` |
-| `fee_payer` | `8cnoMhFcUeH1JqjRNiod59jgSMDCsnmSG3suvs8najFs` |
-| `provided_gas_fee` | `510` |
+| `block_time` | `2026-12-13 15:46:49` |
+| `block_date_utc` | `2026-12-13` |
+| `slot` | `481,197,342` |
+| `tx_idx` | `213` |
+| `swap_idx` | `4` |
+| `signature` | `2XTj4z5XvgxPPfHibUASQJMaeNiBi4XCQarVz7RqDFDGja9...` |
+| `fee_payer` | `BBQ6yYPAad3wTN5e8jUshryB9eWorKUYftk6pftQZ4J9` |
+| `provided_gas_fee` | `45` |
 
 **Example Query:**
 
@@ -1328,10 +1397,10 @@ LIMIT 10
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | MergeTree |
-| **Rows** | 135,260,425 |
-| **Size** | 62.34 GB |
-| **First Record** | 2026-08-25 |
-| **Last Record** | 2026-11-23 |
+| **Rows** | 129,178,262 |
+| **Size** | 53.52 GB |
+| **First Record** | 2026-09-14 |
+| **Last Record** | 2026-12-13 |
 | **Partition Key** | `block_date` |
 | **Sorting Key** | `slot, tx_idx` |
 | **TTL** | `block_date + toIntervalDay(90)` |
@@ -1376,21 +1445,23 @@ LIMIT 10
 | `max_amount_in` | `UInt64` | Maximum input allowed by the swap instruction, in raw token units |
 | `signers` | `Array(String)` | Transaction signer addresses in message order; ClickHouse arrays use one-based indexing |
 | `terminal` | `LowCardinality(String)` | Default: `''` |
+| `ix_idx` | `Int16` | Instruction index within the transaction |
+| `top_level_ix_idx` | `Int16` | Default: `-1` |
 
 **Latest Record Sample:**
 
-[View on Solscan](https://solscan.io/tx/2DBRBvyTMDe9rNhDc87WLMSw9Yxy1FEphnSkDp7eUChXiC2jiY6FYLwAh5S27GGM5tAHp3J4LSfSDZxsnWcXPGuu)
+[View on Solscan](https://solscan.io/tx/3nCZgRXQFYuntzit5b1eJtYBu7qvBdqsT7Nvz78Mdf5LS5dRG9oKB3zpKcENXkzzLtnzDzzEHymPWfZVSwU2vsyW)
 
 | Column | Value |
 |--------|-------|
-| `block_time` | `2026-11-23 03:10:23` |
-| `block_date` | `2026-11-23` |
-| `slot` | `472,920,833` |
-| `tx_idx` | `53` |
-| `signing_wallet` | `GuWe3yb1kWa5t53HKudLos6JitzKWcQ1FPJDvr2uXAhK` |
-| `base_coin` | `JDzPbXboQYWVmdxXS3LbvjM52RtsV1QaSv2AzoCiai2o` |
-| `quote_coin` | `Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB` |
-| `base_coin_amount` | `45,040,830` |
+| `block_time` | `2026-12-13 15:50:19` |
+| `block_date` | `2026-12-13` |
+| `slot` | `481,198,318` |
+| `tx_idx` | `157` |
+| `signing_wallet` | `FDYyAvtqbwUsCweJTQ2L2fUfmG6utbXUiedBPBKBywcL` |
+| `base_coin` | `So11111111111111111111111111111111111111112` |
+| `quote_coin` | `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v` |
+| `base_coin_amount` | `72,970,804` |
 
 **Example Query:**
 
@@ -1400,15 +1471,265 @@ SELECT * FROM default.meteora_swaps LIMIT 10
 
 ---
 
+### orca_whirlpool_liquidity_events
+
+Orca Whirlpool position and liquidity instructions: opening and closing positions, adding and removing liquidity, repositioning and collecting fees and rewards.
+
+| Statistic | Value |
+|-----------|-------|
+| **Engine** | Distributed |
+| **Rows** | 2,569,547 |
+| **First Record** | 2026-12-05 |
+| **Last Record** | 2026-12-13 |
+
+**Columns:**
+
+| Column | Type | Description |
+|--------|------|-------------|
+| `block_time` | `DateTime` | UTC timestamp when the block was produced |
+| `block_date_utc` | `Date` | UTC date of the block (for partitioning) |
+| `slot` | `UInt64` | Solana slot number (block height) |
+| `tx_idx` | `UInt16` | Transaction index within the block |
+| `ix_idx` | `Int16` | Instruction index within the transaction |
+| `signature` | `String` | Transaction signature (base58 encoded) |
+| `fee_payer` | `String` | Wallet that paid the transaction fee |
+| `signing_wallet` | `String` | Wallet address that signed the transaction |
+| `instruction_type` | `LowCardinality(String)` | Decoded protocol instruction name; interpret optional event fields in the context of this instruction |
+| `change_type` | `UInt8` | 0 = liquidity added, 1 = liquidity removed, 2 = position opened, closed, moved or fees/rewards collected |
+| `pool_id` | `String` | Pool account address |
+| `position` | `String` | Position account address |
+| `position_mint` | `String` | Mint of the position NFT |
+| `owner` | `String` | Position owner address |
+| `token_a_mint` | `String` | Token A mint address |
+| `token_b_mint` | `String` | Token B mint address |
+| `tick_lower` | `Int32` | Lower tick bound of the position |
+| `tick_upper` | `Int32` | Upper tick bound of the position |
+| `liquidity` | `String` | Liquidity amount of the instruction, integer encoded as text |
+| `token_a_amount` | `UInt64` | Token A amount moved by the instruction, in raw units |
+| `token_b_amount` | `UInt64` | Token B amount moved by the instruction, in raw units |
+| `token_a_transfer_fee` | `UInt64` | Token-2022 transfer fee on token A, in raw units |
+| `token_b_transfer_fee` | `UInt64` | Token-2022 transfer fee on token B, in raw units |
+| `prev_tick_lower` | `Int32` | Lower tick bound before a reposition or range reset |
+| `prev_tick_upper` | `Int32` | Upper tick bound before a reposition or range reset |
+| `prev_liquidity` | `String` | Position liquidity before a reposition, integer encoded as text |
+| `prev_token_a_amount` | `UInt64` | Token A amount of the position before a reposition, in raw units |
+| `prev_token_b_amount` | `UInt64` | Token B amount of the position before a reposition, in raw units |
+| `token_a_transfer_amount` | `UInt64` | Token A actually transferred between owner and pool, in raw units |
+| `token_b_transfer_amount` | `UInt64` | Token B actually transferred between owner and pool, in raw units |
+| `token_a_from_owner` | `UInt8` | Whether the token A transfer went from the owner to the pool (1) or back (0) |
+| `token_b_from_owner` | `UInt8` | Whether the token B transfer went from the owner to the pool (1) or back (0) |
+| `token_max_a` | `UInt64` | Maximum token A the instruction allows, in raw units |
+| `token_max_b` | `UInt64` | Maximum token B the instruction allows, in raw units |
+| `token_min_a` | `UInt64` | Minimum token A the instruction allows, in raw units |
+| `token_min_b` | `UInt64` | Minimum token B the instruction allows, in raw units |
+| `reward_index` | `Int8` | Reward slot collected by a collect_reward instruction; -1 otherwise |
+| `reward_mint` | `String` | Mint of the collected reward |
+| `reward_amount` | `UInt64` | Reward amount collected, in raw units |
+| `failed` | `UInt8` | Whether the transaction failed (1=yes, 0=no) |
+| `parent_program` | `String` | Parent program that invoked this instruction (for CPI calls) |
+| `provided_gas_fee` | `UInt64` | Gas fee provided for the transaction (lamports) |
+| `provided_gas_limit` | `UInt64` | Compute unit limit requested |
+| `fee` | `UInt64` | Transaction fee paid (lamports) |
+| `consumed_gas` | `UInt64` | Compute units actually consumed |
+| `top_level_transfers_json` | `String` | JSON array of top-level SOL/token transfers in the transaction |
+| `cu_price_ix_index` | `Int16` | Instruction index of the compute-unit price instruction |
+| `cu_limit_ix_index` | `Int16` | Instruction index of the compute-unit limit instruction |
+| `num_signatures` | `UInt8` | Number of signatures on the transaction |
+| `transaction_version` | `Int8` | Transaction message version (-1=legacy, 0=v0, -2=unknown) |
+| `lookup_tables` | `String` | Pipe-delimited account addresses loaded through address lookup tables (writable first, then read-only) |
+| `blockhash_prefix` | `String` | Stored prefix of the transaction's recent blockhash |
+| `signers` | `Array(String)` | Transaction signer addresses in message order; ClickHouse arrays use one-based indexing |
+
+**Latest Record Sample:**
+
+[View on Solscan](https://solscan.io/tx/5RSk2s8cSbgSu41T1wDSqfNZujkWYdS8m91fT3n5KFMnxvV8EJTspKkuY8q3u7h1gEDq9uCiN67UzEjwS69QLLYt)
+
+| Column | Value |
+|--------|-------|
+| `block_time` | `2026-12-13 15:50:59` |
+| `block_date_utc` | `2026-12-13` |
+| `slot` | `481,198,503` |
+| `tx_idx` | `584` |
+| `ix_idx` | `10` |
+| `signature` | `5RSk2s8cSbgSu41T1wDSqfNZujkWYdS8m91fT3n5KFMnxvV...` |
+| `fee_payer` | `BK9rWUjDawkZDbiuNAcrr9zjFUtuKR8Ryux8yMNqhjDe` |
+| `signing_wallet` | `BK9rWUjDawkZDbiuNAcrr9zjFUtuKR8Ryux8yMNqhjDe` |
+
+**Example Query:**
+
+<ClickHouseSqlExample database="solana">
+SELECT * FROM default.orca_whirlpool_liquidity_events LIMIT 10
+</ClickHouseSqlExample>
+
+---
+
+### orca_whirlpool_pools
+
+Orca Whirlpool pool creation instructions with mints, vaults, tick spacing, initial price and fee tier. Filter failed = 0 for pools that were created.
+
+| Statistic | Value |
+|-----------|-------|
+| **Engine** | Distributed |
+| **Rows** | 1,500 |
+| **First Record** | 2026-12-05 |
+| **Last Record** | 2026-12-13 |
+
+**Columns:**
+
+| Column | Type | Description |
+|--------|------|-------------|
+| `block_time` | `DateTime` | UTC timestamp when the block was produced |
+| `block_date_utc` | `Date` | UTC date of the block (for partitioning) |
+| `slot` | `UInt64` | Solana slot number (block height) |
+| `tx_idx` | `UInt16` | Transaction index within the block |
+| `ix_idx` | `Int16` | Instruction index within the transaction |
+| `signature` | `String` | Transaction signature (base58 encoded) |
+| `fee_payer` | `String` | Wallet that paid the transaction fee |
+| `signing_wallet` | `String` | Wallet address that signed the transaction |
+| `instruction_type` | `LowCardinality(String)` | Decoded protocol instruction name; interpret optional event fields in the context of this instruction |
+| `pool_id` | `String` | Pool account address |
+| `whirlpools_config` | `String` | Whirlpools config account the pool belongs to |
+| `token_mint_a` | `String` | Token A mint address |
+| `token_mint_b` | `String` | Token B mint address |
+| `token_vault_a` | `String` | Pool token A vault address |
+| `token_vault_b` | `String` | Pool token B vault address |
+| `token_program_a` | `String` | Token program of token A (SPL Token or Token-2022) |
+| `token_program_b` | `String` | Token program of token B (SPL Token or Token-2022) |
+| `decimals_a` | `UInt8` | Token A decimals |
+| `decimals_b` | `UInt8` | Token B decimals |
+| `tick_spacing` | `UInt16` | Spacing between initialized ticks |
+| `initial_sqrt_price` | `String` | Initial square-root price as a Q64.64 integer encoded as text |
+| `fee_tier` | `String` | Fee tier (or adaptive fee tier) account used to create the pool |
+| `creator` | `String` | Wallet that paid for and created the pool |
+| `failed` | `UInt8` | Whether the transaction failed (1=yes, 0=no) |
+| `parent_program` | `String` | Parent program that invoked this instruction (for CPI calls) |
+| `provided_gas_fee` | `UInt64` | Gas fee provided for the transaction (lamports) |
+| `provided_gas_limit` | `UInt64` | Compute unit limit requested |
+| `fee` | `UInt64` | Transaction fee paid (lamports) |
+| `consumed_gas` | `UInt64` | Compute units actually consumed |
+| `top_level_transfers_json` | `String` | JSON array of top-level SOL/token transfers in the transaction |
+| `cu_price_ix_index` | `Int16` | Instruction index of the compute-unit price instruction |
+| `cu_limit_ix_index` | `Int16` | Instruction index of the compute-unit limit instruction |
+| `num_signatures` | `UInt8` | Number of signatures on the transaction |
+| `transaction_version` | `Int8` | Transaction message version (-1=legacy, 0=v0, -2=unknown) |
+| `lookup_tables` | `String` | Pipe-delimited account addresses loaded through address lookup tables (writable first, then read-only) |
+| `blockhash_prefix` | `String` | Stored prefix of the transaction's recent blockhash |
+| `signers` | `Array(String)` | Transaction signer addresses in message order; ClickHouse arrays use one-based indexing |
+
+**Latest Record Sample:**
+
+[View on Solscan](https://solscan.io/tx/5TjSBEaFdrgnCQLJfKzLENqkCkWkLM2UkDfKX4UvVNWWCbkZoQEAPzVzbAtTexYvnsz1MMGdhW4eaYbX3CJwhS3C)
+
+| Column | Value |
+|--------|-------|
+| `block_time` | `2026-12-13 15:50:17` |
+| `block_date_utc` | `2026-12-13` |
+| `slot` | `481,198,309` |
+| `tx_idx` | `142` |
+| `ix_idx` | `3` |
+| `signature` | `5TjSBEaFdrgnCQLJfKzLENqkCkWkLM2UkDfKX4UvVNWWCbk...` |
+| `fee_payer` | `7XvB6ZYZmsmqanauVtkHsMLq36sG8kA4TYzwvygXfL6i` |
+| `signing_wallet` | `7XvB6ZYZmsmqanauVtkHsMLq36sG8kA4TYzwvygXfL6i` |
+
+**Example Query:**
+
+<ClickHouseSqlExample database="solana">
+SELECT * FROM default.orca_whirlpool_pools LIMIT 10
+</ClickHouseSqlExample>
+
+---
+
+### orca_whirlpool_swaps
+
+Orca Whirlpool swaps, single and two-hop, with input/output mints, raw amounts, fees and the pool price before and after. Failed attempts are included: filter failed = 0 for executed swaps.
+
+| Statistic | Value |
+|-----------|-------|
+| **Engine** | Distributed |
+| **Rows** | 26,620,868 |
+| **First Record** | 2026-12-05 |
+| **Last Record** | 2026-12-13 |
+
+**Columns:**
+
+| Column | Type | Description |
+|--------|------|-------------|
+| `block_time` | `DateTime` | UTC timestamp when the block was produced |
+| `block_date_utc` | `Date` | UTC date of the block (for partitioning) |
+| `slot` | `UInt64` | Solana slot number (block height) |
+| `tx_idx` | `UInt16` | Transaction index within the block |
+| `ix_idx` | `Int16` | Instruction index within the transaction |
+| `signature` | `String` | Transaction signature (base58 encoded) |
+| `fee_payer` | `String` | Wallet that paid the transaction fee |
+| `signing_wallet` | `String` | Wallet address that signed the transaction |
+| `instruction_type` | `LowCardinality(String)` | Decoded protocol instruction name; interpret optional event fields in the context of this instruction |
+| `hop` | `UInt8` | 0 for a single swap; 1 or 2 for the first or second leg of a two-hop swap |
+| `pool_id` | `String` | Pool account address |
+| `signer` | `String` | Wallet address that signed the transaction |
+| `a_to_b` | `UInt8` | Whether the swap exchanges token A for token B (1) or B for A (0) |
+| `input_mint` | `String` | Input token mint address |
+| `output_mint` | `String` | Output token mint address |
+| `input_amount` | `UInt64` | Input amount in raw token units |
+| `output_amount` | `UInt64` | Output amount in raw token units |
+| `input_transfer_fee` | `UInt64` | Token-2022 transfer fee charged on the input token, in raw units |
+| `output_transfer_fee` | `UInt64` | Token-2022 transfer fee charged on the output token, in raw units |
+| `lp_fee` | `UInt64` | Fee paid to liquidity providers, in raw input-token units |
+| `protocol_fee` | `UInt64` | Fee paid to the protocol, in raw input-token units |
+| `pre_sqrt_price` | `String` | Pool square-root price before the swap, Q64.64 integer encoded as text |
+| `post_sqrt_price` | `String` | Pool square-root price after the swap, Q64.64 integer encoded as text |
+| `exact_in` | `UInt8` | Whether the instruction fixed the input amount (1) or the output amount (0) |
+| `amount_specified` | `UInt64` | Amount fixed by the instruction: input if exact_in = 1, output otherwise, in raw units |
+| `min_amount_out` | `UInt64` | Minimum output allowed by the swap instruction, in raw token units |
+| `max_amount_in` | `UInt64` | Maximum input allowed by the swap instruction, in raw token units |
+| `failed` | `UInt8` | Whether the transaction failed (1=yes, 0=no) |
+| `parent_program` | `String` | Parent program that invoked this instruction (for CPI calls) |
+| `provided_gas_fee` | `UInt64` | Gas fee provided for the transaction (lamports) |
+| `provided_gas_limit` | `UInt64` | Compute unit limit requested |
+| `fee` | `UInt64` | Transaction fee paid (lamports) |
+| `consumed_gas` | `UInt64` | Compute units actually consumed |
+| `top_level_transfers_json` | `String` | JSON array of top-level SOL/token transfers in the transaction |
+| `cu_price_ix_index` | `Int16` | Instruction index of the compute-unit price instruction |
+| `cu_limit_ix_index` | `Int16` | Instruction index of the compute-unit limit instruction |
+| `num_signatures` | `UInt8` | Number of signatures on the transaction |
+| `transaction_version` | `Int8` | Transaction message version (-1=legacy, 0=v0, -2=unknown) |
+| `lookup_tables` | `String` | Pipe-delimited account addresses loaded through address lookup tables (writable first, then read-only) |
+| `blockhash_prefix` | `String` | Stored prefix of the transaction's recent blockhash |
+| `signers` | `Array(String)` | Transaction signer addresses in message order; ClickHouse arrays use one-based indexing |
+| `terminal` | `LowCardinality(String)` | Trading terminal or bot identified from the transaction, empty when unknown |
+| `top_level_ix_idx` | `Int16` | Index of the top-level instruction that contains this swap |
+
+**Latest Record Sample:**
+
+[View on Solscan](https://solscan.io/tx/2dDCAQvsKmcGhfgacfLMqAF5gzuYUVHoVmNmHsXPhh7k5JHv99BVRcneoxVDdV8vDo2RWPAhMmx6JVbfVcjPGTW)
+
+| Column | Value |
+|--------|-------|
+| `block_time` | `2026-12-13 15:50:59` |
+| `block_date_utc` | `2026-12-13` |
+| `slot` | `481,198,503` |
+| `tx_idx` | `586` |
+| `ix_idx` | `4` |
+| `signature` | `2dDCAQvsKmcGhfgacfLMqAF5gzuYUVHoVmNmHsXPhh7k5JH...` |
+| `fee_payer` | `GJvewfRjqTUPtx6WsBSUnaFbdgXwgXnWfpDyLm65T4YA` |
+| `signing_wallet` | `GJvewfRjqTUPtx6WsBSUnaFbdgXwgXnWfpDyLm65T4YA` |
+
+**Example Query:**
+
+<ClickHouseSqlExample database="solana">
+SELECT * FROM default.orca_whirlpool_swaps LIMIT 10
+</ClickHouseSqlExample>
+
+---
+
 ### pfamm_migrations
 
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | MergeTree |
-| **Rows** | 198,195 |
-| **Size** | 48.8 MB |
-| **First Record** | 2025-11-23 |
-| **Last Record** | 2026-11-23 |
+| **Rows** | 211,950 |
+| **Size** | 52.4 MB |
+| **First Record** | 2025-12-13 |
+| **Last Record** | 2026-12-13 |
 | **Partition Key** | `block_date_utc` |
 | **Sorting Key** | `slot, tx_idx` |
 | **TTL** | `block_date_utc + toIntervalYear(1)` |
@@ -1434,18 +1755,18 @@ SELECT * FROM default.meteora_swaps LIMIT 10
 
 **Latest Record Sample:**
 
-[View on Solscan](https://solscan.io/tx/5ikLijnJXbJ47zpviCDJXVD9ND17jy4r3i5NCrZcgmNjTZjzvQtTynehxL3ftNH36u8MiQCUetW3RpDTLf8oN8xF)
+[View on Solscan](https://solscan.io/tx/3QeFwL8NjrGFUPks1LLUKHzLELgiASvmiW19GAxBCqC6Guuy9GPEGPBgKz85TbFAakBALAA6JEAPR3htQJMx4Axd)
 
 | Column | Value |
 |--------|-------|
-| `block_time` | `2026-11-23 03:07:51` |
-| `block_date_utc` | `2026-11-23` |
-| `slot` | `472,920,123` |
-| `tx_idx` | `119` |
-| `user` | `EjFWjHwWngCz5Kk7h8HRt58DiKaqBQttKW8ARfNCepQ9` |
-| `mint` | `Eu2P74dweByd94KjMBAt5PFKEvcGUF8vJxBvQcAApump` |
-| `mint_amount` | `206,091,915,900,710` |
-| `sol_amount` | `85,323,605,525` |
+| `block_time` | `2026-12-13 15:50:24` |
+| `block_date_utc` | `2026-12-13` |
+| `slot` | `481,198,345` |
+| `tx_idx` | `166` |
+| `user` | `8pYX3xJx7jXR8zuEDKvhKzYVc4EVVrLawe8dZu9SThFe` |
+| `mint` | `9bvUx7YLLDteeZT3JdNtKSJpRBon552KLsVbUB3epump` |
+| `mint_amount` | `206,900,000,000,000` |
+| `sol_amount` | `918,051,952` |
 
 **Example Query:**
 
@@ -1460,10 +1781,10 @@ SELECT * FROM default.pfamm_migrations LIMIT 10
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | MergeTree |
-| **Rows** | 2,793,152,198 |
-| **Size** | 386.83 GB |
+| **Rows** | 2,867,311,464 |
+| **Size** | 399.93 GB |
 | **First Record** | 2024-06-11 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-13 |
 | **Sorting Key** | `slot, tx_idx` |
 
 **Columns:**
@@ -1491,18 +1812,18 @@ SELECT * FROM default.pfamm_migrations LIMIT 10
 
 **Latest Record Sample:**
 
-[View on Solscan](https://solscan.io/tx/b'4UFCBuakMyP8hWaNqeg4bxRrd2oc5QeBXqUfWu2gHpcKz91o1Xc5gzNJqdh8jv2HxUhRL8ALpUHcjQAfjTinQp52\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00')
+[View on Solscan](https://solscan.io/tx/b'23W1oUbfZ4obzVBdJjK4nGStjGCrcHZPq4jEtrJzmsZ4onMWC2KmKkKvdu9J4S86JyNbNJcFYu9seRG12r4fS7Ue\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00')
 
 | Column | Value |
 |--------|-------|
-| `block_time` | `2026-11-23 03:10:28` |
-| `slot` | `472,920,860` |
-| `tx_idx` | `339` |
-| `signing_wallet` | `b'BwWK17cbHxwWBKZkUYvzxLcNQ1YVyaFezduWbtm2de6s\x00` |
-| `direction` | `buy` |
-| `base_coin` | `b'J7p78Q6PASjoBMFZwAgw41rgYGinYr8MkaV1xwJipump\x00` |
-| `base_coin_amount` | `3,387,437,856,255` |
-| `quote_coin_amount` | `60,322,685` |
+| `block_time` | `2026-12-13 15:51:05` |
+| `slot` | `481,198,533` |
+| `tx_idx` | `302` |
+| `signing_wallet` | `b'TTBaLX72PsGXUftdN2URLCLy5xvRcb5G5DnHBHrsnD7\x00\` |
+| `direction` | `sell` |
+| `base_coin` | `b'2HKJMf5X2o5Pc4Aw9HYz3wsfJyUkFd3t6h2Rz7Jgpump\x00` |
+| `base_coin_amount` | `696,731,625,862` |
+| `quote_coin_amount` | `19,988,316` |
 
 **Example Query:**
 
@@ -1571,10 +1892,10 @@ SELECT * FROM default.pumpfun_amm_admin_set_coin_creator LIMIT 10
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | MergeTree |
-| **Rows** | 4,506,092 |
-| **Size** | 665.5 MB |
+| **Rows** | 5,558,791 |
+| **Size** | 793.6 MB |
 | **First Record** | 2026-02-15 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-13 |
 | **Partition Key** | `toYYYYMMDD(block_time)` |
 | **Sorting Key** | `slot, ix_idx` |
 
@@ -1601,18 +1922,18 @@ SELECT * FROM default.pumpfun_amm_admin_set_coin_creator LIMIT 10
 
 **Latest Record Sample:**
 
-[View on Solscan](https://solscan.io/tx/42peCUUygTWdcVwxsjfawPKsEZPPfmseVLrjHWE7zDFeo6Ftpw37yARwDYfRMi9jPLxf6K5j6mrybHQTndaSYxHc)
+[View on Solscan](https://solscan.io/tx/5ZcqFPBkxxVpPSAVGUWXd8y5tFxBfjTaAV5aY6LGkB1GndE6Q9iAQE5AVU12Ccb2ausQ9iGc6mLnKCK2urtR3PmF)
 
 | Column | Value |
 |--------|-------|
-| `block_time` | `2026-11-23 03:10:27` |
-| `block_date_utc` | `2026-11-23` |
-| `slot` | `472,920,854` |
-| `tx_idx` | `122` |
-| `ix_idx` | `4` |
-| `signature` | `42peCUUygTWdcVwxsjfawPKsEZPPfmseVLrjHWE7zDFeo6F...` |
-| `fee_payer` | `8vosaDy9sodnfkDNVemNwKQUDPT7x4AwQTusoozQrALD` |
-| `provided_gas_fee` | `30,000` |
+| `block_time` | `2026-12-13 15:51:07` |
+| `block_date_utc` | `2026-12-13` |
+| `slot` | `481,198,545` |
+| `tx_idx` | `26` |
+| `ix_idx` | `13` |
+| `signature` | `5ZcqFPBkxxVpPSAVGUWXd8y5tFxBfjTaAV5aY6LGkB1GndE...` |
+| `fee_payer` | `9exjwyTRXjdYSqj3PpQVRtHUckfn4VTFWkZF8NTgG2xP` |
+| `provided_gas_fee` | `100,000` |
 
 **Example Query:**
 
@@ -1627,10 +1948,10 @@ SELECT * FROM default.pumpfun_creator_fee_distributions LIMIT 10
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | ReplacingMergeTree |
-| **Rows** | 20,195,365 |
-| **Size** | 5.84 GB |
+| **Rows** | 21,058,893 |
+| **Size** | 6.21 GB |
 | **First Record** | 2024-01-17 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-13 |
 | **Sorting Key** | `slot, tx_idx` |
 
 **Columns:**
@@ -1681,18 +2002,18 @@ SELECT * FROM default.pumpfun_creator_fee_distributions LIMIT 10
 
 **Latest Record Sample:**
 
-[View on Solscan](https://solscan.io/tx/1HRz4hsAYqsLdSyAsW5EbE2r3RP79JwjHFvjuPqip7V5emMnY2WusUKJ8CuokciVc3f7LEAEMjg7saPiUgQiudJ)
+[View on Solscan](https://solscan.io/tx/2HPLaFShPniEVo8ycwnihvXtsE4zHRE8mxbikub4Ljzjd6Cf8FPmp6MaukBEafXRqSW5z2STBeK8pjF43ez4FWpH)
 
 | Column | Value |
 |--------|-------|
-| `block_time` | `2026-11-23 03:10:27` |
-| `slot` | `472,920,853` |
-| `tx_idx` | `27` |
-| `creator` | `b'6b4gt1WWkyHgRuq2JUjdaucLbAtRXeYFZD9ZDS3PK2aw\x00` |
-| `name` | `b'Ahh Almost Almost\x00\x00\x00'` |
-| `symbol` | `b'Almost\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'` |
-| `url` | `b'https://j7m.io/metadata/f9883051d4e045f0.json\x0` |
-| `mint` | `b'cBh2QtnDWrtfPMwdRiqAZTu6UvWPvQxmWwTff4npump\x00\` |
+| `block_time` | `2026-12-13 15:51:17` |
+| `slot` | `481,198,588` |
+| `tx_idx` | `261` |
+| `creator` | `b'FY8EQyXxVTMFHVfgPC23Dj8q6C9BSC4D1P6594PBDgcc\x00` |
+| `name` | `b'crazytrump\x00\x00\x00\x00\x00\x00\x00\x00\x00\x` |
+| `symbol` | `b'CRAZYTRUMP\x00\x00\x00\x00\x00\x00'` |
+| `url` | `b'https://j7m.io/metadata/cfeaebfc78ba4e76.json\x0` |
+| `mint` | `b'HAjEu2EyUqQc4CasJKobb81iDe2JcsYUq8gkw7oYA2A1\x00` |
 
 **Example Query:**
 
@@ -1707,10 +2028,10 @@ SELECT * FROM default.pumpfun_token_creation LIMIT 10
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | MergeTree |
-| **Rows** | 2,814,403,073 |
-| **Size** | 418.70 GB |
+| **Rows** | 3,181,608,711 |
+| **Size** | 475.27 GB |
 | **First Record** | 2024-11-01 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-13 |
 | **Partition Key** | `(block_date_utc, failed)` |
 | **Sorting Key** | `slot, tx_idx` |
 
@@ -1756,20 +2077,21 @@ SELECT * FROM default.pumpfun_token_creation LIMIT 10
 | `signers` | `Array(String)` | Transaction signer addresses in message order; ClickHouse arrays use one-based indexing |
 | `is_post_trade` | `UInt8` | Default: `0` |
 | `terminal` | `LowCardinality(String)` | Default: `''` |
+| `top_level_ix_idx` | `Int16` | Default: `-1` |
 
 **Latest Record Sample:**
 
-[View on Solscan](https://solscan.io/tx/3eFR8eYFaGmsie2ZNJSouKR6QuY6AAHwfxKKBEdxGE558WN7DxVUcBosc7LpY9K7PDyUmGbobSTFiDYMVBn6v3oN)
+[View on Solscan](https://solscan.io/tx/4rJpudwmKvoCfV2wepsmo4L5J8Hke9MKMbtka6bb1WTav5R2DXHVboQvD8Lyez2ycwdXLHS6axkLaKZWfNQXvGYS)
 
 | Column | Value |
 |--------|-------|
-| `block_time` | `2026-11-23 03:10:32` |
-| `block_date_utc` | `2026-11-23` |
-| `slot` | `472,920,875` |
-| `tx_idx` | `176` |
-| `ix_idx` | `13` |
-| `signing_wallet` | `abcdEvoXux3WaRi8RBujiNuoXmrXdVZTFcY5cuPgS2L` |
-| `fee_payer` | `abcdEvoXux3WaRi8RBujiNuoXmrXdVZTFcY5cuPgS2L` |
+| `block_time` | `2026-12-13 15:51:26` |
+| `block_date_utc` | `2026-12-13` |
+| `slot` | `481,198,631` |
+| `tx_idx` | `387` |
+| `ix_idx` | `1` |
+| `signing_wallet` | `9w2o2bTtew7nF8o5htef19PwwPDDusAyTueMtZkPLFDL` |
+| `fee_payer` | `9w2o2bTtew7nF8o5htef19PwwPDDusAyTueMtZkPLFDL` |
 | `direction` | `buy` |
 
 **Example Query:**
@@ -1853,10 +2175,10 @@ PumpSwap swaps with separate curve, LP-pool and user quote amounts. Use pool_quo
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | MergeTree |
-| **Rows** | 5,891,859,434 |
-| **Size** | 2261.00 GB |
-| **First Record** | 2025-11-23 |
-| **Last Record** | 2026-11-23 |
+| **Rows** | 6,071,056,638 |
+| **Size** | 2359.98 GB |
+| **First Record** | 2025-12-13 |
+| **Last Record** | 2026-12-13 |
 | **Partition Key** | `block_date_utc` |
 | **Sorting Key** | `slot, tx_idx` |
 | **TTL** | `block_date_utc + toIntervalYear(1)` |
@@ -1917,19 +2239,26 @@ PumpSwap swaps with separate curve, LP-pool and user quote amounts. Use pool_quo
 | `num_signatures` | `UInt8` | Number of signatures on the transaction |
 | `signers` | `Array(String)` | Transaction signer addresses in message order; ClickHouse arrays use one-based indexing |
 | `terminal` | `LowCardinality(String)` | Default: `''` |
+| `ix_idx` | `Int16` | Instruction index within the transaction |
+| `top_level_ix_idx` | `Int16` | Default: `-1` |
+| `hop` | `UInt8` | Default: `0` |
+| `instruction_type` | `LowCardinality(String)` | Decoded protocol instruction name; interpret optional event fields in the context of this instruction |
+| `base_token_amount_requested` | `UInt64` | Default: `0` |
+| `quote_token_amount_requested` | `UInt64` | Default: `0` |
+| `base_token_amount_limit` | `UInt64` | Default: `0` |
 
 **Latest Record Sample:**
 
-[View on Solscan](https://solscan.io/tx/4Z9ruBPCdZmTLhooxgsv1RuFiqpiZQ2TeMg6vkp9YF4koCXhduHyjCdjyvz4TFT53FcdsHj5szQMj1C6MPvVQuD6)
+[View on Solscan](https://solscan.io/tx/4oBpsEpwd1xyDMiRfRePTrCimW6Fh38ZqChp5mnywrdUqM2QjTCkAnMddS3YZfMyTuu5uoMdPvybWsKfyzri6kWj)
 
 | Column | Value |
 |--------|-------|
-| `block_time` | `2026-11-23 03:10:44` |
-| `block_date_utc` | `2026-11-23` |
-| `slot` | `472,920,934` |
-| `tx_idx` | `206` |
-| `signing_wallet` | `6maDCLUUuvRtbmxJq6bQD2UTDfJs8cLQUYaStVbiWSso` |
-| `fee_payer` | `6maDCLUUuvRtbmxJq6bQD2UTDfJs8cLQUYaStVbiWSso` |
+| `block_time` | `2026-12-13 15:55:39` |
+| `block_date_utc` | `2026-12-13` |
+| `slot` | `481,199,816` |
+| `tx_idx` | `219` |
+| `signing_wallet` | `2ToUVJPYP6Nd1aMZsvDs3hBicaXbUkXobjDFK6uhEdpC` |
+| `fee_payer` | `2ToUVJPYP6Nd1aMZsvDs3hBicaXbUkXobjDFK6uhEdpC` |
 | `direction` | `S` |
 | `base_token` | `So11111111111111111111111111111111111111112` |
 
@@ -2017,6 +2346,109 @@ LIMIT 10
 
 ---
 
+### pumpswap_failed_swaps
+
+PumpSwap swap instructions in transactions that failed, one row per instruction, with the error and what the instruction asked for. Every row has failed = 1. The event columns (amounts, reserves, fees) are filled only when event_decoded = 1, which happens when the swap itself ran and a later instruction made the transaction fail; otherwise use the *_requested and *_limit columns. direction is B (buy) or S (sell).
+
+| Statistic | Value |
+|-----------|-------|
+| **Engine** | Distributed |
+| **Rows** | 54,999,066 |
+| **First Record** | 2026-12-05 |
+| **Last Record** | 2026-12-13 |
+
+**Columns:**
+
+| Column | Type | Description |
+|--------|------|-------------|
+| `block_time` | `DateTime` | UTC timestamp when the block was produced |
+| `block_date_utc` | `Date` | UTC date of the block (for partitioning) |
+| `slot` | `UInt32` | Solana slot number (block height) |
+| `tx_idx` | `UInt16` | Transaction index within the block |
+| `signing_wallet` | `String` | Wallet address that signed the transaction |
+| `fee_payer` | `String` | Wallet that paid the transaction fee |
+| `direction` | `LowCardinality(String)` | B for buy, S for sell |
+| `base_token` | `String` | Base token mint address |
+| `quote_token` | `String` | Quote token mint address |
+| `base_token_amount` | `UInt64` | Base token amount (raw units) |
+| `quote_token_amount` | `UInt64` | Raw event quote amount; its meaning varies between regular, exact-quote and routed buys. Use the explicit flow columns for accounting |
+| `quote_token_amount_limit` | `UInt64` | Maximum quote token amount limit |
+| `quote_token_amount_without_lp_fee` | `UInt64` | Newly written buys: net curve amount (swap_quote_amount); sells: pool_quote_amount. Historical buys used the raw event amount including LP fees |
+| `pool_quote_amount` | `UInt64` | Raw quote amount entering LP liquidity on a buy or leaving it on a sell; reconciles the pricing-reserve movement |
+| `swap_quote_amount` | `UInt64` | Quote amount priced on the curve, excluding all fees |
+| `user_quote_amount` | `UInt64` | Total quote paid by the user on buys or received on sells, including the effect of all fees |
+| `fees_retained_in_pool` | `UInt64` | Protocol fees minus buyback fees, plus creator fees retained in the quote vault for v2 or multi-hop swaps; zero for v1. Historical rows may use the default zero |
+| `user_base_token_account` | `String` | User's base token account |
+| `user_quote_token_account` | `String` | User's quote token account |
+| `user_base_token_reserves` | `UInt64` | User's base token balance |
+| `user_quote_token_reserves` | `UInt64` | User's quote token balance |
+| `pool_base_token_reserves_before` | `UInt64` | Pool base token reserves before swap |
+| `pool_quote_token_reserves_before` | `UInt64` | Pool quote token reserves before swap |
+| `pool_base_token_reserves_after` | `UInt64` | Pool base token reserves after swap |
+| `pool_quote_token_reserves_after` | `UInt64` | Post-swap pricing reserve; add fees_retained_in_pool for the quote vault balance. Historical rows written before the quote-flow correction used the raw quote_token_amount |
+| `lp_fee_basis_points` | `UInt16` | LP fee in basis points |
+| `lp_fee` | `UInt64` | LP fee amount |
+| `protocol_fee_basis_points` | `UInt16` | Protocol fee in basis points |
+| `protocol_fee` | `UInt64` | Protocol fee amount |
+| `protocol_fee_recipient` | `LowCardinality(String)` | Protocol fee recipient; the System Program address indicates fees retained in the pool. Historical rows may be empty |
+| `signature` | `String` | Transaction signature (base58 encoded) |
+| `provided_gas_fee` | `UInt64` | Gas fee provided for the transaction (lamports) |
+| `provided_gas_limit` | `UInt64` | Compute unit limit requested |
+| `fee` | `UInt64` | Transaction fee paid (lamports) |
+| `consumed_gas` | `UInt64` | Compute units actually consumed |
+| `pool` | `String` | Pool account address |
+| `is_exact_quote` | `UInt8` | Whether quote amount was exact (1=yes, 0=no) |
+| `parent_program` | `String` | Parent program that invoked this instruction (for CPI calls) |
+| `top_level_transfers_json` | `String` | JSON array of top-level SOL/token transfers in the transaction |
+| `coin_creator` | `String` | Default: `''` |
+| `coin_creator_fees_basis_points` | `UInt64` | Default: `0` |
+| `coin_creator_fees` | `UInt64` | Default: `0` |
+| `cash_back_fees_basis_points` | `UInt64` | Default: `0` |
+| `cash_back_fees` | `UInt64` | Default: `0` |
+| `buy_back_fees_basis_points` | `UInt64` | Buyback share of the protocol fee, in basis points |
+| `buy_back_fees` | `UInt64` | Buyback component of protocol_fee in raw quote-token units; do not add it to the total fee a second time |
+| `virtual_quote_reserves` | `Int128` | Default: `0` |
+| `can_boost` | `UInt8` | Default: `0` |
+| `base_supply` | `UInt64` | Default: `0` |
+| `num_signatures` | `UInt8` | Number of signatures on the transaction |
+| `signers` | `Array(String)` | Transaction signer addresses in message order; ClickHouse arrays use one-based indexing |
+| `terminal` | `LowCardinality(String)` | Trading terminal or bot identified from the transaction, empty when unknown |
+| `failed` | `UInt8` | Whether the transaction failed (1=yes, 0=no) |
+| `ix_idx` | `Int16` | Instruction index within the transaction |
+| `top_level_ix_idx` | `Int16` | Index of the top-level instruction that contains this swap |
+| `hop` | `UInt8` | 0 for a direct swap; 1, 2 or 3 for the legs of a multi-hop swap |
+| `instruction_type` | `LowCardinality(String)` | Decoded protocol instruction name; interpret optional event fields in the context of this instruction |
+| `base_token_amount_requested` | `UInt64` | Base amount the instruction asked for (sells, exact-base buys), in raw units |
+| `quote_token_amount_requested` | `UInt64` | Quote amount the instruction asked to spend (exact-quote buys), in raw units |
+| `base_token_amount_limit` | `UInt64` | Slippage limit on the base amount set by the instruction, in raw units |
+| `event_decoded` | `UInt8` | Whether the PumpSwap event was decoded (1): the swap executed before the transaction failed, and the event columns are filled |
+| `error` | `String` | Transaction error as JSON: InstructionError with the failing instruction index and the custom program error code |
+| `error_ix_idx` | `Int16` | Index of the top-level instruction that failed |
+| `error_code` | `Int64` | Custom program error code from error, or the built-in error number |
+
+**Latest Record Sample:**
+
+[View on Solscan](https://solscan.io/tx/2w2hFsneFvoApik4s2zdEE8zSyFcZKPVKLyrWbg7S74fhwBTBEKmPdjQUbAnKFWLYhCQdLH2rdmGaBKsQ9UiCvNk)
+
+| Column | Value |
+|--------|-------|
+| `block_time` | `2026-12-13 15:59:37` |
+| `block_date_utc` | `2026-12-13` |
+| `slot` | `481,200,923` |
+| `tx_idx` | `262` |
+| `signing_wallet` | `4h3PFUNwFJbGS7gA9aNK1dm7MvQRjwW2t7CarNVwRfYi` |
+| `fee_payer` | `4h3PFUNwFJbGS7gA9aNK1dm7MvQRjwW2t7CarNVwRfYi` |
+| `direction` | `S` |
+| `base_token` | `BgbZcbdbcdfigFtdqQjYzBSoJMUY8akNhdRMStzPpump` |
+
+**Example Query:**
+
+<ClickHouseSqlExample database="solana">
+SELECT * FROM default.pumpswap_failed_swaps LIMIT 10
+</ClickHouseSqlExample>
+
+---
+
 ### quote_closing_prices
 
 Daily quote-asset conversion rates with chain, date and provenance. Rates convert raw quote amounts to six-decimal USD units; amount_raw * price_usd / 1e6 gives USD.
@@ -2024,10 +2456,10 @@ Daily quote-asset conversion rates with chain, date and provenance. Rates conver
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | MergeTree |
-| **Rows** | 138,094 |
-| **Size** | 116.7 MB |
+| **Rows** | 224,283 |
+| **Size** | 149.6 MB |
 | **First Record** | 2026-09-18 |
-| **Last Record** | 2026-11-22 |
+| **Last Record** | 2026-12-12 |
 | **Partition Key** | `toYYYYMM(date)` |
 | **Sorting Key** | `chain, date, quote_token` |
 
@@ -2068,10 +2500,10 @@ SELECT * FROM default.quote_closing_prices LIMIT 10
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | MergeTree |
-| **Rows** | 45,870,609 |
-| **Size** | 16.83 GB |
-| **First Record** | 2026-08-25 |
-| **Last Record** | 2026-11-23 |
+| **Rows** | 35,537,506 |
+| **Size** | 11.84 GB |
+| **First Record** | 2026-09-14 |
+| **Last Record** | 2026-12-13 |
 | **Partition Key** | `block_date_utc` |
 | **Sorting Key** | `slot, tx_idx` |
 | **TTL** | `block_date_utc + toIntervalDay(90)` |
@@ -2114,21 +2546,23 @@ SELECT * FROM default.quote_closing_prices LIMIT 10
 | `max_amount_in` | `UInt64` | Maximum input allowed by the swap instruction, in raw token units |
 | `signers` | `Array(String)` | Transaction signer addresses in message order; ClickHouse arrays use one-based indexing |
 | `terminal` | `LowCardinality(String)` | Default: `''` |
+| `ix_idx` | `Int16` | Instruction index within the transaction |
+| `top_level_ix_idx` | `Int16` | Default: `-1` |
 
 **Latest Record Sample:**
 
-[View on Solscan](https://solscan.io/tx/b'2BseEXKi8Tgmcsz5fJGrqMgQ6znmYu36BF17aDiTDEAVzFaTSFieNGheG3T9A5dFSGmXqNgqJFiukxcddxCsbX4J\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00')
+[View on Solscan](https://solscan.io/tx/b'51W3xcPNCFzPZYTqSAt5sPdVoJ7nReYSGUTR4HFKZJP43WkhTz4Ztsn6fgoKxUpjgsU4xvYtLUG6cNkNErpaAGZF\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00')
 
 | Column | Value |
 |--------|-------|
-| `block_time` | `2026-11-23 03:11:08` |
-| `block_date_utc` | `2026-11-23` |
-| `slot` | `472,921,046` |
-| `tx_idx` | `220` |
-| `signing_wallet` | `b'GgGap6tiUKhD8XeUZaHpVB3rerb3zKWNouWQJHozDujt\x00` |
-| `direction` | `B` |
+| `block_time` | `2026-12-13 15:59:42` |
+| `block_date_utc` | `2026-12-13` |
+| `slot` | `481,200,948` |
+| `tx_idx` | `42` |
+| `signing_wallet` | `b'CsVdJ8WH8Q9eHSTRpwtwN3TYApm24QnLKYUMNxJ3DaED\x00` |
+| `direction` | `S` |
 | `base_coin` | `b'So11111111111111111111111111111111111111112\x00\` |
-| `quote_coin` | `b'Dfh5DzRgSvvCFDoYc2ciTkMrbDfRKybA4SoFbPmApump\x00` |
+| `quote_coin` | `b'61V8vBaqAGMpgDQi4JcAwo1dmBGHsyhzodcPqnEVpump\x00` |
 
 **Example Query:**
 
@@ -2145,10 +2579,10 @@ Raydium CLMM limit-order lifecycle instructions, including fills and settlements
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | MergeTree |
-| **Rows** | 78,731 |
-| **Size** | 11.2 MB |
+| **Rows** | 1,113,523 |
+| **Size** | 100.6 MB |
 | **First Record** | 2026-08-31 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-13 |
 | **Partition Key** | `(block_date_utc, failed)` |
 | **Sorting Key** | `slot, tx_idx` |
 
@@ -2193,18 +2627,18 @@ Raydium CLMM limit-order lifecycle instructions, including fills and settlements
 
 **Latest Record Sample:**
 
-[View on Solscan](https://solscan.io/tx/2aVK1oNsBTU71wBBiCVqAPxRQmin4MYJb8FXv3AQCt1Zpv6bfTst9bQHogLFTavCmEepiai3DNCKGzHRA8BTBfm9)
+[View on Solscan](https://solscan.io/tx/jBJQMmw9ZnoZT44fpPmojGsM9z1j5aBoK8h7jqjooJz1NhFC5AVEL33L4jb3oV6WNUKUPmvoGEfCA8Ey8K4hoAU)
 
 | Column | Value |
 |--------|-------|
-| `block_time` | `2026-11-23 03:08:11` |
-| `block_date_utc` | `2026-11-23` |
-| `slot` | `472,920,218` |
-| `tx_idx` | `144` |
-| `ix_idx` | `2` |
-| `signature` | `2aVK1oNsBTU71wBBiCVqAPxRQmin4MYJb8FXv3AQCt1Zpv6...` |
-| `fee_payer` | `2r7e28M8EbQptAtFtLH37RFw7dMzv72LYRGZMuAr9Kjh` |
-| `signing_wallet` | `2r7e28M8EbQptAtFtLH37RFw7dMzv72LYRGZMuAr9Kjh` |
+| `block_time` | `2026-12-13 15:57:40` |
+| `block_date_utc` | `2026-12-13` |
+| `slot` | `481,200,379` |
+| `tx_idx` | `276` |
+| `ix_idx` | `1` |
+| `signature` | `jBJQMmw9ZnoZT44fpPmojGsM9z1j5aBoK8h7jqjooJz1NhF...` |
+| `fee_payer` | `Ray8HHtixhL9zvnokMyELCVGp622PDPJj96zcVC9RWp` |
+| `signing_wallet` | `Ray8HHtixhL9zvnokMyELCVGp622PDPJj96zcVC9RWp` |
 
 **Example Query:**
 
@@ -2221,10 +2655,10 @@ Raydium CLMM position and liquidity instructions with tick bounds, deposited/wit
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | MergeTree |
-| **Rows** | 2,438,011 |
-| **Size** | 510.8 MB |
+| **Rows** | 2,974,777 |
+| **Size** | 612.3 MB |
 | **First Record** | 2024-11-01 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-13 |
 | **Partition Key** | `(block_date_utc, failed)` |
 | **Sorting Key** | `slot, tx_idx` |
 
@@ -2274,18 +2708,18 @@ Raydium CLMM position and liquidity instructions with tick bounds, deposited/wit
 
 **Latest Record Sample:**
 
-[View on Solscan](https://solscan.io/tx/36jaYUEDF9f6hjtcmH7cnYA5BtGH8AqTR8v2j7LBxG5bUG7y5HVhDdBx7VAedYv12nzQ5Gtozt4pBWUQtbqD4kkC)
+[View on Solscan](https://solscan.io/tx/5Zs8LcX2RRKEhM7c3vy3S4wFLC4nUy9W9yWZtJJNEp3csnw4zU3fwEKcm839ue1e66qSxMenW5rh2qdayyWmtQqH)
 
 | Column | Value |
 |--------|-------|
-| `block_time` | `2026-11-23 03:10:23` |
-| `block_date_utc` | `2026-11-23` |
-| `slot` | `472,920,833` |
-| `tx_idx` | `134` |
-| `ix_idx` | `1` |
-| `signature` | `36jaYUEDF9f6hjtcmH7cnYA5BtGH8AqTR8v2j7LBxG5bUG7...` |
-| `fee_payer` | `HU3bsSLMoJRzREe2qakCgrFpXky6NH2xpa3AfQfh1MaG` |
-| `signing_wallet` | `kN1kEznaF5Xbd8LYuqtEFcxzWSBk5Fv6ygX6SqEGJVy` |
+| `block_time` | `2026-12-13 16:00:33` |
+| `block_date_utc` | `2026-12-14` |
+| `slot` | `481,201,180` |
+| `tx_idx` | `379` |
+| `ix_idx` | `2` |
+| `signature` | `5Zs8LcX2RRKEhM7c3vy3S4wFLC4nUy9W9yWZtJJNEp3csnw...` |
+| `fee_payer` | `DDEw7LcjzrDwpUGKMtDCVZKixd9ZGykCCA2VRDfojQsq` |
+| `signing_wallet` | `DDEw7LcjzrDwpUGKMtDCVZKixd9ZGykCCA2VRDfojQsq` |
 
 **Example Query:**
 
@@ -2302,10 +2736,10 @@ Raydium concentrated-liquidity pool creation instructions and initial tick/price
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | MergeTree |
-| **Rows** | 10,215 |
-| **Size** | 5.1 MB |
+| **Rows** | 10,622 |
+| **Size** | 5.5 MB |
 | **First Record** | 2026-08-31 |
-| **Last Record** | 2026-11-22 |
+| **Last Record** | 2026-12-13 |
 | **Partition Key** | `(block_date_utc, failed)` |
 | **Sorting Key** | `slot, tx_idx` |
 
@@ -2348,18 +2782,18 @@ Raydium concentrated-liquidity pool creation instructions and initial tick/price
 
 **Latest Record Sample:**
 
-[View on Solscan](https://solscan.io/tx/52KEs1siA1BQEW9QuPuQiDhkbBPb6gRCspd1rFas8MB2BcTpXc8eQXw15T7oyGd1q2m3dxEjmJg4TgDYwDW4VvJ7)
+[View on Solscan](https://solscan.io/tx/3KimjLpF7B1EKfoBjxZfkB6BZEHw8fBgphCjbm9juz9mSsHVRfkysSfJ5a71z8L1Ttej4gvewruwhgHcVYsLpxMu)
 
 | Column | Value |
 |--------|-------|
-| `block_time` | `2026-11-22 23:42:57` |
-| `block_date_utc` | `2026-11-23` |
-| `slot` | `472,862,962` |
-| `tx_idx` | `128` |
-| `ix_idx` | `0` |
-| `signature` | `52KEs1siA1BQEW9QuPuQiDhkbBPb6gRCspd1rFas8MB2BcT...` |
-| `fee_payer` | `GW3cgHoi4nqjv46xKoSWU4xHpe3PgwtBSUrquAgrBKNy` |
-| `signing_wallet` | `GW3cgHoi4nqjv46xKoSWU4xHpe3PgwtBSUrquAgrBKNy` |
+| `block_time` | `2026-12-13 13:30:23` |
+| `block_date_utc` | `2026-12-13` |
+| `slot` | `481,159,162` |
+| `tx_idx` | `80` |
+| `ix_idx` | `3` |
+| `signature` | `3KimjLpF7B1EKfoBjxZfkB6BZEHw8fBgphCjbm9juz9mSsH...` |
+| `fee_payer` | `ESp3iMAcFVHCXHU8F4uBne76LbNgLGrdUYyWZh6dLnJ6` |
+| `signing_wallet` | `ESp3iMAcFVHCXHU8F4uBne76LbNgLGrdUYyWZh6dLnJ6` |
 
 **Example Query:**
 
@@ -2376,10 +2810,10 @@ Raydium CLMM swaps with input/output mints, raw amounts, transfer/trade fees and
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | MergeTree |
-| **Rows** | 257,861,826 |
-| **Size** | 88.53 GB |
+| **Rows** | 317,636,756 |
+| **Size** | 104.38 GB |
 | **First Record** | 2024-11-01 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-13 |
 | **Partition Key** | `(block_date_utc, failed)` |
 | **Sorting Key** | `slot, tx_idx` |
 
@@ -2429,21 +2863,22 @@ Raydium CLMM swaps with input/output mints, raw amounts, transfer/trade fees and
 | `max_amount_in` | `UInt64` | Maximum input allowed by the swap instruction, in raw token units |
 | `signers` | `Array(String)` | Transaction signer addresses in message order; ClickHouse arrays use one-based indexing |
 | `terminal` | `LowCardinality(String)` | Default: `''` |
+| `top_level_ix_idx` | `Int16` | Default: `-1` |
 
 **Latest Record Sample:**
 
-[View on Solscan](https://solscan.io/tx/5M8uZgE3FNX2wEg1wPSJ84cY5r3Hr2pFv2DzKLfYJvX2syxjpB3sdCRDSuQFc8315NgBAFCNZk3G8D1J2MUQK2Ks)
+[View on Solscan](https://solscan.io/tx/2MDj7dL4SkRsXQtqboxLs73zLLRzyz9mEXN3JraPUreqArbAKR7HKEQTGH9WF7WfHEdfGXHvZWZZL28DgmqEQX4y)
 
 | Column | Value |
 |--------|-------|
-| `block_time` | `2026-11-23 03:11:11` |
-| `block_date_utc` | `2026-11-23` |
-| `slot` | `472,921,060` |
-| `tx_idx` | `138` |
-| `ix_idx` | `4` |
-| `signature` | `5M8uZgE3FNX2wEg1wPSJ84cY5r3Hr2pFv2DzKLfYJvX2syx...` |
-| `fee_payer` | `HYe4vSaEGqQKnDrxWDrk3o5H2gznv7qtij5G6NNG8WHd` |
-| `signing_wallet` | `CsVdJ8WH8Q9eHSTRpwtwN3TYApm24QnLKYUMNxJ3DaED` |
+| `block_time` | `2026-12-13 16:01:14` |
+| `block_date_utc` | `2026-12-14` |
+| `slot` | `481,201,372` |
+| `tx_idx` | `179` |
+| `ix_idx` | `15` |
+| `signature` | `2MDj7dL4SkRsXQtqboxLs73zLLRzyz9mEXN3JraPUreqArb...` |
+| `fee_payer` | `FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT` |
+| `signing_wallet` | `CapuXNQoDviLvU1PxFiizLgPNQCxrsag1uMeyk6zLVps` |
 
 **Example Query:**
 
@@ -2458,10 +2893,10 @@ SELECT * FROM default.raydium_clmm_swaps LIMIT 10
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | MergeTree |
-| **Rows** | 49,492,393 |
-| **Size** | 14.66 GB |
-| **First Record** | 2026-08-25 |
-| **Last Record** | 2026-11-23 |
+| **Rows** | 44,582,775 |
+| **Size** | 13.14 GB |
+| **First Record** | 2026-09-14 |
+| **Last Record** | 2026-12-13 |
 | **Partition Key** | `block_date_utc` |
 | **Sorting Key** | `slot, tx_idx` |
 | **TTL** | `block_date_utc + toIntervalDay(90)` |
@@ -2510,21 +2945,23 @@ SELECT * FROM default.raydium_clmm_swaps LIMIT 10
 | `creator_fee` | `UInt64` | Default: `0` |
 | `creator_fee_on_input` | `Bool` | Default: `false` |
 | `event_missing` | `Bool` | Default: `false` |
+| `ix_idx` | `Int16` | Instruction index within the transaction |
+| `top_level_ix_idx` | `Int16` | Default: `-1` |
 
 **Latest Record Sample:**
 
-[View on Solscan](https://solscan.io/tx/2SbSi3L8QViumtdP32nAocS49MqZywcSqiVVyD7wjsCmzJderdRCFZRFMSZL4kCTgy1yvWNcvgVSrBfRF6J23Wjs)
+[View on Solscan](https://solscan.io/tx/3DBReQZ7SSCUTk3CUuTHJYgsLfkJTZxuAng5Bqa4MWLaCQ8jKW4GtE48XM1KqE3qsEL93eGHhFuAodPrVckJsJ1h)
 
 | Column | Value |
 |--------|-------|
-| `block_time` | `2026-11-23 03:11:17` |
-| `block_date_utc` | `2026-11-23` |
-| `slot` | `472,921,088` |
-| `tx_idx` | `191` |
-| `swap_idx` | `9` |
-| `signature` | `2SbSi3L8QViumtdP32nAocS49MqZywcSqiVVyD7wjsCmzJd...` |
-| `fee_payer` | `H8MJqWWnugp5p8Fz6XUYUtMFWTBajF9DsaKxR3qxdfma` |
-| `provided_gas_fee` | `130,925` |
+| `block_time` | `2026-12-13 16:04:44` |
+| `block_date_utc` | `2026-12-14` |
+| `slot` | `481,202,347` |
+| `tx_idx` | `234` |
+| `swap_idx` | `8` |
+| `signature` | `3DBReQZ7SSCUTk3CUuTHJYgsLfkJTZxuAng5Bqa4MWLaCQ8...` |
+| `fee_payer` | `FQdHn3oBCUzNQEzbSLjEJwL69hfxNau4p8eKZvgbc1aU` |
+| `provided_gas_fee` | `20,002` |
 
 **Example Query:**
 
@@ -2539,10 +2976,10 @@ SELECT * FROM default.raydium_cpmm_swaps LIMIT 10
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | MergeTree |
-| **Rows** | 8,607 |
-| **Size** | 7.6 MB |
-| **First Record** | 2025-11-24 |
-| **Last Record** | 2026-11-22 |
+| **Rows** | 8,730 |
+| **Size** | 7.7 MB |
+| **First Record** | 2025-12-13 |
+| **Last Record** | 2026-12-13 |
 | **Partition Key** | `block_date_utc` |
 | **Sorting Key** | `slot, tx_idx` |
 | **TTL** | `block_date_utc + toIntervalYear(1)` |
@@ -2596,17 +3033,17 @@ SELECT * FROM default.raydium_cpmm_swaps LIMIT 10
 
 **Latest Record Sample:**
 
-[View on Solscan](https://solscan.io/tx/4nmVrEsZ2DpqDnh9BjcHkekMTvUWvXaS3o8h8gSWuk2zJPaU2objNEB3GAM4HcEkm7bfurXqX3nr643Gz7UWeLpx)
+[View on Solscan](https://solscan.io/tx/HrZz3JmHRGDfihNS3VZKJjwhxNYkzaH9CZQtAggppUhz9BeCFAe9oe5J4CNkPzyDi5SX8fQvYJAMc6sKkm2Z6cU)
 
 | Column | Value |
 |--------|-------|
-| `signature` | `4nmVrEsZ2DpqDnh9BjcHkekMTvUWvXaS3o8h8gSWuk2zJPa...` |
-| `block_time` | `2026-11-22 18:52:36` |
-| `block_date_utc` | `2026-11-23` |
-| `slot` | `472,781,955` |
-| `tx_idx` | `52` |
+| `signature` | `HrZz3JmHRGDfihNS3VZKJjwhxNYkzaH9CZQtAggppUhz9Be...` |
+| `block_time` | `2026-12-13 15:24:57` |
+| `block_date_utc` | `2026-12-13` |
+| `slot` | `481,191,227` |
+| `tx_idx` | `120` |
 | `payer` | `RAYpQbFNq9i3mu6cKpTKKRwwHFDeK5AuZz8xvxUrCgw` |
-| `base_mint` | `2FYs4vApfj4ErsggpFDfzMv1WvxnyiLtzNEj84mS6TLh` |
+| `base_mint` | `H9kqqEB8vpWLrunQqfSLQpcAwxiycgiQ4qLBkPK73sek` |
 | `quote_mint` | `he1iusmfkpAdwvxLNGV8Y1iSbj4rUy6yMhEA3fotn9A` |
 
 **Example Query:**
@@ -2622,9 +3059,9 @@ SELECT * FROM default.raydium_launchpad_cpmm_migrations LIMIT 10
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | MergeTree |
-| **Rows** | 65 |
-| **Size** | 334.5 KB |
-| **First Record** | 2025-11-27 |
+| **Rows** | 57 |
+| **Size** | 297.9 KB |
+| **First Record** | 2025-12-16 |
 | **Last Record** | 2026-08-14 |
 | **Partition Key** | `block_date_utc` |
 | **Sorting Key** | `slot, tx_idx` |
@@ -2715,10 +3152,10 @@ SELECT * FROM default.raydium_launchpad_migrations LIMIT 10
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | MergeTree |
-| **Rows** | 38,801,322 |
-| **Size** | 10.12 GB |
-| **First Record** | 2025-11-23 |
-| **Last Record** | 2026-11-23 |
+| **Rows** | 39,277,930 |
+| **Size** | 10.38 GB |
+| **First Record** | 2025-12-13 |
+| **Last Record** | 2026-12-13 |
 | **Partition Key** | `block_date_utc` |
 | **Sorting Key** | `slot, tx_idx` |
 | **TTL** | `block_date_utc + toIntervalYear(1)` |
@@ -2767,21 +3204,23 @@ SELECT * FROM default.raydium_launchpad_migrations LIMIT 10
 | `max_amount_in` | `UInt64` | Maximum input allowed by the swap instruction, in raw token units |
 | `signers` | `Array(String)` | Transaction signer addresses in message order; ClickHouse arrays use one-based indexing |
 | `terminal` | `LowCardinality(String)` | Default: `''` |
+| `ix_idx` | `Int16` | Instruction index within the transaction |
+| `top_level_ix_idx` | `Int16` | Default: `-1` |
 
 **Latest Record Sample:**
 
-[View on Solscan](https://solscan.io/tx/2MfAyaBHECETP865LJLjxGFTJXZL6ikRnzVpUWwQ94P3BhXkaF2vdVhfU5efSeYbe1AyxsDiZYWZPi8D2t157o1c)
+[View on Solscan](https://solscan.io/tx/258LDDiWcgnfZ5EQZfqkoS628SrTu1PF5YYfM5xd12KzyTM5s4dmFZ5M1QSA2pvHqZPhf8cqLEUiz3uecwiZU7ZX)
 
 | Column | Value |
 |--------|-------|
-| `block_time` | `2026-11-23 03:11:08` |
-| `block_date_utc` | `2026-11-23` |
-| `slot` | `472,921,047` |
-| `tx_idx` | `167` |
-| `fee_payer` | `GLiCiNEnku3pQsmkVkRvnDLbfUN9BWbsrPDWLdPaADng` |
+| `block_time` | `2026-12-13 16:06:11` |
+| `block_date_utc` | `2026-12-14` |
+| `slot` | `481,202,748` |
+| `tx_idx` | `40` |
+| `fee_payer` | `DK2SxM5KcjMZWVLXcedXJ8sXbnL3nwX4jAgtP7VSqbgu` |
 | `direction` | `B` |
 | `pool_status` | `0` |
-| `pool_state` | `DpcJuRNj5SH9YxpXYLH4y1Y8wYyvF6rskgUSRosoLw8W` |
+| `pool_state` | `6cvzcYimqv2ht3HJfufNaLYRravo8uJvZ6Yk2AS1zvo7` |
 
 **Example Query:**
 
@@ -2865,10 +3304,10 @@ LIMIT 10
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | ReplacingMergeTree |
-| **Rows** | 303,463 |
-| **Size** | 156.2 MB |
+| **Rows** | 323,863 |
+| **Size** | 170.3 MB |
 | **First Record** | 2025-04-16 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-13 |
 | **Sorting Key** | `slot, tx_idx` |
 
 **Columns:**
@@ -2928,18 +3367,18 @@ LIMIT 10
 
 **Latest Record Sample:**
 
-[View on Solscan](https://solscan.io/tx/5E7U4qu6DjfnZzSyHEvpmAxqu8RZx3cBJQZ5sbUA3dxtW67DRTb6fG7GW5qY9hQawbRJWYW1ZyEhMXUwH7jNQd6f)
+[View on Solscan](https://solscan.io/tx/5K3mc2uwqCAVyz7ibw2PRFhu1csoQ3FPrky2ZdcgAahQzbKRYCjYVRLQqHB4os1ZXzD9yUx16SPCyDd4gp4U6Gde)
 
 | Column | Value |
 |--------|-------|
-| `block_time` | `2026-11-23 03:07:35` |
-| `slot` | `472,920,048` |
-| `tx_idx` | `171` |
-| `creator` | `b'GarD29aJghDTjFFi2bnCAxC6q5b7L8oniDBZkbH9Pxb6\x00` |
-| `name` | `b'garden\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x` |
-| `symbol` | `b'GARDEN\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'` |
-| `url` | `b'https://float.mypinata.cloud/ipfs/bafkreih7kpsjs` |
-| `mint` | `b'GARDrXHdfDmcpZGgiCyB4HDemasZQyQdRqCumwvCbxqa\x00` |
+| `block_time` | `2026-12-13 16:03:20` |
+| `slot` | `481,201,952` |
+| `tx_idx` | `247` |
+| `creator` | `b'6ubVq2knBmMdMGa96KkTyijdF1WG1rNYQ5ZeaCTpi3tg\x00` |
+| `name` | `b'Frinkcoin\x00\x00\x00\x00\x00\x00\x00\x00\x00\x0` |
+| `symbol` | `b'FKC\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\` |
+| `url` | `b'https://j7m.io/metadata/42a3912aa12e405e.json\x0` |
+| `mint` | `b'A5swp87BJ5TkbmaoVWEG2bkt7eMcd2zqabQRpHiqHzn1\x00` |
 
 **Example Query:**
 
@@ -2956,10 +3395,10 @@ First-funding resolution records per wallet, including status, provenance and si
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | ReplacingMergeTree |
-| **Rows** | 1,861,530 |
-| **Size** | 721.8 MB |
+| **Rows** | 2,426,870 |
+| **Size** | 952.5 MB |
 | **First Record** | 1969-12-31 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-13 |
 | **Sorting Key** | `wallet` |
 
 **Columns:**
@@ -2995,18 +3434,18 @@ First-funding resolution records per wallet, including status, provenance and si
 
 **Latest Record Sample:**
 
-[View on Solscan](https://solscan.io/tx/2LYjEuwjaJVAcmg8PBD538hKnHDuRAy2Vec8X5swb9tHfBSgPAfUT4uZ3U7rUmH9vvWnCnE22m6UgDgCSUTTgVgB)
+[View on Solscan](https://solscan.io/tx/24jBp3cfr9rJ7GmXR5Jzkshi4HtPSEvzA5RrEM1ZmhsnzqHEz6x2mPMAjSoM7rtKsRit4thT9hX1J19YZze4JKKv)
 
 | Column | Value |
 |--------|-------|
-| `wallet` | `4x9P3mjuSBHpmconmB8uP2i5zE7UAXSJR67RmJecNggf` |
+| `wallet` | `7Y4t2B6LfAdcdEL7iiWBRscXbX2Z72Wfdn92EjkkJcTQ` |
 | `status` | `ok` |
 | `source` | `cache` |
 | `depth` | `0` |
-| `seed_token` | `5TdPK8ewJ4dwCbPyf7rdxGXEdPkLGqxp11QNwED5pump` |
-| `block_time` | `2026-11-23 02:00:18` |
-| `block_date_utc` | `2026-11-23` |
-| `slot` | `472,901,282` |
+| `seed_token` | `xJ75mNzBMMihiiLRrPabchztut2uToX9J6rWAVJpump` |
+| `block_time` | `2026-12-13 14:59:49` |
+| `block_date_utc` | `2026-12-13` |
+| `slot` | `481,184,199` |
 
 **Example Query:**
 
@@ -3021,10 +3460,10 @@ SELECT * FROM default.sol_first_top_ups LIMIT 10
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | MergeTree |
-| **Rows** | 220,769,032 |
-| **Size** | 108.98 GB |
-| **First Record** | 2026-10-23 |
-| **Last Record** | 2026-11-23 |
+| **Rows** | 220,678,194 |
+| **Size** | 107.32 GB |
+| **First Record** | 2026-11-12 |
+| **Last Record** | 2026-12-13 |
 | **Partition Key** | `block_date_utc` |
 | **Sorting Key** | `slot, tx_idx` |
 | **TTL** | `block_date_utc + toIntervalDay(31)` |
@@ -3059,14 +3498,14 @@ SELECT * FROM default.sol_first_top_ups LIMIT 10
 
 **Latest Record Sample:**
 
-[View on Solscan](https://solscan.io/tx/4nCAu8bJkBVBYKeF4YnKUK6SV2Wz88WVjrBU4nwrzbdJjPCnC9MCCR6eH1ug1SSVKhNra9ruHFqKJw54DuX7wbHB)
+[View on Solscan](https://solscan.io/tx/3JespLQgwEuxtX19vZpFwQDoMDiRUm8VZKoUwQ26TuR8mAH4bUco3KqpNagbRFXPqycGKZWDbE55w51oJWSbTag5)
 
 | Column | Value |
 |--------|-------|
-| `block_time` | `2026-11-23 03:11:24` |
-| `block_date_utc` | `2026-11-23` |
-| `slot` | `472,921,120` |
-| `tx_idx` | `258` |
+| `block_time` | `2026-12-13 16:07:56` |
+| `block_date_utc` | `2026-12-14` |
+| `slot` | `481,203,234` |
+| `tx_idx` | `237` |
 | `failed` | `0` |
 | `provided_gas_fee` | `0` |
 | `provided_gas_limit` | `0` |
@@ -3085,10 +3524,10 @@ SELECT * FROM default.sol_top_ups LIMIT 10
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | MergeTree |
-| **Rows** | 217,905,957 |
-| **Size** | 11.50 GB |
+| **Rows** | 226,181,206 |
+| **Size** | 12.01 GB |
 | **First Record** | 1969-12-31 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-13 |
 | **Sorting Key** | `slot` |
 
 **Columns:**
@@ -3106,12 +3545,12 @@ SELECT * FROM default.sol_top_ups LIMIT 10
 
 | Column | Value |
 |--------|-------|
-| `block_time` | `2026-11-23 03:11:24` |
-| `slot` | `472,921,120` |
-| `hash` | `b'BzPbi4dsnW8LUAmFWK9BMsy1gQvGRmX8R2asEUZY9y3d\x00` |
-| `validator` | `b'Awes4Tr6TX8JDzEhCZY2QVNimT6iD1zWHzf1vNyGvpLM\x00` |
-| `rewards` | `5,553,095` |
-| `amount_of_transactions` | `305` |
+| `block_time` | `2026-12-13 16:08:26` |
+| `slot` | `481,203,370` |
+| `hash` | `b'9ZDvvR4zkMqVUT1j1YpEDM2PNTbY4wMs25Kasq2SVbND\x00` |
+| `validator` | `b'A1vqhA2fS6K7CvHsJKX1ACcHJFEmyRg4KuR5pctHANy4\x00` |
+| `rewards` | `5,817,980` |
+| `amount_of_transactions` | `329` |
 
 **Example Query:**
 
@@ -3289,10 +3728,10 @@ SELECT * FROM default.solana_token_supply LIMIT 10
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | MergeTree |
-| **Rows** | 279,978,942 |
-| **Size** | 39.47 GB |
-| **First Record** | 2026-10-23 |
-| **Last Record** | 2026-11-23 |
+| **Rows** | 192,246,059 |
+| **Size** | 27.75 GB |
+| **First Record** | 2026-11-12 |
+| **Last Record** | 2026-12-13 |
 | **Partition Key** | `block_date_utc` |
 | **Sorting Key** | `slot, tx_idx` |
 | **TTL** | `block_date_utc + toIntervalDay(31)` |
@@ -3328,18 +3767,18 @@ SELECT * FROM default.solana_token_supply LIMIT 10
 
 **Latest Record Sample:**
 
-[View on Solscan](https://solscan.io/tx/3rV7sbb78EH7wKz1HWdFutq8uUHAAeVXdKCSZaW1WAPpo4xYCUSSikeWVrco4heJZK7coE6XtwuQ2sYvMTuoyNR2)
+[View on Solscan](https://solscan.io/tx/2KtFqtgdjFH7JZMV5uhA7hEtBDdL1cC7BRGwvrF3ztT7oLCByqKZTR236319jcAgAhvKnFPZ8rZDXeD46Jj8MY5y)
 
 | Column | Value |
 |--------|-------|
-| `block_time` | `2026-11-23 03:11:24` |
-| `block_date_utc` | `2026-11-23` |
-| `slot` | `472,921,120` |
-| `tx_idx` | `223` |
+| `block_time` | `2026-12-13 16:08:27` |
+| `block_date_utc` | `2026-12-14` |
+| `slot` | `481,203,378` |
+| `tx_idx` | `379` |
 | `failed` | `0` |
-| `provided_gas_fee` | `1,775,462` |
-| `provided_gas_limit` | `492,287` |
-| `fee` | `1,785,462` |
+| `provided_gas_fee` | `0` |
+| `provided_gas_limit` | `0` |
+| `fee` | `10,000` |
 
 **Example Query:**
 
@@ -3354,10 +3793,10 @@ SELECT * FROM default.token_transfers LIMIT 10
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | MergeTree |
-| **Rows** | 761,702,058 |
-| **Size** | 66.58 GB |
-| **First Record** | 2026-11-18 |
-| **Last Record** | 2026-11-23 |
+| **Rows** | 704,710,000 |
+| **Size** | 61.59 GB |
+| **First Record** | 2026-12-08 |
+| **Last Record** | 2026-12-13 |
 | **Partition Key** | `toYYYYMMDD(toDateTime(entry_timestamp))` |
 | **Sorting Key** | `slot, tx_idx` |
 | **TTL** | `toDateTime(entry_timestamp) + toIntervalDay(5)` |
@@ -3373,14 +3812,14 @@ SELECT * FROM default.token_transfers LIMIT 10
 
 **Latest Record Sample:**
 
-[View on Solscan](https://solscan.io/tx/3KETSxPgoQpt8zZPE8TUAj8uEeFNdtmdJ3oxaN7d5jUYidkkJrvkB5E3x3fHd8sLsVqwp1PVv5TWmhPFkBr85qjL)
+[View on Solscan](https://solscan.io/tx/3twHXLQwDEa6SyNyRVqKR87dcaoK4qvwvdkWXuNtJiSQD2c3w97nUDx4u8K62ijbyhCGCsiAgFtGZJ6fA3USJF5D)
 
 | Column | Value |
 |--------|-------|
-| `slot` | `472,921,130` |
-| `tx_idx` | `1` |
-| `entry_timestamp` | `1.79543e+09` |
-| `signature` | `3KETSxPgoQpt8zZPE8TUAj8uEeFNdtmdJ3oxaN7d5jUYidk...` |
+| `slot` | `481,203,496` |
+| `tx_idx` | `237` |
+| `entry_timestamp` | `1.79721e+09` |
+| `signature` | `3twHXLQwDEa6SyNyRVqKR87dcaoK4qvwvdkWXuNtJiSQD2c...` |
 
 **Example Query:**
 

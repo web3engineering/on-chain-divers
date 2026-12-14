@@ -2,7 +2,7 @@
 
 Robinhood Chain tables and views covering token metadata, Uniswap and launchpad activity, unified swaps, quote prices, wallet funding and token-transfer schemas.
 
-*Last updated: 2026-11-23 11:11 UTC*
+*Last updated: 2026-12-14 00:08 UTC*
 
 import { ClickHouseSqlExample } from '../../components/ClickHouseSqlExample'
 
@@ -12,36 +12,36 @@ import { ClickHouseSqlExample } from '../../components/ClickHouseSqlExample'
 |-------|------|------|
 | [cluster_sinks](#cluster_sinks) | 152,800 | 35.9 MB |
 | [cluster_wallets](#cluster_wallets) | 218,696 | 82.9 MB |
-| [doppler_creations](#doppler_creations) | 246,556 | 111.8 MB |
+| [doppler_creations](#doppler_creations) | 258,389 | 117.1 MB |
 | [doppler_trading](#doppler_trading) | — | View |
-| [flap_creations](#flap_creations) | 398,695 | 160.9 MB |
-| [flap_curve_trades](#flap_curve_trades) | 1,489,113 | 410.3 MB |
+| [flap_creations](#flap_creations) | 408,691 | 164.6 MB |
+| [flap_curve_trades](#flap_curve_trades) | 1,502,119 | 414.4 MB |
 | [flap_migrations](#flap_migrations) | — | View |
 | [flap_trading](#flap_trading) | — | View |
-| [letscash_creations](#letscash_creations) | 11,539 | 5.4 MB |
+| [letscash_creations](#letscash_creations) | 11,540 | 5.4 MB |
 | [letscash_trading](#letscash_trading) | — | View |
 | [long_creations](#long_creations) | — | View |
 | [long_trading](#long_trading) | — | View |
-| [nox_creations](#nox_creations) | 1,143 | 437.8 KB |
+| [nox_creations](#nox_creations) | 1,144 | 438.3 KB |
 | [nox_trading](#nox_trading) | — | View |
 | [noxa_creations](#noxa_creations) | 60,143 | 24.9 MB |
 | [noxa_trading](#noxa_trading) | — | View |
-| [pons_creations](#pons_creations) | 737,583 | 307.8 MB |
-| [pons_curve_trades](#pons_curve_trades) | 34,618,899 | 9.67 GB |
-| [pons_launch_params](#pons_launch_params) | 272,656 | 145.6 MB |
-| [pons_migrations](#pons_migrations) | 10,667 | 4.4 MB |
+| [pons_creations](#pons_creations) | 746,441 | 311.5 MB |
+| [pons_curve_trades](#pons_curve_trades) | 35,176,940 | 9.84 GB |
+| [pons_launch_params](#pons_launch_params) | 281,514 | 151.6 MB |
+| [pons_migrations](#pons_migrations) | 10,745 | 4.4 MB |
 | [pons_trading](#pons_trading) | — | View |
 | [pons_v1_creations](#pons_v1_creations) | 307,023 | 122.4 MB |
 | [pons_v1_trading](#pons_v1_trading) | — | View |
-| [quote_closing_prices](#quote_closing_prices) | 3,245 | 25.7 MB |
-| [swaps](#swaps) | 279,314,675 | 93.87 GB |
+| [quote_closing_prices](#quote_closing_prices) | 4,300 | 33.9 MB |
+| [swaps](#swaps) | 306,968,119 | 104.38 GB |
 | [token_transfers](#token_transfers) | 0 | 0 B |
-| [tokens](#tokens) | 75,098 | 37.1 MB |
-| [uniswap_v3_pools](#uniswap_v3_pools) | 473,510 | 177.8 MB |
-| [uniswap_v3_trades](#uniswap_v3_trades) | 249,327,301 | 62.67 GB |
-| [uniswap_v4_pools](#uniswap_v4_pools) | 1,171,006 | 466.6 MB |
-| [uniswap_v4_trades](#uniswap_v4_trades) | 226,582,107 | 52.56 GB |
-| [varo_creations](#varo_creations) | 10,372 | 5.6 MB |
+| [tokens](#tokens) | 76,338 | 37.6 MB |
+| [uniswap_v3_pools](#uniswap_v3_pools) | 477,027 | 179.0 MB |
+| [uniswap_v3_trades](#uniswap_v3_trades) | 267,080,665 | 67.01 GB |
+| [uniswap_v4_pools](#uniswap_v4_pools) | 1,215,009 | 483.6 MB |
+| [uniswap_v4_trades](#uniswap_v4_trades) | 240,088,016 | 55.99 GB |
+| [varo_creations](#varo_creations) | 10,443 | 5.7 MB |
 | [varo_trading](#varo_trading) | — | View |
 
 ---
@@ -171,10 +171,10 @@ SELECT * FROM robinhood.cluster_wallets LIMIT 10
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | ReplacingMergeTree |
-| **Rows** | 246,556 |
-| **Size** | 111.8 MB |
+| **Rows** | 258,389 |
+| **Size** | 117.1 MB |
 | **First Record** | 2026-07-01 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-14 |
 | **Sorting Key** | `asset` |
 
 **Columns:**
@@ -274,10 +274,10 @@ SELECT * FROM robinhood.doppler_trading LIMIT 10
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | ReplacingMergeTree |
-| **Rows** | 398,695 |
-| **Size** | 160.9 MB |
+| **Rows** | 408,691 |
+| **Size** | 164.6 MB |
 | **First Record** | 2026-07-08 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-13 |
 | **Sorting Key** | `token` |
 
 **Columns:**
@@ -324,10 +324,10 @@ SELECT * FROM robinhood.flap_creations LIMIT 10
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | ReplacingMergeTree |
-| **Rows** | 1,489,113 |
-| **Size** | 410.3 MB |
+| **Rows** | 1,502,119 |
+| **Size** | 414.4 MB |
 | **First Record** | 2026-07-08 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-13 |
 | **Partition Key** | `toYYYYMMDD(block_timestamp)` |
 | **Sorting Key** | `block_number, transaction_index, log_index` |
 
@@ -450,7 +450,7 @@ SELECT * FROM robinhood.flap_trading LIMIT 10
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | ReplacingMergeTree |
-| **Rows** | 11,539 |
+| **Rows** | 11,540 |
 | **Size** | 5.4 MB |
 | **First Record** | 2026-07-10 |
 | **Last Record** | 2026-11-22 |
@@ -649,10 +649,10 @@ SELECT * FROM robinhood.long_trading LIMIT 10
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | ReplacingMergeTree |
-| **Rows** | 1,143 |
-| **Size** | 437.8 KB |
+| **Rows** | 1,144 |
+| **Size** | 438.3 KB |
 | **First Record** | 2026-07-22 |
-| **Last Record** | 2026-11-17 |
+| **Last Record** | 2026-11-28 |
 | **Sorting Key** | `token` |
 
 **Columns:**
@@ -850,10 +850,10 @@ SELECT * FROM robinhood.noxa_trading LIMIT 10
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | ReplacingMergeTree |
-| **Rows** | 737,583 |
-| **Size** | 307.8 MB |
+| **Rows** | 746,441 |
+| **Size** | 311.5 MB |
 | **First Record** | 2026-08-03 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-14 |
 | **Sorting Key** | `token` |
 
 **Columns:**
@@ -902,10 +902,10 @@ SELECT * FROM robinhood.pons_creations LIMIT 10
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | ReplacingMergeTree |
-| **Rows** | 34,618,899 |
-| **Size** | 9.67 GB |
+| **Rows** | 35,176,940 |
+| **Size** | 9.84 GB |
 | **First Record** | 2026-07-21 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-14 |
 | **Partition Key** | `toYYYYMMDD(block_timestamp)` |
 | **Sorting Key** | `block_number, transaction_index, log_index` |
 
@@ -957,10 +957,10 @@ Trace-decoded Pons launch inputs, social metadata, fee settings and launch confi
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | ReplacingMergeTree |
-| **Rows** | 272,656 |
-| **Size** | 145.6 MB |
+| **Rows** | 281,514 |
+| **Size** | 151.6 MB |
 | **First Record** | 2026-09-14 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-14 |
 | **Sorting Key** | `token` |
 
 **Columns:**
@@ -1008,10 +1008,10 @@ SELECT * FROM robinhood.pons_launch_params LIMIT 10
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | ReplacingMergeTree |
-| **Rows** | 10,667 |
+| **Rows** | 10,745 |
 | **Size** | 4.4 MB |
 | **First Record** | 2026-08-04 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-11 |
 | **Sorting Key** | `token` |
 
 **Columns:**
@@ -1214,10 +1214,10 @@ Daily quote-asset closing conversion rates by chain, date and quote token, with 
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | MergeTree |
-| **Rows** | 3,245 |
-| **Size** | 25.7 MB |
+| **Rows** | 4,300 |
+| **Size** | 33.9 MB |
 | **First Record** | 2026-09-18 |
-| **Last Record** | 2026-11-22 |
+| **Last Record** | 2026-12-13 |
 | **Partition Key** | `toYYYYMM(date)` |
 | **Sorting Key** | `chain, date, quote_token` |
 
@@ -1248,10 +1248,10 @@ Unified decoded swap records with venue, pool, trader and raw input/output amoun
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | ReplacingMergeTree |
-| **Rows** | 279,314,675 |
-| **Size** | 93.87 GB |
+| **Rows** | 306,968,119 |
+| **Size** | 104.38 GB |
 | **First Record** | 2026-08-26 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-14 |
 | **Sorting Key** | `transaction_hash, log_index` |
 
 **Columns:**
@@ -1340,10 +1340,10 @@ SELECT * FROM robinhood.token_transfers LIMIT 10
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | ReplacingMergeTree |
-| **Rows** | 75,098 |
-| **Size** | 37.1 MB |
+| **Rows** | 76,338 |
+| **Size** | 37.6 MB |
 | **First Record** | 2026-07-08 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-13 |
 | **Sorting Key** | `token_address` |
 
 **Columns:**
@@ -1392,10 +1392,10 @@ SELECT * FROM robinhood.tokens LIMIT 10
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | ReplacingMergeTree |
-| **Rows** | 473,510 |
-| **Size** | 177.8 MB |
+| **Rows** | 477,027 |
+| **Size** | 179.0 MB |
 | **First Record** | 2026-06-18 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-13 |
 | **Sorting Key** | `pool_address` |
 
 **Columns:**
@@ -1440,10 +1440,10 @@ SELECT * FROM robinhood.uniswap_v3_pools LIMIT 10
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | ReplacingMergeTree |
-| **Rows** | 249,327,301 |
-| **Size** | 62.67 GB |
+| **Rows** | 267,080,665 |
+| **Size** | 67.01 GB |
 | **First Record** | 2026-05-22 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-14 |
 | **Partition Key** | `toYYYYMMDD(block_timestamp)` |
 | **Sorting Key** | `block_number, transaction_index, log_index` |
 
@@ -1492,10 +1492,10 @@ SELECT * FROM robinhood.uniswap_v3_trades LIMIT 10
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | ReplacingMergeTree |
-| **Rows** | 1,171,006 |
-| **Size** | 466.6 MB |
+| **Rows** | 1,215,009 |
+| **Size** | 483.6 MB |
 | **First Record** | 2026-05-22 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-14 |
 | **Sorting Key** | `pool_id` |
 
 **Columns:**
@@ -1543,10 +1543,10 @@ SELECT * FROM robinhood.uniswap_v4_pools LIMIT 10
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | ReplacingMergeTree |
-| **Rows** | 226,582,107 |
-| **Size** | 52.56 GB |
+| **Rows** | 240,088,016 |
+| **Size** | 55.99 GB |
 | **First Record** | 2026-05-22 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-14 |
 | **Partition Key** | `toYYYYMMDD(block_timestamp)` |
 | **Sorting Key** | `block_number, transaction_index, log_index` |
 
@@ -1595,10 +1595,10 @@ SELECT * FROM robinhood.uniswap_v4_trades LIMIT 10
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | ReplacingMergeTree |
-| **Rows** | 10,372 |
-| **Size** | 5.6 MB |
+| **Rows** | 10,443 |
+| **Size** | 5.7 MB |
 | **First Record** | 2026-07-26 |
-| **Last Record** | 2026-11-22 |
+| **Last Record** | 2026-12-11 |
 | **Sorting Key** | `token` |
 
 **Columns:**

@@ -1,0 +1,25 @@
+{
+ "example": "examples/research/jito_searchers/searcher_count.py",
+ "sha256": "8b90bbf21861e8381710fe66191aed7b0780960f3d9ea6d8b9d596bc7fad34c0",
+ "ran_at": "2026-12-14 02:32 UTC",
+ "columns": [
+  "searchers",
+  "same_auction_buys",
+  "pct_by_top_10",
+  "bam_auction_launches",
+  "launches_with_a_searcher",
+  "median_searchers_per_launch",
+  "most_on_one_launch"
+ ],
+ "rows": [
+  [
+   67,
+   334,
+   44.6,
+   2125,
+   176,
+   1.0,
+   15
+  ]
+ ]
+}

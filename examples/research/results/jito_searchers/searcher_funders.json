@@ -1,0 +1,27 @@
+{
+ "example": "examples/research/jito_searchers/searcher_funders.py",
+ "sha256": "bf1ed44d9154291d9188e00c8eb9b39314724b7e0d932b5ce5c221e655a91956",
+ "ran_at": "2026-12-14 02:34 UTC",
+ "columns": [
+  "first_funder",
+  "searchers",
+  "distinct_funders"
+ ],
+ "rows": [
+  [
+   "small wallet",
+   23,
+   22
+  ],
+  [
+   "exchange",
+   11,
+   5
+  ],
+  [
+   "not in table",
+   33,
+   null
+  ]
+ ]
+}

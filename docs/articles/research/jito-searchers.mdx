@@ -1,0 +1,277 @@
+---
+title: Jito searchers and Pump.fun snipers
+description: Who the searchers sniping Pump.fun launches on BAM are. A BAM leader runs an auction every 40 ms, so a buy in the same auction as the create was sent before anyone could see the create. We follow one launch auction by auction with shred receive times, separate the creator's bundle and self-snipes from the searchers, and measure over 24 hours how many searchers there are, where they buy, what they tip, how much SOL they hold and who funded them. Every query on the page is run on each build.
+---
+
+import {
+  Article,
+  Kicker,
+  Dek,
+  Meta,
+  Figure,
+  Note,
+  Notice,
+  Example,
+  ExampleResult,
+  Takeaways,
+  NextReads,
+  ArticleCTA,
+} from '../../components/article/Article'
+import { AuctionTimeline } from '../../components/article/figures'
+
+<Article>
+
+<Kicker>Research · Solana block building</Kicker>
+
+# Jito searchers and Pump.fun snipers
+
+<Dek>
+  A third of Solana's slots are now built by BAM leaders, which collect transactions for 40 ms, sort them by what
+  they pay and release them together. That turns the race for a fresh Pump.fun token into a series of small
+  auctions. We follow one launch auction by auction, with the time each transaction reached our shred receiver,
+  then find the searchers: wallets that land in the same auction as the create without being part of the
+  creator's team. How many there are, where they buy, what they tip and who funds them.
+</Dek>
+
+<Meta published="13 Dec 2026" readTime="15 min read" level="Advanced" />
+
+## One buy, one slot
+
+Start with a single small buy: 0.01 SOL of the token Banter, sent by wallet `DnsJ…atAJ` on 13 December 2026. You can
+open the trade, the wallet and the slot around it on our PnL tool:
+[the transaction on trenchscreener](https://pnl.trenchscreener.ai/app#/wallet/DnsJYKLRw3T2uxSHUHsFCescHPWHHdbhmHNbkYwnatAJ/tx/325mkf4abD77ZQkZXsnJcrLVNkvC93SfdUQMCw7ZcH4Jp9pgrSV5WwunzypEGYbFRtWABQMWw7hzX4yMbmuSTWpg?mint=H4hubrqmra8DsHGRgmeZsMbWQqkkAdc55T43FLLzZsv9&day=2026-12-13).
+
+The buy is transaction 291 of slot 481107434. That is the slot in which Banter was created, so this is a buy in the
+very first block of the token's life. The leader of the slot ran BAM (Jito's Block Assembly Marketplace).
+
+Our receiver in Frankfurt records the moment the last shred of every transaction arrives. The table
+`indexer3_tx_timestamps_shreds_reflow_fra` holds that time for every transaction, with the slot and its index in the
+block. When we look at one slot through it, the transactions do not arrive as a stream. They arrive in bursts:
+
+{sql example: examples/research/jito_searchers/slot_auctions.sql | pinned}
+
+Five bursts, about 40 ms apart. Each burst is one auction. A BAM leader collects the transactions that reach it
+during a 40 ms window, orders them and releases them in one go, so they hit the network together and reach us within
+a few milliseconds of each other. Then nothing happens until the next auction closes.
+
+Here are all the trades on Banter in that slot, with the auction each one landed in:
+
+{sql example: examples/research/jito_searchers/launch_slot_trades.sql | pinned | view=auctions | highlight=DnsJYKLRw3T2uxSHUHsFCescHPWHHdbhmHNbkYwnatAJ | rows=40}
+
+Read it auction by auction:
+
+- **Auction 3, 81.7 ms.** The create, with the creator's own 1 SOL buy and its bundle. In the same auction, right
+  behind it, five more wallets buy. None of them could have reacted to the create: it was released in the same
+  auction as their buys, so they sent them before the create was public. One of them, `6Kj5…RVRp`, had already fired
+  five buys of Banter in auction 2, before the token existed. All five failed.
+- **Auction 4, 120 ms.** The fast reactions. This is the first auction in which anyone could act on what auction 3
+  published: a bundle with a 0.13 SOL tip, then buys ordered roughly from the highest priority fee down. Our 0.01 SOL
+  buy is near the end of the list and goes through. It is a fast trader's buy, made after seeing the create.
+
+The buyers in auction 3 are what this page is about. Some belong to the creator. The rest are searchers.
+
+## Which validators run auctions
+
+Gossip tells you what client a validator says it runs (`AgaveBam`, `JitoLabs` and so on), not what it does. We
+measure it instead. For every validator we take the gaps between the starts of consecutive bursts in its slots. A
+validator runs auctions if at least half of those gaps are 35 to 45 ms:
+
+{python example: examples/research/jito_searchers/auction_validators.py | pinned}
+
+Most validators that announce BAM do run auctions, but not all. About half of the validators missing from gossip
+run them too. Everyone else streams. The rest of the page calls a leader BAM only when it passes this test. The list
+was measured the same way over the whole 24 hours we study, 12 December 12:00 to 13 December 12:00 UTC.
+
+A BAM validator still has slots without auctions. When it cannot reach its auction it falls back to ordinary
+scheduling and streams like any other leader. So we check every slot as well: a slot counts as a BAM auction slot only
+if its own burst starts follow the 40 ms beat. On such a slot, a burst is one auction.
+
+Inside an auction, BAM orders transactions by what they pay. Take neighbouring trades on the same token in the same
+burst and ask whether the second one bid the same or less than the first:
+
+{python example: examples/research/jito_searchers/priority_order.py | pinned}
+
+On BAM leaders 81% of neighbouring trades are in falling order, more than on any other kind of leader. It is not
+100%: a bundle keeps its own order, and a Jito tip counts as well, as we show below.
+
+## Who lands in the creating auction
+
+A buy in the same auction as the create, and after it, was sent before the create was public. On BAM auction slots
+over 24 hours, we split every such buy by who sent it:
+
+{python example: examples/research/jito_searchers/creating_auction.py | pinned}
+
+- **Bundle.** Buys inside the creator's own Jito bundle: the team's wallets, placed right behind the create. They
+  always land.
+- **Pre-create.** Wallets that fire copies of a buy into the auction before the create, on this or other launches.
+  The copies ordered before the create fail. These wallets have the create while it is on its way to the leader.
+- **Self-snipe.** Wallets funded by the creator or by the creator's own funder, and wallets seen on only one creator.
+  Separate buys from the team, timed into the same 40 ms window. Because BAM is not first come, first served, timing
+  them is easy.
+- **Searcher.** Everyone else: wallets that land in the creating auction of at least two different creators, are not
+  funded by them, and never buy before a create. **These are the searchers.**
+
+For comparison, the last row is the next auction: the fast traders who saw the create and reacted, like our 0.01 SOL
+buy above.
+
+We leave the bundles and the self-snipes out from here on.
+
+### The wallets that know the create before it exists
+
+The pre-create wallets leave a clear trace: failed buys of a token that does not exist yet. Grouped by the landing
+service the creator paid in the create transaction:
+
+{sql example: examples/research/jito_searchers/pre_create.sql | pinned}
+
+Launches whose create went through Hello Moon are 16% of all launches but 66% of those somebody tried to buy before
+they existed, and 97% of the failed early attempts. Only 15 wallets tried it on those launches.
+
+<Note label="What this does and does not show">
+  The data shows that some buyers knew these mints while the create was in flight, and that this happens far more
+  often when the create was paid through one service. It does not show how they learned it. The same launch tool may
+  send both the create and the buys, or the transaction may be visible somewhere on its way to the leader. Treat it
+  as a pattern to watch, not as a finding about any company.
+</Note>
+
+## How many searchers there are
+
+{python example: examples/research/jito_searchers/searcher_count.py | pinned}
+
+The field is small. In 24 hours, 67 wallets made 334 buys in creating auctions, on 176 of the 2,125 launches created
+on BAM auction slots. The top ten make 45% of the buys. A launch usually has one searcher; the busiest had 15.
+
+### Are they always in the same auctions?
+
+For searchers active on at least five launches, we count the launches each pair shares:
+
+{python example: examples/research/jito_searchers/searcher_overlap.py | pinned}
+
+A few pairs share most of their launches: two wallets of one operator, or two bots with the same filter. Most pairs
+share little. Searchers mostly pick different launches.
+
+The most active of them:
+
+{python example: examples/research/jito_searchers/searchers.py | pinned}
+
+### Do they buy only on BAM?
+
+No. For every launch we ask whether a searcher bought anything in the slot where the token was created, by the kind
+of slot:
+
+{python example: examples/research/jito_searchers/searchers_by_leader.py | pinned}
+
+Searchers buy in the creation slot of 27 to 33% of launches whatever the leader. They run all the time. What changes
+is how they pay: on BAM auction slots 39% of their buys carry a Jito tip, on other leaders 14%.
+
+## What a tip buys
+
+A Jito tip is a plain SOL transfer to one of eight tip accounts, so it is paid whoever builds the block. Only some
+leaders sell anything for it:
+
+{python example: examples/research/jito_searchers/tips_by_leader.py | pinned}
+
+BAM leaders built a third of the slots and received 59% of the tip SOL, more than twice as much per slot as any other
+group.
+
+Does the tip buy a better place? We pair two buys on the same token in the same burst: one with a tip of at least
+0.0001 SOL, one without a tip but with a higher priority fee. If only the priority fee counted, the tipped buy would
+always come second.
+
+{python example: examples/research/jito_searchers/tip_vs_priority.py | pinned}
+
+On BAM the tip counts. When priority fee plus tip, per requested compute unit, is higher for the tipped buy, it goes
+first 86% of the time; when it is not, 12% of the time.
+
+That is the searchers' edge, and it shows in their own buys:
+
+{python example: examples/research/jito_searchers/searcher_tips.py | pinned}
+
+A searcher's tipped buy in the creating auction lands 95% of the time, an untipped one 24%. Yet they tip
+inconsistently:
+
+{python example: examples/research/jito_searchers/searcher_tip_habits.py | pinned}
+
+Of the 44 searchers with at least three such buys, 13 always tip, 9 never do, and 22 tip only sometimes. Tips run
+from 0.001 to 0.08 SOL, with the odd one above 1 SOL. There is no common price: each bot sets its own.
+
+## Who the searchers are
+
+{python example: examples/research/jito_searchers/searcher_balances.py | pinned}
+
+{python example: examples/research/jito_searchers/searcher_venues.py | pinned}
+
+{python example: examples/research/jito_searchers/searcher_funders.py | pinned}
+
+- **They have money.** The 67 wallets hold about 1,560 SOL. The median holds 16 SOL and 49 hold 10 SOL or more. A bot
+  that buys inside the creating auction needs its SOL on the wallet.
+- **They do other things.** Almost all of them trade on Pump.fun all day, over 33,000 swaps in one day. About half
+  also trade on Raydium CLMM and Meteora DLMM pools, and a third on PumpSwap.
+- **Exchanges and middle wallets fund them.** Half of the searcher wallets are older than our month of funding data.
+  Of the rest, 11 were funded straight from exchange hot wallets that fund more than 10,000 new wallets a month, and
+  23 from small intermediate wallets, almost one per searcher.
+
+## Waiting is cheap on BAM
+
+On a streaming leader, the first transaction to arrive is usually the first to execute. On a BAM leader, arriving
+first inside the 40 ms window buys nothing: everything that arrived before the auction closed is ranked by what it
+pays.
+
+That works in your favour. The creator's bundle, the self-snipes and the searchers all come out in one auction,
+together with the create. Wait for that auction and you see all of them at once: who bought, how much, and where the
+bonding curve stands. Then you decide, and your buy lands in the next auction, 40 ms later.
+
+- **Wait for the whole auction.** An auction does not reach you in one piece. In our slot, auction 4 arrived in three
+  chunks over 5 ms. Until the last chunk is in, you do not know how much has been bought.
+- **Spend the time on the bid, not on speed.** The order inside the auction comes from what you pay, so a correct
+  price limit and a good priority fee or tip matter more than being first.
+
+To see the auction as early as possible you need shreds: they arrive before any RPC node has finished the block. We
+sell the same shred feed this page is built on, see [Shreds](/solana-nodes#shreds).
+
+<Takeaways
+  items={[
+    <>
+      <strong>A BAM slot is a series of auctions.</strong> Transactions are collected for 40 ms, ordered by what they
+      pay and released together. Shred receive times show which validators really do it, and in which slots.
+    </>,
+    <>
+      <strong>Searchers buy in the creating auction.</strong> After setting aside the creator's bundle, self-snipes
+      and wallets that buy before tokens exist, 67 wallets in 24 hours did it on launches of different creators.
+    </>,
+    <>
+      <strong>They buy everywhere, but pay on BAM.</strong> They reach a creation slot on 27 to 33% of launches on
+      every kind of leader, but tip far more often on BAM, where a tip buys a place: 95% of their tipped buys land,
+      24% of the untipped.
+    </>,
+    <>
+      <strong>Their tips are messy.</strong> Most tip only sometimes, from 0.001 to 0.08 SOL, with no common price.
+    </>,
+    <>
+      <strong>They are funded and busy.</strong> Median balance 16 SOL, daily trading across several DEXes, funded
+      from exchanges or intermediate wallets.
+    </>,
+    <>
+      <strong>On BAM you can wait.</strong> Bundles, self-snipes and searchers all land in the creating auction. One
+      auction later you have seen them all.
+    </>,
+  ]}
+/>
+
+<NextReads
+  items={[
+    {
+      title: 'Best SWQoS for Pump.fun',
+      desc: 'Which landing services Pump.fun traders pay, and what they get.',
+      href: '/research/swqos-providers',
+    },
+    {
+      title: 'Nodes & Low-Latency Feeds',
+      desc: 'gRPC, shreds and preconfirmations.',
+      href: '/solana-nodes',
+    },
+  ]}
+/>
+
+<ArticleCTA />
+
+</Article>

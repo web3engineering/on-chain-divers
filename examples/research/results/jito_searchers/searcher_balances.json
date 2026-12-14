@@ -1,0 +1,23 @@
+{
+ "example": "examples/research/jito_searchers/searcher_balances.py",
+ "sha256": "21a7d3176fea12eb7f6a17ca9e8be37a878d73d10622d73c0cea0686bbdae3ee",
+ "ran_at": "2026-12-14 02:34 UTC",
+ "columns": [
+  "searchers",
+  "total_sol",
+  "median_sol",
+  "with_10_sol_or_more",
+  "with_100_sol_or_more",
+  "largest_sol"
+ ],
+ "rows": [
+  [
+   67,
+   1550,
+   15.8,
+   49,
+   1,
+   352
+  ]
+ ]
+}

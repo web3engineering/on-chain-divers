@@ -1,0 +1,42 @@
+{
+ "example": "examples/research/jito_searchers/auction_validators.py",
+ "sha256": "7683daffcd2f476e09b60743d0c047a53a2f566058bd1c0a323279e2021bf31f",
+ "ran_at": "2026-12-14 02:23 UTC",
+ "columns": [
+  "gossip_says",
+  "validators",
+  "run_auctions",
+  "slots",
+  "slots_of_auction_validators"
+ ],
+ "rows": [
+  [
+   "BAM",
+   249,
+   200,
+   22902,
+   20174
+  ],
+  [
+   "other",
+   105,
+   1,
+   20527,
+   20
+  ],
+  [
+   "Jito",
+   70,
+   0,
+   13965,
+   0
+  ],
+  [
+   "absent",
+   129,
+   67,
+   9468,
+   2779
+  ]
+ ]
+}

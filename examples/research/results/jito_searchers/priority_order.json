@@ -1,0 +1,31 @@
+{
+ "example": "examples/research/jito_searchers/priority_order.py",
+ "sha256": "d17bfec756bc38df1dd6e5f595518e765f081a5ce517de92eb22ad379db56d57",
+ "ran_at": "2026-12-14 02:32 UTC",
+ "columns": [
+  "leader_client",
+  "pairs",
+  "pct_same_or_lower",
+  "pct_higher"
+ ],
+ "rows": [
+  [
+   "BAM",
+   35403,
+   80.8,
+   19.2
+  ],
+  [
+   "other",
+   48118,
+   75.7,
+   24.3
+  ],
+  [
+   "Jito",
+   18251,
+   69.4,
+   30.6
+  ]
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "example": "examples/research/jito_searchers/searcher_tips.py",
+ "sha256": "c939a51f663c5e856fbd4c385df4ffe16bb7c2b9654f0be83365bc9d20d5ec5e",
+ "ran_at": "2026-12-14 02:34 UTC",
+ "columns": [
+  "buy",
+  "attempts",
+  "pct_landed_ok"
+ ],
+ "rows": [
+  [
+   "tipped",
+   153,
+   94.8
+  ],
+  [
+   "not tipped",
+   181,
+   24.3
+  ]
+ ]
+}

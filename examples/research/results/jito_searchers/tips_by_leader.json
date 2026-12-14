@@ -1,0 +1,47 @@
+{
+ "example": "examples/research/jito_searchers/tips_by_leader.py",
+ "sha256": "3066c2d110edd4073200735c5583591c579e7248594632bfff5b0562d99f10f2",
+ "ran_at": "2026-12-14 02:32 UTC",
+ "columns": [
+  "leader_client",
+  "slots",
+  "pct_of_slots",
+  "tips",
+  "tips_sol",
+  "pct_of_tips_sol",
+  "sol_per_slot",
+  "tip_senders"
+ ],
+ "rows": [
+  [
+   "BAM",
+   136476,
+   33.9,
+   2470258,
+   782.2,
+   59.2,
+   0.00573,
+   58912
+  ],
+  [
+   "other",
+   195606,
+   48.6,
+   2793946,
+   375.3,
+   28.4,
+   0.00192,
+   64852
+  ],
+  [
+   "Jito",
+   70267,
+   17.5,
+   1379387,
+   164.2,
+   12.4,
+   0.00234,
+   32482
+  ]
+ ]
+}

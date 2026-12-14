@@ -1,0 +1,49 @@
+{
+ "example": "examples/research/jito_searchers/tip_vs_priority.py",
+ "sha256": "b7742f65b3f55d68859a0aeb5b8492f3c96f8e88ce800dd68676f048f2d13910",
+ "ran_at": "2026-12-14 02:34 UTC",
+ "columns": [
+  "leader_client",
+  "tip_outbids",
+  "pairs",
+  "pct_tipped_buy_first"
+ ],
+ "rows": [
+  [
+   "BAM",
+   0,
+   261,
+   11.5
+  ],
+  [
+   "BAM",
+   1,
+   1384,
+   85.7
+  ],
+  [
+   "Jito",
+   0,
+   18,
+   27.8
+  ],
+  [
+   "Jito",
+   1,
+   65,
+   52.3
+  ],
+  [
+   "other",
+   0,
+   111,
+   38.7
+  ],
+  [
+   "other",
+   1,
+   554,
+   79.6
+  ]
+ ]
+}

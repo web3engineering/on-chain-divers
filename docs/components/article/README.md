@@ -1,6 +1,6 @@
 # Article template
 
-Long-form pages under `docs/pages/education/` use this template. The existing
+Long-form pages under `docs/pages/education/` and `docs/pages/research/` use this template. The existing
 docs pages are untouched: every rule in `article.css` is scoped to `#oa`.
 
 ## Writing an article
@@ -9,6 +9,7 @@ docs pages are untouched: every rule in `article.css` is scoped to `#oa`.
    frontmatter). Import the blocks you need and wrap the whole body in `<Article>`.
    Leave a blank line after each opening tag so Markdown inside is still parsed.
 2. Put every query or script the article shows under `examples/education/<article>/`
+   (or `examples/research/<article>/` for a research article)
    and reference it from the template on a line of its own:
 
    ```
@@ -20,10 +21,11 @@ docs pages are untouched: every rule in `article.css` is scoped to `#oa`.
    database, fails if one errors or returns nothing, and writes
    `docs/pages/education/<slug>.mdx` with the code copied 1:1 from the file, a GitHub
    link, and the rows that run returned. Never edit the generated page.
-4. Add the page to the `Education` section in `vocs.config.ts`.
+4. Add the page to the `Education` or `Research` section in `vocs.config.ts`.
 
 Code is never typed into a template, so a page cannot show code that was not run.
-Results are saved under `examples/education/results/` with the hash of the code that
+Results are saved under the `results/` folder of the example root (`examples/education/results/`,
+`examples/research/results/`) with the hash of the code that
 produced them. `--offline` renders from those snapshots (and refuses a snapshot whose
 code changed); `--reuse` skips examples whose snapshot is still current.
 
@@ -32,7 +34,8 @@ and the snapshot is shown once the rows age out), `rows=N`, `view=heatmap|pipe|c
 plus the props of that figure.
 
 Python examples import `ocd` (`examples/education/ocd.py`): `query()` for the
-connection and retries, `show()` to print rows. Keep everything that is not the point
+connection and retries, `show()` to print rows, `rpc()` for Solana JSON-RPC, and the
+leader-client and shred-burst SQL used by the Jito searchers research. Keep everything that is not the point
 of the example in that helper.
 
 `sol-topups-vs-funding-vs-transfers.mdx` uses every block and is the reference.
@@ -57,8 +60,8 @@ Subjects (`topup`, `funding`, `transfer`) and their colours are defined in
 
 ## Figures (`figures.tsx`)
 
-`FlowLanes` and `BalanceTimeline` are illustrations. `Heatmap`, `CrossDiagram` and
-`PipeDiagram` draw the rows of an executed example (`view=` option). Charts that carry
+`FlowLanes` and `BalanceTimeline` are illustrations. `Heatmap`, `CrossDiagram`,
+`PipeDiagram` and `AuctionTimeline` draw the rows of an executed example (`view=` option). Charts that carry
 text are rendered at a wide and a narrow size and swapped by CSS, so labels stay
 legible on phones.
 
