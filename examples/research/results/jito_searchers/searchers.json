@@ -1,7 +1,7 @@
 {
  "example": "examples/research/jito_searchers/searchers.py",
- "sha256": "e54d28a41f851887d12a42dab6d30f35bd8ef80057178a4f77d70fb7a42d8494",
- "ran_at": "2026-12-14 02:32 UTC",
+ "sha256": "07c62c160428759dec8027c2a1a758df93d552aa62773b5df8a3c07785b4a4f2",
+ "ran_at": "2026-12-14 12:51 UTC",
  "columns": [
   "wallet",
   "same_auction_buys",
@@ -114,16 +114,6 @@
    11
   ],
   [
-   "echoCq3kEjd1UaHD2W9qbUwVzYKoZf4xBc7STvZ8yQn",
-   8,
-   25,
-   25,
-   0.002,
-   7,
-   60,
-   126
-  ],
-  [
    "DMmyCNuMviXEnXosLVUbr9puBgJrvPJFMtVS6EnCZ1ut",
    8,
    38,
@@ -132,6 +122,16 @@
    7,
    70,
    121
+  ],
+  [
+   "echoCq3kEjd1UaHD2W9qbUwVzYKoZf4xBc7STvZ8yQn",
+   8,
+   25,
+   25,
+   0.002,
+   7,
+   60,
+   126
   ],
   [
    "HfmTsYhyyKoxxmDfikDtdpaP4EGdoPSL3ACBv9H61bnL",
@@ -154,14 +154,14 @@
    55
   ],
   [
-   "CWNAJ1ZTPxWpKH3CTGpZPAtFpTzsVuuXabCw16RbaVjp",
+   "6666gsVJdRdpMQKHeJFkkbLmUyJwFp8G5nMUoHzz17Yt",
    6,
-   100,
-   100,
-   0.06,
-   4,
-   22,
-   30
+   0,
+   17,
+   0.0,
+   2,
+   16,
+   25
   ]
  ]
 }

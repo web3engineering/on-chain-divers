@@ -16,9 +16,11 @@ page can never show code that does not run or a result that code did not
 produce.
 
 Options, separated by `|`:
-    pinned        the example reads a fixed, historical transaction. Its result
-                  must not change between runs; once the rows age out of the
-                  table the committed snapshot is shown instead.
+    pinned        the example reads fixed, historical data. It still runs on every
+                  build (a failure or error fails the build), but the page always
+                  shows the committed snapshot, which a run never overwrites; a
+                  run that returns different rows only prints a warning. A new
+                  snapshot is taken only when the example's code changes.
     rows=N        show at most N rows (the rest is counted in the caption).
     view=NAME     table (default), heatmap, pipe or cross (a figure drawn from the rows).
     key=value     passed to the view component (for example x=, y=, value=).
@@ -129,8 +131,13 @@ def result_for(kind: str, relative: str, options: dict[str, str], offline: bool,
             print(f"  {relative}: data aged out, showing snapshot from {snapshot['ran_at']}")
             return dict(snapshot, from_snapshot=True)
         raise ExampleError(f"{relative}: returned no rows")
-    if pinned and fresh_snapshot and (snapshot["columns"], snapshot["rows"]) != (columns, plain):
-        raise ExampleError(f"{relative}: pinned result changed since {snapshot['ran_at']}")
+    if pinned and fresh_snapshot:
+        # A pinned example still runs on every build, so broken code fails it, but the committed
+        # snapshot is what the page shows and it is never overwritten: a run that returns other
+        # rows (e.g. ties in another order) only warns.
+        if (snapshot["columns"], snapshot["rows"]) != (columns, plain):
+            print(f"  warning: {relative}: result differs from the snapshot of {snapshot['ran_at']}; keeping the snapshot")
+        return dict(snapshot, from_snapshot=False)
     result = {
         "example": relative,
         "sha256": digest,
@@ -138,11 +145,8 @@ def result_for(kind: str, relative: str, options: dict[str, str], offline: bool,
         "columns": columns,
         "rows": plain,
     }
-    if not (pinned and fresh_snapshot):
-        snapshot_path.parent.mkdir(parents=True, exist_ok=True)
-        snapshot_path.write_text(json.dumps(result, indent=1) + "\n")
-    else:
-        result["ran_at"] = snapshot["ran_at"]
+    snapshot_path.parent.mkdir(parents=True, exist_ok=True)
+    snapshot_path.write_text(json.dumps(result, indent=1) + "\n")
     return dict(result, from_snapshot=False)
 
 

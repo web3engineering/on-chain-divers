@@ -616,7 +616,7 @@ share little. Searchers mostly pick different launches.
 
 The most active of them:
 
-<Example file={"examples/research/jito_searchers/searchers.py"} href={"https://github.com/web3engineering/on-chain-divers/blob/master/examples/research/jito_searchers/searchers.py"} ranAt={"2026-12-14 02:32 UTC"} rowCount={15} shown={12} snapshot={false}>
+<Example file={"examples/research/jito_searchers/searchers.py"} href={"https://github.com/web3engineering/on-chain-divers/blob/master/examples/research/jito_searchers/searchers.py"} ranAt={"2026-12-14 12:51 UTC"} rowCount={15} shown={12} snapshot={false}>
 
 ```python
 """The 15 most active searchers.
@@ -648,7 +648,7 @@ for r in rows:
         s["tips"] += r["tip"]
         s["creators"].add(r["creator"])
 
-top = sorted(stats.items(), key=lambda kv: -kv[1]["same_auction"])[:15]
+top = sorted(stats.items(), key=lambda kv: (-kv[1]["same_auction"], kv[0]))[:15]
 ocd.show([{
     "wallet": w, "same_auction_buys": s["same_auction"],
     "pct_ok": round(100 * s["ok"] / s["same_auction"]), "pct_tipped": round(100 * s["tipped"] / s["same_auction"]),
@@ -671,8 +671,8 @@ ocd.show([{
 | [`7RJ5…itfg`](https://solscan.io/account/7RJ5SCpySfpFxFzQ4drWLcd2g1soRuDWP2C6QCTaitfg) | 12 | 8 | 0 | 0 | 8 | 52 | 130 |
 | [`H6e5…tRwx`](https://solscan.io/account/H6e5NVko6x2vGwLDjFfUXxtVRTKPQ3Q8tUm5NNyntRwx) | 12 | 17 | 33 | 0.565 | 12 | 96 | 151 |
 | [`8pEU…HDSb`](https://solscan.io/account/8pEUgi1DB1bgGkykeUur2e5gcTGnbgVY5fNEgVtGHDSb) | 10 | 50 | 60 | 0.144 | 4 | 21 | 11 |
-| [`echo…8yQn`](https://solscan.io/account/echoCq3kEjd1UaHD2W9qbUwVzYKoZf4xBc7STvZ8yQn) | 8 | 25 | 25 | 0.002 | 7 | 60 | 126 |
 | [`DMmy…Z1ut`](https://solscan.io/account/DMmyCNuMviXEnXosLVUbr9puBgJrvPJFMtVS6EnCZ1ut) | 8 | 38 | 38 | 0.635 | 7 | 70 | 121 |
+| [`echo…8yQn`](https://solscan.io/account/echoCq3kEjd1UaHD2W9qbUwVzYKoZf4xBc7STvZ8yQn) | 8 | 25 | 25 | 0.002 | 7 | 60 | 126 |
 
 </ExampleResult>
 

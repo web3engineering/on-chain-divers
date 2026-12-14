@@ -27,7 +27,7 @@ for r in rows:
         s["tips"] += r["tip"]
         s["creators"].add(r["creator"])
 
-top = sorted(stats.items(), key=lambda kv: -kv[1]["same_auction"])[:15]
+top = sorted(stats.items(), key=lambda kv: (-kv[1]["same_auction"], kv[0]))[:15]
 ocd.show([{
     "wallet": w, "same_auction_buys": s["same_auction"],
     "pct_ok": round(100 * s["ok"] / s["same_auction"]), "pct_tipped": round(100 * s["tipped"] / s["same_auction"]),
