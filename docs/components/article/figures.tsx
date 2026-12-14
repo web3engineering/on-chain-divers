@@ -472,3 +472,93 @@ export function PipeDiagram({ data }: { data: Row[] }) {
     </ol>
   );
 }
+
+// ---------------------------------------------------------------------------
+// The auctions of one slot: block order inside each auction, priority fee up
+// ---------------------------------------------------------------------------
+
+type AuctionProps = { data: Row[]; highlight?: string };
+
+export function AuctionTimeline({ data, highlight }: AuctionProps) {
+  const auctions = [...new Set(data.map((r) => Number(r.auction)))].sort((a, b) => a - b);
+  const W = 680;
+  const H = 300;
+  const left = 58;
+  const top = 34;
+  const bottom = 46;
+  const gap = 14;
+  const colW = (W - left - gap * (auctions.length - 1)) / auctions.length;
+  const prio = (r: Row) => Math.max(Number(r.priority_micro_lamports_per_cu), 1e4);
+  const lo = 4;
+  const hi = Math.max(9, Math.ceil(Math.log10(Math.max(...data.map(prio)))));
+  const yOf = (v: number) => top + (1 - (Math.log10(v) - lo) / (hi - lo)) * (H - top - bottom);
+  const ticks = Array.from({ length: hi - lo + 1 }, (_, i) => lo + i);
+  const label = (e: number) => (e >= 6 ? `${10 ** (e - 6)}M` : `${10 ** (e - 3)}k`);
+  return (
+    <div className="oa-auctions">
+      <svg
+        className="oa-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`${data.length} trades on one token across ${auctions.length} auctions of one slot, by block order and priority fee`}
+      >
+        {ticks.map((e) => (
+          <g key={e}>
+            <line className="grid" x1={left} x2={W} y1={yOf(10 ** e)} y2={yOf(10 ** e)} />
+            <text x={left - 8} y={yOf(10 ** e) + 4} textAnchor="end" fontSize="11">
+              {label(e)}
+            </text>
+          </g>
+        ))}
+        <text x={4} y={14} fontSize="11">
+          priority fee, µlamports per CU (log)
+        </text>
+        {auctions.map((a, i) => {
+          const rows = data.filter((r) => Number(r.auction) === a).sort((p, q) => Number(p.tx_idx) - Number(q.tx_idx));
+          const x0 = left + i * (colW + gap);
+          const ms = rows.map((r) => Number(r.ms));
+          const step = (colW - 24) / Math.max(rows.length - 1, 1);
+          return (
+            <g key={a}>
+              <rect className="band" x={x0} y={top - 8} width={colW} height={H - top - bottom + 16} rx="8" />
+              <text className="t-ink" x={x0 + colW / 2} y={H - 22} textAnchor="middle" fontSize="12.5">
+                auction {a}
+              </text>
+              <text x={x0 + colW / 2} y={H - 7} textAnchor="middle" fontSize="11">
+                {Math.min(...ms).toFixed(1)}–{Math.max(...ms).toFixed(1)} ms
+              </text>
+              {rows.map((r, j) => {
+                const x = x0 + 12 + j * step;
+                const y = yOf(prio(r));
+                const what = String(r.what);
+                const tipped = Number(r.tip_same_tx) > 0 || Number(r.tip_next_tx) > 0;
+                const mine = highlight !== undefined && String(r.wallet) === highlight;
+                const cls = what === 'create' ? 'pt pt--create' : what === 'failed buy' ? 'pt pt--failed' : 'pt pt--buy';
+                return (
+                  <g key={String(r.tx_idx)}>
+                    <title>
+                      {`tx ${r.tx_idx} · ${what} · ${shortAddr(String(r.wallet))} · ${Number(r.ms).toFixed(2)} ms · ${prio(r).toLocaleString('en-US')} µlamports/CU${tipped ? ' · Jito tip' : ''}`}
+                    </title>
+                    {tipped && <circle className="pt-ring" cx={x} cy={y} r={mine ? 10 : 8} />}
+                    <circle className={cls} cx={x} cy={y} r={mine ? 6.5 : 4.5} />
+                    {mine && (
+                      <text className="t-ink" x={x} y={y + 22} textAnchor="middle" fontSize="12">
+                        this tx
+                      </text>
+                    )}
+                  </g>
+                );
+              })}
+            </g>
+          );
+        })}
+      </svg>
+      <ul className="oa-auctions__legend">
+        <li><i className="pt--create" /> create + dev buy</li>
+        <li><i className="pt--buy" /> buy</li>
+        <li><i className="pt--failed" /> failed buy</li>
+        <li><i className="ring" /> Jito tip in the tx or the next one</li>
+      </ul>
+    </div>
+  );
+}

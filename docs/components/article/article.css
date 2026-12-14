@@ -1461,3 +1461,60 @@
 #oa .oa-note .vocs_ListItem + .vocs_ListItem {
   margin-top: 0.3125rem;
 }
+
+/* ---------- Auction timeline (AuctionTimeline) ---------- */
+
+#oa .oa-auctions .grid {
+  stroke: var(--oa-rule);
+  stroke-width: 1;
+}
+#oa .oa-auctions .band {
+  fill: var(--oa-surface);
+  stroke: var(--oa-rule);
+}
+#oa .oa-auctions .pt--buy {
+  fill: var(--oa-funding);
+}
+#oa .oa-auctions .pt--create {
+  fill: var(--oa-topup);
+}
+#oa .oa-auctions .pt--failed {
+  fill: var(--oa-bg);
+  stroke: var(--oa-faint);
+  stroke-width: 1.5;
+}
+#oa .oa-auctions .pt-ring {
+  fill: none;
+  stroke: var(--oa-transfer);
+  stroke-width: 2;
+}
+#oa .oa-auctions__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--oa-muted);
+}
+#oa .oa-auctions__legend i {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.35rem;
+  border-radius: 50%;
+  vertical-align: -0.05rem;
+}
+#oa .oa-auctions__legend i.pt--buy {
+  background: var(--oa-funding);
+}
+#oa .oa-auctions__legend i.pt--create {
+  background: var(--oa-topup);
+}
+#oa .oa-auctions__legend i.pt--failed {
+  border: 1.5px solid var(--oa-faint);
+}
+#oa .oa-auctions__legend i.ring {
+  border: 2px solid var(--oa-transfer);
+}

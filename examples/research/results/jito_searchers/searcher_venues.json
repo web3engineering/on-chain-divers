@@ -1,0 +1,42 @@
+{
+ "example": "examples/research/jito_searchers/searcher_venues.py",
+ "sha256": "a61ba3815e81c5d24faa8565cfced6bb5579b95ba3d0bc896be3c354332d5dc8",
+ "ran_at": "2026-12-14 02:34 UTC",
+ "columns": [
+  "venue",
+  "searchers",
+  "swaps"
+ ],
+ "rows": [
+  [
+   "Pump.fun",
+   66,
+   33440
+  ],
+  [
+   "PumpSwap",
+   24,
+   2629
+  ],
+  [
+   "Raydium CLMM",
+   34,
+   1455
+  ],
+  [
+   "Meteora DLMM",
+   29,
+   1015
+  ],
+  [
+   "Raydium LaunchLab",
+   12,
+   430
+  ],
+  [
+   "Meteora DBC",
+   5,
+   133
+  ]
+ ]
+}

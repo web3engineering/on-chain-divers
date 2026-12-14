@@ -1,0 +1,55 @@
+{
+ "example": "examples/research/jito_searchers/slot_auctions.sql",
+ "sha256": "fa02331870e7fa9572331b5bbf6189fea409380d4ad2e1de654b42c908a4c8d4",
+ "ran_at": "2026-12-13 22:21 UTC",
+ "columns": [
+  "auction",
+  "first_ms",
+  "last_ms",
+  "transactions",
+  "first_tx_idx",
+  "last_tx_idx"
+ ],
+ "rows": [
+  [
+   1,
+   0.0,
+   0.5,
+   67,
+   0,
+   66
+  ],
+  [
+   2,
+   38.9,
+   42.8,
+   60,
+   67,
+   126
+  ],
+  [
+   3,
+   81.5,
+   83.8,
+   101,
+   127,
+   227
+  ],
+  [
+   4,
+   120.0,
+   125.2,
+   96,
+   228,
+   323
+  ],
+  [
+   5,
+   151.5,
+   151.5,
+   2,
+   324,
+   325
+  ]
+ ]
+}

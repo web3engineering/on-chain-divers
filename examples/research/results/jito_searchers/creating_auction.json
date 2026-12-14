@@ -1,0 +1,55 @@
+{
+ "example": "examples/research/jito_searchers/creating_auction.py",
+ "sha256": "b780f82fffed57366c96539d2dbba11be73a64b82649d91cb2a317e151a850c1",
+ "ran_at": "2026-12-14 02:32 UTC",
+ "columns": [
+  "buyer",
+  "attempts",
+  "wallets",
+  "launches",
+  "pct_landed_ok",
+  "pct_with_jito_tip"
+ ],
+ "rows": [
+  [
+   "bundle",
+   3858,
+   1471,
+   1269,
+   100.0,
+   50.1
+  ],
+  [
+   "pre-create",
+   458,
+   15,
+   94,
+   13.1,
+   8.7
+  ],
+  [
+   "self-snipe",
+   104,
+   88,
+   59,
+   74.0,
+   55.8
+  ],
+  [
+   "searcher",
+   334,
+   67,
+   176,
+   56.6,
+   45.8
+  ],
+  [
+   "next auction",
+   3180,
+   377,
+   968,
+   51.0,
+   30.8
+  ]
+ ]
+}

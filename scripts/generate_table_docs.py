@@ -101,6 +101,12 @@ SOLANA_TABLES_WHITELIST: Set[str] = {
     "indexer3_sol_fundings",
     "indexer3_sol_top_ups",
     "indexer3_token_transfers",
+    "indexer3_tx_timestamps_shreds_reflow_fra",
+    "indexer3_tx_timestamps_shreds_reflow_ams",
+    "orca_whirlpool_liquidity_events",
+    "orca_whirlpool_pools",
+    "orca_whirlpool_swaps",
+    "pumpswap_failed_swaps",
 }
 
 POLYMARKET_TABLES_WHITELIST: Set[str] = {

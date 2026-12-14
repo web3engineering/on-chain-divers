@@ -2,7 +2,7 @@
 
 Polymarket tables covering on-chain order fills, events and market metadata.
 
-*Last updated: 2026-11-23 11:11 UTC*
+*Last updated: 2026-12-14 00:08 UTC*
 
 import { ClickHouseSqlExample } from '../../components/ClickHouseSqlExample'
 
@@ -10,9 +10,9 @@ import { ClickHouseSqlExample } from '../../components/ClickHouseSqlExample'
 
 | Table | Rows | Size |
 |-------|------|------|
-| [polymarket_order_filled_v3](#polymarket_order_filled_v3) | 2,199,828,311 | 365.25 GB |
-| [raw_event_meta](#raw_event_meta) | 5,272,615 | 31.79 GB |
-| [raw_market_meta](#raw_market_meta) | 34,619,730 | 35.33 GB |
+| [polymarket_order_filled_v3](#polymarket_order_filled_v3) | 2,274,320,716 | 378.71 GB |
+| [raw_event_meta](#raw_event_meta) | 5,809,001 | 34.29 GB |
+| [raw_market_meta](#raw_market_meta) | 38,330,389 | 38.65 GB |
 
 ---
 
@@ -21,10 +21,10 @@ import { ClickHouseSqlExample } from '../../components/ClickHouseSqlExample'
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | MergeTree |
-| **Rows** | 2,199,828,311 |
-| **Size** | 365.25 GB |
+| **Rows** | 2,274,320,716 |
+| **Size** | 378.71 GB |
 | **First Record** | 2022-11-21 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-14 |
 | **Partition Key** | `toYYYYMMDD(block_timestamp)` |
 | **Sorting Key** | `block_number, transaction_index, log_index, is_maker` |
 
@@ -75,10 +75,10 @@ SELECT * FROM polymarket.polymarket_order_filled_v3 LIMIT 10
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | ReplacingMergeTree |
-| **Rows** | 5,272,615 |
-| **Size** | 31.79 GB |
+| **Rows** | 5,809,001 |
+| **Size** | 34.29 GB |
 | **First Record** | 2026-05-17 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-13 |
 | **Sorting Key** | `event_id` |
 
 **Columns:**
@@ -191,10 +191,10 @@ SELECT * FROM polymarket.raw_event_meta LIMIT 10
 | Statistic | Value |
 |-----------|-------|
 | **Engine** | ReplacingMergeTree |
-| **Rows** | 34,619,730 |
-| **Size** | 35.33 GB |
+| **Rows** | 38,330,389 |
+| **Size** | 38.65 GB |
 | **First Record** | 2026-04-08 |
-| **Last Record** | 2026-11-23 |
+| **Last Record** | 2026-12-13 |
 | **Sorting Key** | `market_id, clob_token_id` |
 
 **Columns:**

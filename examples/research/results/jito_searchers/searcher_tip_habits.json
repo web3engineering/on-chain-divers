@@ -1,0 +1,29 @@
+{
+ "example": "examples/research/jito_searchers/searcher_tip_habits.py",
+ "sha256": "8790551920b82f6d5800787bfab22f9012bcbaf8b15482f629612364bae9d095",
+ "ran_at": "2026-12-14 02:34 UTC",
+ "columns": [
+  "searchers_3_plus_buys",
+  "always_tip",
+  "never_tip",
+  "sometimes",
+  "tip_p10_sol",
+  "tip_median_sol",
+  "tip_p90_sol",
+  "tip_max_sol",
+  "median_max_to_min"
+ ],
+ "rows": [
+  [
+   44,
+   13,
+   9,
+   22,
+   0.001001,
+   0.003,
+   0.079236,
+   1.313,
+   1.6
+  ]
+ ]
+}

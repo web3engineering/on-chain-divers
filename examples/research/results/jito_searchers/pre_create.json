@@ -1,0 +1,70 @@
+{
+ "example": "examples/research/jito_searchers/pre_create.sql",
+ "sha256": "2bf24b3a9373e8d4e8ac62b15531b53cd0dfb1137ea8fcf3c9cb64caab5c0c0d",
+ "ran_at": "2026-12-13 22:25 UTC",
+ "columns": [
+  "create_sent_via",
+  "launches",
+  "pct_of_launches",
+  "launches_bought_before_create",
+  "pct_of_those",
+  "failed_early_attempts",
+  "wallets_trying_early"
+ ],
+ "rows": [
+  [
+   "Helius",
+   23037,
+   47.1,
+   42,
+   21.1,
+   79,
+   44
+  ],
+  [
+   "none",
+   16749,
+   34.3,
+   24,
+   12.1,
+   52,
+   21
+  ],
+  [
+   "Hello Moon",
+   7600,
+   15.5,
+   131,
+   65.8,
+   3702,
+   15
+  ],
+  [
+   "Jito",
+   1062,
+   2.2,
+   2,
+   1.0,
+   2,
+   2
+  ],
+  [
+   "Astralane",
+   314,
+   0.6,
+   0,
+   0.0,
+   0,
+   0
+  ],
+  [
+   "Nozomi",
+   127,
+   0.3,
+   0,
+   0.0,
+   0,
+   0
+  ]
+ ]
+}

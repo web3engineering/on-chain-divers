@@ -7,7 +7,7 @@ A template lives in docs/articles/<path>.mdx and is rendered to
 docs/pages/<path>.mdx. Prose is copied as is. A line of the form
 
     {sql example: examples/education/<dir>/<name>.sql}
-    {python example: examples/education/<dir>/<name>.py | rows=10}
+    {python example: examples/research/<dir>/<name>.py | rows=10}
 
 is replaced by: the example file copied 1:1 into a highlighted code block, a
 link to the same file on GitHub, and the result the code returned when this
@@ -23,7 +23,8 @@ Options, separated by `|`:
     view=NAME     table (default), heatmap, pipe or cross (a figure drawn from the rows).
     key=value     passed to the view component (for example x=, y=, value=).
 
-Each result is also saved to examples/education/results/, together with the
+Examples live under examples/education/ or examples/research/. Each result is
+also saved to the `results/` folder of that root, together with the
 hash of the code that produced it. `--offline` renders from those snapshots
 and refuses any snapshot whose code has changed since it was taken.
 """
@@ -46,7 +47,8 @@ ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES = ROOT / "docs" / "articles"
 PAGES = ROOT / "docs" / "pages"
 EXAMPLES = ROOT / "examples" / "education"
-RESULTS = EXAMPLES / "results"
+# Article examples live under one of these folders; each keeps its snapshots in `<root>/results/`.
+EXAMPLE_ROOTS = (EXAMPLES, ROOT / "examples" / "research")
 GITHUB = "https://github.com/web3engineering/on-chain-divers/blob/master"
 
 sys.path.insert(0, str(EXAMPLES))
@@ -57,7 +59,7 @@ BASE58 = re.compile(r"^[1-9A-HJ-NP-Za-km-z]+$")
 PLAIN_INT_COLUMNS = re.compile(r"(^|_)(slot|idx|index|version|hop|bucket)$")
 
 
-VIEWS = {"heatmap": "Heatmap", "pipe": "PipeDiagram", "cross": "CrossDiagram"}
+VIEWS = {"heatmap": "Heatmap", "pipe": "PipeDiagram", "cross": "CrossDiagram", "auctions": "AuctionTimeline"}
 
 
 class ExampleError(RuntimeError):
@@ -101,10 +103,11 @@ def normalise(rows: list[dict]) -> tuple[list[str], list[list]]:
 
 def result_for(kind: str, relative: str, options: dict[str, str], offline: bool, reuse: bool) -> dict:
     source = ROOT / relative
-    if not source.is_file() or EXAMPLES not in source.resolve().parents:
-        raise ExampleError(f"{relative}: example must be a file under examples/education/")
+    base = next((r for r in EXAMPLE_ROOTS if source.is_file() and r in source.resolve().parents), None)
+    if base is None:
+        raise ExampleError(f"{relative}: example must be a file under examples/education/ or examples/research/")
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
-    snapshot_path = RESULTS / source.relative_to(EXAMPLES).with_suffix(".json")
+    snapshot_path = base / "results" / source.relative_to(base).with_suffix(".json")
     snapshot = json.loads(snapshot_path.read_text()) if snapshot_path.exists() else None
     fresh_snapshot = snapshot is not None and snapshot["sha256"] == digest
     pinned = "pinned" in options

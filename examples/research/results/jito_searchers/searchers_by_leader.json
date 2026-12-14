@@ -1,0 +1,57 @@
+{
+ "example": "examples/research/jito_searchers/searchers_by_leader.py",
+ "sha256": "1b241a61eac8486dc4579088eee2c160c22e3975596a2b6f0916023005439e63",
+ "ran_at": "2026-12-14 02:32 UTC",
+ "columns": [
+  "slot_kind",
+  "launches",
+  "pct_of_launches",
+  "searcher_buys",
+  "pct_launches_with_one",
+  "pct_landed_ok",
+  "pct_with_jito_tip",
+  "median_tip_sol"
+ ],
+ "rows": [
+  [
+   "other",
+   4356,
+   50.7,
+   2414,
+   29.16,
+   56.9,
+   14.1,
+   0.001991
+  ],
+  [
+   "BAM auction",
+   2125,
+   24.7,
+   1538,
+   31.67,
+   49.1,
+   38.6,
+   0.003373
+  ],
+  [
+   "Jito",
+   1440,
+   16.8,
+   870,
+   27.29,
+   54.3,
+   14.4,
+   0.0028
+  ],
+  [
+   "BAM fallback",
+   672,
+   7.8,
+   501,
+   32.74,
+   44.1,
+   33.1,
+   0.0028
+  ]
+ ]
+}
