@@ -271,6 +271,109 @@ A BAM validator still has slots without auctions. When it cannot reach its aucti
 scheduling and streams like any other leader. So we check every slot as well: a slot counts as a BAM auction slot only
 if its own burst starts follow the 40 ms beat. On such a slot, a burst is one auction.
 
+### The leader marks each auction
+
+A BAM leader also writes its auctions into the block. Each auction carries a small transaction signed by
+`BAMg…o8LG` that calls the program `tickUcs…Y6N`, for example
+[this one](https://solscan.io/tx/5itxQbcYu7GjvksEeBe3ESPBzWBkyWgC5DHRcpPZfM2w3ivFWbfmLoirhviUTRsR4Ljd4F6MYcsQE4LKr5FbUTWz).
+Its data holds the slot, a timestamp in nanoseconds and the length of an auction: 40 ms. Here are the ticks of our
+Banter slot next to the bursts our receiver saw:
+
+<Example file={"examples/research/jito_searchers/auction_ticks.py"} href={"https://github.com/web3engineering/on-chain-divers/blob/master/examples/research/jito_searchers/auction_ticks.py"} ranAt={"2026-12-14 18:33 UTC"} rowCount={5} shown={5} snapshot={false}>
+
+```python
+"""The auction ticks in slot 481107434, next to the bursts our Frankfurt shred receiver saw.
+
+A BAM leader puts a small transaction into its block, signed by BAMgx3…o8LG and calling
+program tickUcs…Y6N. Its 25 bytes of data are: a tag (1), the slot (u64), a timestamp in
+nanoseconds (u64) and the auction length in nanoseconds (u64, 40 ms). The block is read
+from the public RPC; the bursts are numbered as in slot_auctions.sql (a new one after a
+10 ms gap). All times are ms since the first transaction of the slot reached us. The tick
+time is the leader's clock, the arrival time ours.
+"""
+
+import ocd
+
+SLOT = 481107434
+TICK_PROGRAM = "tickUcsEQegChaAuo9VYQQztB4ZGApY6ZT4FkULWY6N"
+
+block = ocd.rpc("getBlock", [SLOT, {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 1,
+                                    "transactionDetails": "full", "rewards": False}], url=ocd.ARCHIVE_RPC_URL)
+ticks = {}
+for tx_idx, tx in enumerate(block["transactions"]):
+    for ix in tx["transaction"]["message"]["instructions"]:
+        if ix["programId"] == TICK_PROGRAM:
+            data = ocd.b58decode(ix["data"])
+            ticks[tx_idx] = {
+                "slot": int.from_bytes(data[1:9], "little"),
+                "stamp_ns": int.from_bytes(data[9:17], "little"),
+                "auction_ms": int.from_bytes(data[17:25], "little") / 1e6,
+            }
+
+bursts = ocd.query(f"""
+    WITH arrivals AS (
+        SELECT tx_idx, toUnixTimestamp64Nano(ts) AS ns, ns - min(ns) OVER () AS since_first_ns
+        FROM indexer3_tx_timestamps_shreds_reflow_fra
+        WHERE slot = {SLOT}
+    ),
+    gaps AS (
+        SELECT tx_idx, ns, since_first_ns,
+            if(since_first_ns - lagInFrame(since_first_ns, 1, since_first_ns)
+                OVER (ORDER BY tx_idx ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) >= 10e6, 1, 0) AS new_burst
+        FROM arrivals
+    )
+    SELECT tx_idx, ns - since_first_ns AS first_ns, since_first_ns,
+        1 + sum(new_burst) OVER (ORDER BY tx_idx ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS burst
+    FROM gaps
+    ORDER BY tx_idx
+""")
+first_ns = bursts[0]["first_ns"]
+burst_of = {b["tx_idx"]: b["burst"] for b in bursts}
+members: dict[int, list] = {}
+for b in bursts:
+    members.setdefault(b["burst"], []).append(b)
+
+rows = []
+for tx_idx, t in sorted(ticks.items()):
+    burst = members[burst_of[tx_idx]]
+    rows.append({
+        "tick_tx_idx": tx_idx,
+        "slot_in_data": t["slot"],
+        "auction_ms": t["auction_ms"],
+        "tick_stamp_ms": round((t["stamp_ns"] - first_ns) / 1e6, 1),
+        "in_burst": burst_of[tx_idx],
+        "burst_arrived_ms": round(burst[0]["since_first_ns"] / 1e6, 1),
+        "burst_tx_idx": f"{burst[0]['tx_idx']}-{burst[-1]['tx_idx']}",
+    })
+ocd.show(rows)
+```
+
+<ExampleResult>
+
+| `tick_tx_idx` | `slot_in_data` | `auction_ms` | `tick_stamp_ms` | `in_burst` | `burst_arrived_ms` | `burst_tx_idx` |
+| --: | --: | --: | --: | --: | --: | :-- |
+| 0 | 481,107,434 | 40 | -41.5 | 1 | 0 | 0-66 |
+| 48 | 481,107,434 | 40 | -1.6 | 1 | 0 | 0-66 |
+| 93 | 481,107,434 | 40 | 38.4 | 2 | 38.9 | 67-126 |
+| 166 | 481,107,434 | 40 | 78.4 | 3 | 81.6 | 127-227 |
+| 246 | 481,107,434 | 40 | 118.4 | 4 | 120 | 228-323 |
+
+</ExampleResult>
+
+</Example>
+
+The ticks are exactly 40 ms apart, and each burst reaches Frankfurt 0.5 to 3.2 ms after the time in its tick. So the
+timestamp is the moment the auction closed. The first auction carries two ticks: one at index 0 that opens the slot,
+40 ms earlier, and the one that closes the auction. The two leftover transactions after auction 4 carry none.
+
+A tick is not the last transaction of its auction. It pays only the base fee, so it is sorted among the transactions
+that pay nothing, somewhere in the middle. Seeing it does not mean the whole auction has reached you. What it gives
+you is the auction's closing time, written by the leader itself.
+
+Harmonic leaders write the same kind of tick, signed by `Harm…2zPg`, with an auction length of 50 ms
+([example](https://solscan.io/tx/KvFRhCMi7fgRbNhjcM6PXvMBHy6N5pstnubNc9fiHQthrbiU8PzJoM4ykTVxtbUFaUdPmRZaXRprfvbPXQKfkTk)).
+We have not yet checked how their ticks line up with what our receiver sees.
+
 Inside an auction, BAM orders transactions by what they pay. Take neighbouring trades on the same token in the same
 burst and ask whether the second one bid the same or less than the first:
 

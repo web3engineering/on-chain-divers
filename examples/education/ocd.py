@@ -67,11 +67,19 @@ def query(sql: str, parameters: dict[str, Any] | None = None, wait_s: int = 1800
             time.sleep(1)
 
 
-def rpc(method: str, params: list | None = None) -> Any:
-    """Call one Solana JSON-RPC method on RPC_URL from `.env` and return its `result`."""
+# Public mainnet RPC: rate-limited, but it serves blocks and transactions from any slot.
+ARCHIVE_RPC_URL = "https://api.mainnet-beta.solana.com"
+
+
+def rpc(method: str, params: list | None = None, url: str | None = None) -> Any:
+    """Call one Solana JSON-RPC method and return its `result`.
+
+    Uses RPC_URL from `.env`, which has no transaction history. Pass
+    `url=ARCHIVE_RPC_URL` for blocks and transactions of past slots.
+    """
     import urllib.request
 
-    url = dotenv_values(ROOT / ".env")["RPC_URL"]
+    url = url or dotenv_values(ROOT / ".env")["RPC_URL"]
     body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params or []}).encode()
     request = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(request, timeout=120) as response:
@@ -160,6 +168,16 @@ def client_params(gossip: str, auctions: str) -> dict[str, list[str]]:
     bam = auction_validators(auctions)
     jito = [v for v in leader_clients(gossip)["Jito"] if v not in set(bam)]
     return {"bam": bam, "jito": jito}
+
+
+def b58decode(text: str) -> bytes:
+    """Decode a base58 string, such as instruction data in a JSON-RPC answer."""
+    alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+    number = 0
+    for char in text:
+        number = number * 58 + alphabet.index(char)
+    zeros = len(text) - len(text.lstrip("1"))
+    return b"\0" * zeros + number.to_bytes((number.bit_length() + 7) // 8, "big")
 
 
 def short(address: str) -> str:

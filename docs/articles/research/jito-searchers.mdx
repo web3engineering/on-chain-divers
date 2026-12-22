@@ -86,6 +86,28 @@ A BAM validator still has slots without auctions. When it cannot reach its aucti
 scheduling and streams like any other leader. So we check every slot as well: a slot counts as a BAM auction slot only
 if its own burst starts follow the 40 ms beat. On such a slot, a burst is one auction.
 
+### The leader marks each auction
+
+A BAM leader also writes its auctions into the block. Each auction carries a small transaction signed by
+`BAMg…o8LG` that calls the program `tickUcs…Y6N`, for example
+[this one](https://solscan.io/tx/5itxQbcYu7GjvksEeBe3ESPBzWBkyWgC5DHRcpPZfM2w3ivFWbfmLoirhviUTRsR4Ljd4F6MYcsQE4LKr5FbUTWz).
+Its data holds the slot, a timestamp in nanoseconds and the length of an auction: 40 ms. Here are the ticks of our
+Banter slot next to the bursts our receiver saw:
+
+{python example: examples/research/jito_searchers/auction_ticks.py | pinned}
+
+The ticks are exactly 40 ms apart, and each burst reaches Frankfurt 0.5 to 3.2 ms after the time in its tick. So the
+timestamp is the moment the auction closed. The first auction carries two ticks: one at index 0 that opens the slot,
+40 ms earlier, and the one that closes the auction. The two leftover transactions after auction 4 carry none.
+
+A tick is not the last transaction of its auction. It pays only the base fee, so it is sorted among the transactions
+that pay nothing, somewhere in the middle. Seeing it does not mean the whole auction has reached you. What it gives
+you is the auction's closing time, written by the leader itself.
+
+Harmonic leaders write the same kind of tick, signed by `Harm…2zPg`, with an auction length of 50 ms
+([example](https://solscan.io/tx/KvFRhCMi7fgRbNhjcM6PXvMBHy6N5pstnubNc9fiHQthrbiU8PzJoM4ykTVxtbUFaUdPmRZaXRprfvbPXQKfkTk)).
+We have not yet checked how their ticks line up with what our receiver sees.
+
 Inside an auction, BAM orders transactions by what they pay. Take neighbouring trades on the same token in the same
 burst and ask whether the second one bid the same or less than the first:
 
