@@ -63,6 +63,7 @@ export default defineConfig({
         { text: 'Best SWQoS for PumpSwap', link: '/research/swqos-providers-pumpswap' },
         { text: 'Best SWQoS for Meteora DLMM', link: '/research/swqos-providers-dlmm' },
         { text: 'Jito Searchers & Snipers', link: '/research/jito-searchers' },
+        { text: 'Anatomy of the ZEC Breakout', link: '/research/zec-breakout' },
       ],
     },
     {

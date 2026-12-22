@@ -1518,3 +1518,74 @@
 #oa .oa-auctions__legend i.ring {
   border: 2px solid var(--oa-transfer);
 }
+
+/* Fig: line chart of query rows (LineChart). Series colours follow the page palette, validated
+   for colour-vision deficiency on both surfaces; the result table under the chart is the text view. */
+.oa-linechart {
+  --oa-l1: var(--oa-funding);
+  --oa-l2: var(--oa-topup);
+  --oa-l3: var(--oa-transfer);
+  --oa-l4: #f2a600;
+}
+:root.dark .oa-linechart {
+  --oa-l4: #d28e05;
+}
+#oa .oa-lines .ln {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+#oa .oa-lines .ln--1 { stroke: var(--oa-l1); }
+#oa .oa-lines .ln--2 { stroke: var(--oa-l2); }
+#oa .oa-lines .ln--3 { stroke: var(--oa-l3); }
+#oa .oa-lines .ln--4 { stroke: var(--oa-l4); }
+#oa .oa-lines .dot {
+  stroke: var(--oa-surface);
+  stroke-width: 2;
+}
+#oa .oa-lines .dot.ln--1 { fill: var(--oa-l1); }
+#oa .oa-lines .dot.ln--2 { fill: var(--oa-l2); }
+#oa .oa-lines .dot.ln--3 { fill: var(--oa-l3); }
+#oa .oa-lines .dot.ln--4 { fill: var(--oa-l4); }
+#oa .oa-lines .mark {
+  stroke: var(--oa-muted);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+#oa .oa-lines .cross {
+  stroke: var(--oa-rule-strong);
+  stroke-width: 1;
+}
+#oa .oa-lines .hit {
+  fill: transparent;
+}
+#oa .oa-lines .tip rect {
+  fill: var(--oa-bg);
+  stroke: var(--oa-rule-strong);
+}
+#oa .oa-lines__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.84375rem;
+  color: var(--oa-muted);
+}
+#oa .oa-lines__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+#oa .oa-lines__key {
+  display: inline-block;
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+}
+#oa .oa-lines__key.ln--1 { background: var(--oa-l1); }
+#oa .oa-lines__key.ln--2 { background: var(--oa-l2); }
+#oa .oa-lines__key.ln--3 { background: var(--oa-l3); }
+#oa .oa-lines__key.ln--4 { background: var(--oa-l4); }

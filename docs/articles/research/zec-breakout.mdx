@@ -1,0 +1,319 @@
+---
+title: Anatomy of a breakout. ZEC on 22 December
+description: Zcash rose 40% in two and a half hours on 22 December 2026. We take the move apart with our Hyperliquid L4 database and the Binance books recorded next to it. Which book moved first and how long the others lagged, how far Hyperliquid perp and spot drifted from Binance and for how long, whether the books or the big buyers gave it away, how the winners got in and out, and what the market makers did while they were run over. Every query on the page is run on each build.
+---
+
+import {
+  Article,
+  Kicker,
+  Dek,
+  Meta,
+  Note,
+  Example,
+  ExampleResult,
+  Takeaways,
+  NextReads,
+  ArticleCTA,
+} from '../../components/article/Article'
+import { LineChart } from '../../components/article/figures'
+
+<Article>
+
+<Kicker>Research · Hyperliquid order books</Kicker>
+
+# Anatomy of a breakout. ZEC on 22 December
+
+<Dek>
+  At 19:53:03 UTC on 22 December 2026, Zcash jumped from $604.7. By 22:23 it traded at $845, 40% higher. We
+  watched the move on four order books at once: the Hyperliquid perp, Hyperliquid spot, the Binance perp and Binance
+  spot. Hyperliquid gives us every order with the wallet that placed it, so we can say not only what the price did,
+  but who bought, how, and how the market makers reacted. And, for each of these, whether there was money in it.
+</Dek>
+
+<Meta published="22 Dec 2026" readTime="20 min read" level="Advanced" />
+
+## The data
+
+Everything on this page comes from one database. It holds the raw feeds of our own Hyperliquid node, and the
+Binance books recorded on the same machine:
+
+- `hl.fills`: every trade, twice (one row per side), with the wallet, the position before the trade, realized PnL,
+  and `crossed`, which marks the taker.
+- `hl.order_statuses`: every order event of every wallet (placed, cancelled, filled, rejected), with its type and
+  time in force.
+- `hl.l2_top20_verified`: the top 20 price levels of every Hyperliquid book, rebuilt order by order and checked
+  against the node's own snapshots.
+- `hl.funding_deltas`: every hourly funding payment, per wallet.
+- `binance.book_ticker`, `binance.depth20`, `binance.agg_trades`: Binance best bid and ask, 20 levels of the perp,
+  and trades, received 1 to 3 ms from Binance.
+
+All times are UTC. On Hyperliquid ZEC trades as a perp (`ZEC`) and as a spot token (`@272`). There is also a
+HIP-3
+perp, `hyna:ZEC`, but nobody traded or quoted it that evening.
+
+## The evening on four books
+
+{sql example: examples/research/zec_pump/move.sql | pinned | db=hl | view=lines | x=bar_utc | series=hl_perp,hl_spot,binance_perp | labels=HL perp,HL spot,Binance perp | yLabel=price, USD | rows=20}
+
+Until 19:45 ZEC drifted around $600 and the Hyperliquid perp traded about $1–2 million per 15 minutes. In the
+15 minutes from 19:45 it traded $78 million. The price then climbed in steps for two and a half hours, to a top of
+$845 at 22:23:15 on every venue. Binance traded about twice the volume of the Hyperliquid perp. Hyperliquid spot was
+small, $1–4 million per bar, and from 20:15 it was visibly above everyone else. We come back to that below.
+
+## The first three seconds
+
+Which book moved first? Here is the first trade at $606 or higher on each venue:
+
+{sql example: examples/research/zec_pump/first_move.sql | pinned | db=hl}
+
+Binance spot and the Binance perp moved together, 2 ms apart. The Hyperliquid perp followed 0.2 s later and
+Hyperliquid spot a full second later.
+
+<Note label="Two clocks">
+  A Hyperliquid trade happens at its block time. Our node receives the block about 1.1 s after that time (the
+  `we_received_at` column), and so does anyone else reading a node or the API. Binance times are Binance's own; our
+  capture receives them about 9 ms later. Below we compare Hyperliquid block time with Binance receive time: when a
+  trade actually happened on each venue.
+</Note>
+
+The same three seconds on the books, every 100 ms. The Binance bids and the Hyperliquid asks:
+
+{sql example: examples/research/zec_pump/ignition.sql | pinned | db=hl | view=lines | x=t_utc | series=binance_perp_bid,binance_spot_bid,hl_perp_ask,hl_spot_ask | labels=Binance perp bid,Binance spot bid,HL perp ask,HL spot ask | yLabel=price, USD | rows=31}
+
+From 19:53:03.4 the Binance perp bid stood above the Hyperliquid perp ask: you could buy on Hyperliquid and sell on
+Binance at once. The gap was 15 bps for half a second, closed for a moment as the first Hyperliquid buyers arrived,
+then opened again as Binance jumped to $609–611: 34 to 44 bps from 19:53:04.4 to 19:53:05.1. By 19:53:05.4 it was
+gone. Two taker fees cost about 10 bps, so for one second the trade paid three to four times its cost.
+
+Who took it?
+
+{sql example: examples/research/zec_pump/lag_window_buyers.sql | pinned | db=hl}
+
+One wallet, `0xd5cc…af21`, swept $145k of asks in a single block at 19:53:03.966, with an average price of
+$606.25. Then it did not sell on Binance. It held, and sold in three pieces over ten minutes at $635 to $676, for
+$11.5k. The rest of the list are small fills, many of them from market-making bots, whose PnL over the window
+mostly comes from their other trades.
+
+## Four books, four prices
+
+Before the move the four books agreed. During the move they did not:
+
+{python example: examples/research/zec_pump/venue_gaps.py | pinned}
+
+A gap counts as open when one book's bid is at least 10 bps above another book's ask, about the cost of two taker
+fees.
+
+- **Hyperliquid perp and Binance perp.** Before 19:53 there were 26 such gaps in two hours, 0.1% of the time. After,
+  the gap was open 56% of the time. Most episodes were short (median 0.3 s), but the longest lasted 5.5 minutes and
+  the widest reached 141 bps.
+- **Binance perp and Binance spot** stayed together all evening. Binance has enough arbitrage capital that a 10 bps
+  gap never lasted more than 0.3 s.
+- **Hyperliquid spot** is a different story, on both of its pairs. Before the move it traded at a steady discount
+  (the next table shows about 11 bps below Binance spot). During the move it went to a premium of up to 5.5%, and
+  one gap stayed open for 34 minutes.
+
+The gaps were not noise around a fair price. They had a direction:
+
+{sql example: examples/research/zec_pump/premium.sql | pinned | db=hl | view=lines | x=bar_utc | series=hl_perp_vs_binance_perp_bps,hl_spot_vs_binance_spot_bps,binance_perp_vs_spot_bps | labels=HL perp vs Binance perp,HL spot vs Binance spot,Binance perp vs spot | unit= bps | zero=true | mark=19:45 | markLabel=ignition | yLabel=premium, bps | rows=20}
+
+The Hyperliquid perp traded above the Binance perp from 20:00 to 22:00, with a median of 12–28 bps. Buyers on
+Hyperliquid paid more than buyers on Binance for two hours. The perp's funding rate follows its premium, and it
+moved with a lag of an hour:
+
+{sql example: examples/research/zec_pump/funding.sql | pinned | db=hl}
+
+At 21:00 and 22:00 funding was 15 and 22 times its usual level. Longs paid $98k in those two hours. Open long
+positions grew from 155k to 282k ZEC.
+
+Hyperliquid spot went much further: 1.4 to 1.9% above both the Binance spot price and its own perp from 21:00 to
+22:00. You cannot short spot on Hyperliquid. To sell `@272` you need the token on Hyperliquid, and getting more there
+means bridging ZEC in, which takes time. So the premium stayed until sellers with ZEC on Hyperliquid showed up. It
+then fell to zero between 22:00 and 22:15, right as the price made its top. We cannot see from these tables who
+brought the ZEC in, so treat the timing as an observation, not an explanation.
+
+**What there was to earn:**
+
+- **The lag (one second).** Watch Binance, buy the Hyperliquid perp. In the first seconds the gap paid 15–44 bps
+  against about 10 bps of fees. This is a speed game against the market makers' cancels, and the block lands about
+  1.1 s before a node reader sees it, so you act on Binance data, not on the Hyperliquid book.
+- **The perp premium (two hours).** Short the Hyperliquid perp and buy the Binance perp at 20–28 bps around 21:00,
+  close at 3–4 bps around 22:30. That is about 20 bps, plus about 4.6 bps of funding received on the short, against
+  10–20 bps of fees with taker orders. It pays well only with maker orders.
+- **The spot premium (two hours).** Anyone already holding ZEC on Hyperliquid could sell `@272` and buy the perp
+  at 1.4–1.9%, and buy back after 22:15. That was the largest and slowest edge of the evening. It went to holders of
+  inventory, not to the fastest traders.
+
+## Did the books give it away?
+
+The share of bids in the top 20 levels of each book, in dollars, in the half hour before the move:
+
+{sql example: examples/research/zec_pump/book_imbalance.sql | pinned | db=hl}
+
+The Binance perp book leaned to the bid side from 19:40, and at 19:48–19:52 three quarters of its top 20 levels were
+bids, against 0.47 on an average afternoon (the baseline row). Hyperliquid perp and spot showed nothing.
+
+Is a book like that a signal? We grouped every 2-minute bar of the five days before by the same measure, and looked
+at the next 30 minutes:
+
+{sql example: examples/research/zec_pump/imbalance_as_signal.sql | pinned | db=hl}
+
+Bid-heavy books are rare: only 2 bars out of 4,160 reached 0.75, and both times the price fell afterwards. A bid
+share of 0.65–0.75 was followed by +2.7 bps over the next 30 minutes, against −4 to 0 bps for the other buckets.
+That is too thin to trade.
+On this evening the Binance book leaned the right way, but five days of data cannot tell that apart from luck.
+
+## The big buyers before the move
+
+A market buy over $192k on the ZEC perp was in the top 0.1% of the day before. In the hour before the move, a few
+came close:
+
+{sql example: examples/research/zec_pump/big_buys.sql | pinned | db=hl}
+
+Four orders were at least half that size, and two were above it: $249k at 19:24 and $211k at 19:50:42. The
+second, from `0x00a9…5350`, bought 349 ZEC two and a half minutes before the move.
+
+Single orders miss wallets that split their buying, so here are the wallets that bought the most, net, in the two
+hours before the move, with the position they started from:
+
+{sql example: examples/research/zec_pump/early_buyers.sql | pinned | db=hl | rows=15}
+
+The `position_before_zec` column changes the picture:
+
+- **Shorts covering.** `0xc671…411d`, the largest net buyer, was short 1,819 ZEC at 18:46 and bought it back in
+  two minutes. `0x757d…94ba` (−788) and `0xfa59…48c1` (−336) did the same. They closed shorts. They did not bet on a
+  rise.
+- **Holders adding.** `0x0c4a…1b19` already held 2,963 ZEC and added 1,000 more. `0x9a12…ebad`, `0x7fda…17d1` and
+  `0x5323…b23c` also started long.
+- **New longs.** Only `0x00a9…5350` built a fresh long of real size just before the move. It sold all of it at
+  20:03 for 11.6% more, but by 23:00 it was long again.
+
+So nobody built a large new long ahead of time. There was nothing for a "follow the whale" strategy to follow.
+
+### How the winners got in and out
+
+The two largest early buyers, order by order:
+
+{sql example: examples/research/zec_pump/winner_orders.sql | pinned | db=hl | rows=20}
+
+They traded in opposite styles:
+
+- **`0x0c4a…1b19`, the patient holder.** At 16:03 it placed one limit order to buy 1,000 ZEC at $598 and left it in
+  the book. A seller filled it at 17:53. At 22:24, a minute after the top, it placed a stop market sell at $798.4. The
+  price came down to it at 22:32, and the stop sold all 3,963 ZEC at an average of $794. Two orders all day: a resting
+  limit buy and a stop to lock in the gain.
+- **`0xc671…411d`, the momentum trader.** After covering its short at 18:46–18:48, it bought again only once the move
+  was under way: 1,458 ZEC at about $690 at 20:21, and 543 more at $724 at 20:43. All of it was taken from the book with
+  crossing limit orders and market orders. It sold everything with four market orders between 22:39:35 and 22:39:53
+  at an average of $811, 16 minutes after the top. That is about $220k on the long alone.
+
+Neither knew in advance. One kept a position and a plan for the exit. The other bought strength after the move had
+proved itself and sold soon after the top.
+
+### Could the early buyers have been spotted?
+
+If informed wallets exist, their past trades should show it: the price should keep moving their way after their
+big orders. We scored every wallet with at least ten market orders of $50k or more between 16 and 22 December by
+the average move one hour after its orders, then looked up the wallets that bought ZEC before the move:
+
+{python example: examples/research/zec_pump/smart_wallets.py | pinned}
+
+None of them stands out. The best ranks 92nd of 1,635 wallets, the largest buyer ranks 1,447th, and the rest sit in
+the middle: the median wallet's score is −0.7 bps. By their past trades, the buyers before this move were
+ordinary traders. Six days of history is short, so this method may still work on a longer record. Here it would not
+have helped.
+
+## The market makers
+
+The six largest makers on the ZEC perp that evening, with their positions, their profit, and how toxic the flow they
+filled turned out to be:
+
+{sql example: examples/research/zec_pump/market_makers.sql | pinned | db=hl}
+
+`markout` is how far the mid moved in the maker's favour 10 or 60 seconds after each of its fills. Negative means
+the taker who traded with it was right.
+
+- **`0xecb6…2b00`, the largest maker, lost $3.0 million.** It came into the evening short 8,891 ZEC. As the price
+  rose it kept selling to buyers and reached a short of 20,197 ZEC at its deepest. About $1.9 million of the loss is
+  the starting short alone, marked from $593 to $809. Its markout per fill hardly changed: +7.4 bps after 60 seconds
+  before the move, −1.7 bps after. Each fill was only a little worse. The size of the position did the damage.
+- **`0x5323…b23c` lost $1.9 million.** It started long 2,435 ZEC and ended short 6,503. Its 60-second markout went
+  from +1.2 to −20.5 bps: after the move, the flow it filled was clearly informed.
+- **`0xa382…f1f7` and `0x3390…388a` stayed flat.** Their position never went far from zero, and they ended at −$28k
+  and +$3k. Their markouts stayed within a few bps.
+
+So the makers that held a position through the move were run over. The ones that kept their inventory small came
+out even.
+
+How did the books themselves change?
+
+{sql example: examples/research/zec_pump/liquidity.sql | pinned | db=hl}
+
+- **Hyperliquid perp.** The quoted spread went from 0.2 to 3 bps in the first ten minutes, 15 times wider. The
+  dollars within 10 bps of the mid hardly changed: makers moved their quotes back from the mid but stayed close.
+- **Hyperliquid spot** almost emptied: depth within 10 bps fell from $109k to $2–4k, and the spread widened from
+  1.3 to 16 bps. With books this thin, the spot premium above needed little money to build.
+- **Binance perp** kept its 0.1–0.2 bps spread, but depth near the mid fell by half to two thirds.
+
+And the makers' own orders, from `hl.order_statuses`:
+
+{sql example: examples/research/zec_pump/mm_quotes.sql | pinned | db=hl}
+
+All three did the same thing. They placed new quotes 2 to 4 times further from the mid (median 3.5–9.3 bps before,
+11.6–16.5 bps in the first ten minutes) and replaced them far more often: `0x5323…b23c` went from 110 to 2,116 new
+orders a minute. `0xecb6…2b00` also cut its order size tenfold later in the evening, from $23k to $2k. These are
+standard defences: quote wider, refresh faster, quote smaller. They limit the loss per fill. They do nothing about a
+position that is already on the wrong side.
+
+## What you could have done
+
+<Takeaways
+  items={[
+    <>
+      <strong>Binance moved first.</strong> Binance spot and perp moved within 2 ms of each other; the Hyperliquid
+      perp followed 0.2 s later and Hyperliquid spot a second later. For one second, buying the Hyperliquid perp
+      against Binance paid 15–44 bps, against about 10 bps of fees. One wallet swept $145k and made $11.5k.
+    </>,
+    <>
+      <strong>Hyperliquid paid a premium for two hours.</strong> The perp traded 12–28 bps above Binance from 20:00 to
+      22:00, and funding rose 22-fold an hour later. The spread trade earned about 20 bps plus funding: worth it with
+      maker orders.
+    </>,
+    <>
+      <strong>Spot was the biggest dislocation.</strong> Hyperliquid spot traded 1.4–1.9% above everything else for an
+      hour, because it cannot be shorted and its book was nearly empty. The edge went to whoever already held ZEC on
+      Hyperliquid.
+    </>,
+    <>
+      <strong>Nothing gave it away with confidence.</strong> The Binance perp book leaned to the bid side in the last
+      five minutes, but that has been too rare to count as a signal. The large buyers before the move were mostly
+      shorts covering, and none had an unusual record.
+    </>,
+    <>
+      <strong>Winners had a plan for the exit.</strong> One kept a resting limit buy and sold with a stop a minute after
+      the top; the other bought strength with market orders and sold 16 minutes after the top.
+    </>,
+    <>
+      <strong>Inventory, not markout, hurt the makers.</strong> The two makers that held a position through the move
+      lost $3.0M and $1.9M; the two that stayed flat broke even. All of them widened, refreshed faster and quoted smaller.
+    </>,
+  ]}
+/>
+
+<NextReads
+  items={[
+    {
+      title: 'Jito searchers and Pump.fun snipers',
+      desc: 'The same kind of anatomy on Solana: one launch, auction by auction.',
+      href: '/research/jito-searchers',
+    },
+    {
+      title: 'HyperLiquid indexer',
+      desc: 'Fills, positions and order-book replay.',
+      href: '/hyperliquid/',
+    },
+  ]}
+/>
+
+<ArticleCTA />
+
+</Article>

@@ -22,7 +22,8 @@ Options, separated by `|`:
                   run that returns different rows only prints a warning. A new
                   snapshot is taken only when the example's code changes.
     rows=N        show at most N rows (the rest is counted in the caption).
-    view=NAME     table (default), heatmap, pipe or cross (a figure drawn from the rows).
+    db=hl         run a SQL example on the Hyperliquid L4 database (ocd.hl_query).
+    view=NAME     table (default), heatmap, pipe, cross, auctions or lines (a figure drawn from the rows).
     key=value     passed to the view component (for example x=, y=, value=).
 
 Examples live under examples/education/ or examples/research/. Each result is
@@ -58,10 +59,11 @@ import ocd  # noqa: E402
 
 DIRECTIVE = re.compile(r"^\{(sql|python) example:\s*([^|}\s]+)\s*((?:\|[^}]*)?)\}\s*$")
 BASE58 = re.compile(r"^[1-9A-HJ-NP-Za-km-z]+$")
+HL_ADDRESS = re.compile(r"^0x[0-9a-f]{40}$")
 PLAIN_INT_COLUMNS = re.compile(r"(^|_)(slot|idx|index|version|hop|bucket)$")
 
 
-VIEWS = {"heatmap": "Heatmap", "pipe": "PipeDiagram", "cross": "CrossDiagram", "auctions": "AuctionTimeline"}
+VIEWS = {"heatmap": "Heatmap", "pipe": "PipeDiagram", "cross": "CrossDiagram", "auctions": "AuctionTimeline", "lines": "LineChart"}
 
 
 class ExampleError(RuntimeError):
@@ -79,7 +81,9 @@ def parse_options(raw: str) -> dict[str, str]:
     return options
 
 
-def run_sql(path: Path) -> list[dict]:
+def run_sql(path: Path, database: str | None = None) -> list[dict]:
+    if database == "hl":
+        return ocd.hl_query(path.read_text())
     return ocd.query(path.read_text())
 
 
@@ -120,7 +124,7 @@ def result_for(kind: str, relative: str, options: dict[str, str], offline: bool,
         return dict(snapshot, from_snapshot=False)
 
     try:
-        rows = run_sql(source) if kind == "sql" else run_python(source)
+        rows = run_sql(source, options.get("db")) if kind == "sql" else run_python(source)
     except ExampleError:
         raise
     except Exception as error:  # noqa: BLE001 - any failure of an example fails the build
@@ -166,6 +170,8 @@ def cell(value, column: str) -> str:
     if isinstance(value, list):
         return ", ".join(cell(item, column) for item in value)
     text = str(value).rstrip("\x00")
+    if HL_ADDRESS.match(text):
+        return f"[`{text[:6]}…{text[-4:]}`](https://app.hyperliquid.xyz/explorer/address/{text})"
     if BASE58.match(text):
         if 32 <= len(text) <= 44:
             return f"[`{text[:4]}…{text[-4:]}`](https://solscan.io/account/{text})"
@@ -207,7 +213,7 @@ def render_example(kind: str, relative: str, options: dict[str, str], result: di
     if view in VIEWS:
         records = [dict(zip(columns, row)) for row in rows]
         extra = " ".join(
-            f"{key}={json.dumps(value)}" for key, value in options.items() if key not in ("view", "rows", "pinned")
+            f"{key}={json.dumps(value)}" for key, value in options.items() if key not in ("view", "rows", "pinned", "db")
         )
         component = VIEWS[view]
         parts += [f"<{component} data={{{json.dumps(records)}}} {extra} />", ""]

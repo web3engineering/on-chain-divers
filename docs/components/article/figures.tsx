@@ -562,3 +562,192 @@ export function AuctionTimeline({ data, highlight }: AuctionProps) {
     </div>
   );
 }
+
+// ---------------------------------------------------------------------------
+// Line chart of query result rows (view=lines): up to four series on one axis
+// ---------------------------------------------------------------------------
+
+interface LineChartProps {
+  data: Row[];
+  x: string;
+  /** Comma-separated column names, one line each (at most four). */
+  series: string;
+  /** Comma-separated display names, same order as `series`. */
+  labels?: string;
+  /** Text after each value in the tooltip, for example " bps". */
+  unit?: string;
+  yLabel?: string;
+  /** "true" draws a stronger line at zero. */
+  zero?: string;
+  /** An x value to mark with a dashed vertical line, and its label. */
+  mark?: string;
+  markLabel?: string;
+}
+
+const LINE_CLASSES = ['ln ln--1', 'ln ln--2', 'ln ln--3', 'ln ln--4'];
+
+function niceTicks(lo: number, hi: number, count: number): number[] {
+  const raw = (hi - lo) / Math.max(count, 1);
+  const mag = 10 ** Math.floor(Math.log10(raw || 1));
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= raw) ?? raw;
+  const out: number[] = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi + step * 1e-9; v += step) out.push(Number(v.toFixed(10)));
+  return out;
+}
+
+const fmtNum = (v: number) =>
+  Math.abs(v) >= 100 ? v.toLocaleString('en-US', { maximumFractionDigits: 0 }) : v.toLocaleString('en-US', { maximumFractionDigits: 1 });
+
+function LinePlot({ props, w, h, compact }: { props: LineChartProps; w: number; h: number; compact?: boolean }) {
+  const { data, x, unit = '', yLabel, zero, mark, markLabel } = props;
+  const keys = props.series.split(',').map((s) => s.trim()).slice(0, 4);
+  const names = (props.labels ?? props.series).split(',').map((s) => s.trim());
+  const [active, setActive] = useState<number | null>(null);
+  const font = compact ? 11 : 12;
+  const longest = Math.max(...names.map((s) => s.length));
+  const m = { l: compact ? 40 : 52, r: compact ? 12 : Math.max(90, Math.round(longest * font * 0.56) + 22), t: 26, b: 30 };
+  const values = data.flatMap((r) => keys.map((k) => Number(r[k]))).filter((v) => Number.isFinite(v));
+  let lo = Math.min(...values);
+  let hi = Math.max(...values);
+  if (zero === 'true') {
+    lo = Math.min(lo, 0);
+    hi = Math.max(hi, 0);
+  }
+  const pad = (hi - lo) * 0.06 || 1;
+  lo -= pad;
+  hi += pad;
+  const n = data.length;
+  const xOf = (i: number) => m.l + (n <= 1 ? 0 : (i / (n - 1)) * (w - m.l - m.r));
+  const yOf = (v: number) => m.t + (1 - (v - lo) / (hi - lo)) * (h - m.t - m.b);
+  const ticks = niceTicks(lo, hi, compact ? 4 : 5);
+  const labelEvery = Math.max(1, Math.ceil(n / (compact ? 4 : 7)));
+  const markIdx = mark ? data.findIndex((r) => String(r[x]) === mark) : -1;
+  const paths = keys.map((k) => {
+    let d = '';
+    data.forEach((r, i) => {
+      const v = Number(r[k]);
+      if (!Number.isFinite(v)) return;
+      d += `${d ? 'L' : 'M'}${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`;
+    });
+    return d;
+  });
+  // End labels, nudged apart so they do not overlap.
+  const ends = keys
+    .map((k, j) => ({ j, y: yOf(Number(data[n - 1]?.[k])) }))
+    .filter((e) => Number.isFinite(e.y))
+    .sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + font + 2);
+  const bandW = n <= 1 ? w - m.l - m.r : (w - m.l - m.r) / (n - 1);
+  const tip = active !== null ? data[active] : null;
+  const tipX = active !== null ? xOf(active) : 0;
+  const tipLeft = tipX > w * 0.6;
+  return (
+    <svg
+      className={`oa-svg oa-chart oa-lines ${compact ? 'oa-chart--narrow' : 'oa-chart--wide'}`}
+      viewBox={`0 0 ${w} ${h}`}
+      role="img"
+      aria-label={`Line chart of ${names.join(', ')} by ${x}; the table below has every value`}
+      onMouseLeave={() => setActive(null)}
+    >
+      {yLabel && (
+        <text x={4} y={12} fontSize={font}>
+          {yLabel}
+        </text>
+      )}
+      {ticks.map((t) => (
+        <g key={t}>
+          <line className={t === 0 && zero === 'true' ? 'axis' : 'grid'} x1={m.l} x2={w - m.r} y1={yOf(t)} y2={yOf(t)} />
+          <text x={m.l - 6} y={yOf(t) + 4} textAnchor="end" fontSize={font}>
+            {fmtNum(t)}
+          </text>
+        </g>
+      ))}
+      {data.map((r, i) =>
+        i % labelEvery === 0 ? (
+          <text key={i} x={xOf(i)} y={h - 8} textAnchor="middle" fontSize={font}>
+            {String(r[x])}
+          </text>
+        ) : null,
+      )}
+      {markIdx >= 0 && (
+        <g>
+          <line className="mark" x1={xOf(markIdx)} x2={xOf(markIdx)} y1={m.t - 6} y2={h - m.b} />
+          {markLabel && (
+            <text className="t-ink" x={xOf(markIdx) + 5} y={m.t - 10} fontSize={font}>
+              {markLabel}
+            </text>
+          )}
+        </g>
+      )}
+      {paths.map((d, j) => (
+        <path key={keys[j]} className={LINE_CLASSES[j]} d={d} />
+      ))}
+      {!compact &&
+        ends.map((e) => (
+          <g key={keys[e.j]}>
+            <circle className={`${LINE_CLASSES[e.j]} dot`} cx={xOf(n - 1)} cy={yOf(Number(data[n - 1][keys[e.j]]))} r={4} />
+            <text className="t-ink" x={xOf(n - 1) + 10} y={e.y + 4} fontSize={font}>
+              {names[e.j]}
+            </text>
+          </g>
+        ))}
+      {active !== null && <line className="cross" x1={tipX} x2={tipX} y1={m.t} y2={h - m.b} />}
+      {active !== null &&
+        keys.map((k, j) =>
+          Number.isFinite(Number(data[active][k])) ? (
+            <circle key={k} className={`${LINE_CLASSES[j]} dot`} cx={tipX} cy={yOf(Number(data[active][k]))} r={4} />
+          ) : null,
+        )}
+      {data.map((_, i) => (
+        <rect
+          key={i}
+          className="hit"
+          x={xOf(i) - bandW / 2}
+          y={m.t}
+          width={bandW}
+          height={h - m.t - m.b}
+          onMouseEnter={() => setActive(i)}
+          onTouchStart={() => setActive(i)}
+        />
+      ))}
+      {tip && (
+        <g className="tip" transform={`translate(${tipLeft ? tipX - 8 : tipX + 8},${m.t})`} pointerEvents="none">
+          <rect x={tipLeft ? -(compact ? 150 : 190) : 0} y={0} width={compact ? 150 : 190} height={22 + keys.length * (font + 5)} rx={6} />
+          <text className="t-ink" x={tipLeft ? -(compact ? 150 : 190) + 10 : 10} y={16} fontSize={font}>
+            {String(tip[x])}
+          </text>
+          {keys.map((k, j) => (
+            <g key={k}>
+              <circle className={`${LINE_CLASSES[j]} dot`} cx={(tipLeft ? -(compact ? 150 : 190) : 0) + 14} cy={16 + (j + 1) * (font + 5) - 4} r={3.5} />
+              <text x={(tipLeft ? -(compact ? 150 : 190) : 0) + 24} y={16 + (j + 1) * (font + 5)} fontSize={font}>
+                {`${names[j]}: ${Number.isFinite(Number(tip[k])) ? fmtNum(Number(tip[k])) + unit : '–'}`}
+              </text>
+            </g>
+          ))}
+        </g>
+      )}
+    </svg>
+  );
+}
+
+/* Rendered at two fixed sizes so type stays legible; CSS shows one of them. */
+export function LineChart(props: LineChartProps) {
+  const keys = props.series.split(',').map((s) => s.trim()).slice(0, 4);
+  const names = (props.labels ?? props.series).split(',').map((s) => s.trim());
+  return (
+    <div className="oa-linechart">
+      {keys.length > 1 && (
+        <ul className="oa-legend oa-lines__legend">
+          {keys.map((k, j) => (
+            <li key={k}>
+              <i className={`oa-lines__key ln--${j + 1}`} />
+              {names[j]}
+            </li>
+          ))}
+        </ul>
+      )}
+      <LinePlot props={props} w={690} h={300} />
+      <LinePlot props={props} w={358} h={260} compact />
+    </div>
+  );
+}

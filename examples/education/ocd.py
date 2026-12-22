@@ -18,6 +18,7 @@ import os
 import tempfile
 import time
 from datetime import date, datetime, timezone
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -65,6 +66,33 @@ def query(sql: str, parameters: dict[str, Any] | None = None, wait_s: int = 1800
                 raise
             _client = None
             time.sleep(1)
+
+
+# Hyperliquid L4 research database (tables hl.* and binance.*). Credentials in `.env`:
+# HL_L4_CLICKHOUSE_HOST, HL_L4_CLICKHOUSE_PORT, HL_L4_CLICKHOUSE_USER, HL_L4_CLICKHOUSE_PASSWORD.
+_hl_client = None
+
+
+def hl_query(sql: str, parameters: dict[str, Any] | None = None) -> list[dict]:
+    """Run one read-only query on the Hyperliquid L4 database and return rows as dictionaries.
+
+    All times there are UTC. The big tables are sorted by coin (`hl.fills`, `hl.book_diffs`,
+    `hl.l2_top20`) or by wallet (`hl.order_statuses`): always filter on that column and on time.
+    """
+    global _hl_client
+    if _hl_client is None:
+        env = dotenv_values(ROOT / ".env")
+        _hl_client = clickhouse_connect.get_client(
+            host=env["HL_L4_CLICKHOUSE_HOST"],
+            port=int(env.get("HL_L4_CLICKHOUSE_PORT") or 8123),
+            username=env["HL_L4_CLICKHOUSE_USER"],
+            password=env["HL_L4_CLICKHOUSE_PASSWORD"],
+            compress=False,
+        )
+    result = _hl_client.query(
+        sql, parameters=parameters, settings={"readonly": 1, "max_execution_time": 300, "max_threads": 8}
+    )
+    return [dict(zip(result.column_names, row)) for row in result.result_rows]
 
 
 # Public mainnet RPC: rate-limited, but it serves blocks and transactions from any slot.
@@ -196,6 +224,8 @@ def _plain(value: Any) -> Any:
         return [_plain(item) for item in value]
     if isinstance(value, bytes):
         return value.decode(errors="replace")
+    if isinstance(value, Decimal):
+        return float(value)
     return value
 
 
