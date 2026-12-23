@@ -160,6 +160,8 @@ def sol_gains(signatures: list[str]) -> list[dict]:
             try:
                 tx = rpc("getTransaction", [signature, {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 1}],
                          url=ARCHIVE_RPC_URL)
+                if tx is None:  # some nodes behind the public RPC do not have the transaction
+                    raise LookupError(signature)
                 break
             except Exception:  # noqa: BLE001 - the public RPC answers 429 when asked too fast
                 if attempt == 9:
