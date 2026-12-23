@@ -1,0 +1,42 @@
+{
+ "example": "examples/education/pump_fees/tax_buy_split.py",
+ "sha256": "cf829cf738755d33673323f8484495dee7d480852129ac94b2e7a20c780ae670",
+ "ran_at": "2026-12-23 10:36 UTC",
+ "columns": [
+  "item",
+  "amount",
+  "pct_of_curve_amount"
+ ],
+ "rows": [
+  [
+   "buyer sent",
+   63541606,
+   102.98
+  ],
+  [
+   "priced on the curve",
+   61705855,
+   100.0
+  ],
+  [
+   "protocol fee, 95 bps",
+   586206,
+   0.95
+  ],
+  [
+   "holder rewards, 100 bps",
+   617059,
+   1.0
+  ],
+  [
+   "transfer fee of the quote token",
+   632486,
+   1.03
+  ],
+  [
+   "sum of the four lines above",
+   63541606,
+   102.98
+  ]
+ ]
+}

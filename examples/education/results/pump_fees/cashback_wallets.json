@@ -1,0 +1,79 @@
+{
+ "example": "examples/education/pump_fees/cashback_wallets.sql",
+ "sha256": "9529e26921baebae575dec6c285fa48ab26d7af4689e7c95024d7aa488b7059a",
+ "ran_at": "2026-12-23 10:36 UTC",
+ "columns": [
+  "signing_wallet",
+  "swaps_on_cashback_coins",
+  "coins",
+  "volume_sol",
+  "cashback_sol",
+  "other_pool_fees_sol"
+ ],
+ "rows": [
+  [
+   "GoneDviiDx7cnXg3e72LMJh6a2k3NZPpr3i7eMJoJUTu",
+   680,
+   2,
+   594.0,
+   5.48,
+   1.48
+  ],
+  [
+   "ARu4n5mFdZogZAravu7CcizaojWnS6oqka37gdLT5SZn",
+   498,
+   90,
+   519.0,
+   4.05,
+   2.17
+  ],
+  [
+   "cizni4t4xMBvEVnCfPfUbSrZ3ELSebhvrWzdKmpAZJ2",
+   15,
+   1,
+   285.0,
+   2.7,
+   0.73
+  ],
+  [
+   "haqq6qnVBCZt97amh9VUFZRFCkD6NJxoYifacCuqqqq",
+   398,
+   28,
+   441.0,
+   2.5,
+   1.97
+  ],
+  [
+   "2CHeVynJg6J1LkSdGanEz3XkkNhBfaeB6yUTxKXbze5r",
+   110,
+   1,
+   229.0,
+   2.01,
+   0.7
+  ],
+  [
+   "HsBQD1Ts7CWTkLTu9kErN2fbDMZTvxjGsGUiKEcrCEb3",
+   41,
+   1,
+   227.0,
+   1.99,
+   0.72
+  ],
+  [
+   "6mBEr1GcREo6DbPHQkZxuawQw7rj8vxZtf3yBD59bm1W",
+   10,
+   2,
+   217.0,
+   1.91,
+   0.65
+  ],
+  [
+   "sssssv2ivFNk1ogpBnEkcijSHzvib5vKfhiJMhRT2NT",
+   221,
+   1,
+   209.0,
+   1.89,
+   0.61
+  ]
+ ]
+}

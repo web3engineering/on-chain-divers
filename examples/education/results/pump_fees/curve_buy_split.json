@@ -1,0 +1,52 @@
+{
+ "example": "examples/education/pump_fees/curve_buy_split.py",
+ "sha256": "ccaa87f82c68e6758e41ec98ad8b70f5b0dbd7194f59bc46899f9337c4905e63",
+ "ran_at": "2026-12-23 10:36 UTC",
+ "columns": [
+  "item",
+  "lamports",
+  "pct_of_curve_amount"
+ ],
+ "rows": [
+  [
+   "buyer paid in total",
+   10005000,
+   113.69
+  ],
+  [
+   "priced on the curve",
+   8800000,
+   100.0
+  ],
+  [
+   "protocol fee, 95 bps",
+   83600,
+   0.95
+  ],
+  [
+   "  of it: buyback",
+   41800,
+   0.47
+  ],
+  [
+   "creator fee, 30 bps",
+   26400,
+   0.3
+  ],
+  [
+   "  of it: holder rewards",
+   26400,
+   0.3
+  ],
+  [
+   "network fee",
+   5000,
+   0.06
+  ],
+  [
+   "other receivers (trading terminal)",
+   1090000,
+   12.39
+  ]
+ ]
+}

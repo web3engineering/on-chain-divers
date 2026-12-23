@@ -1,0 +1,61 @@
+{
+ "example": "examples/education/pump_fees/block0_buys.sql",
+ "sha256": "dae3b265b9e935a87dba0918e582994bd7a611cfe31d3653ff5f0977f9fe2563",
+ "ran_at": "2026-12-23 10:36 UTC",
+ "columns": [
+  "slot",
+  "tx_idx",
+  "signing_wallet",
+  "curve_sol",
+  "block0_fee_sol",
+  "block0_bps",
+  "all_pump_fees_pct"
+ ],
+ "rows": [
+  [
+   484443251,
+   128,
+   "Ar1Ade9QEtrLYQDgtUz4kE9NNoAZYnuGj1putmUup3za",
+   84.985605972,
+   0.84985606,
+   100.0,
+   2.25
+  ],
+  [
+   484625855,
+   18,
+   "DdZ421yRMsrzwjU1Na1eaJUxM7s2K9fn24xE497mKjcz",
+   77.079231066,
+   0.77079231,
+   100.0,
+   2.25
+  ],
+  [
+   484430602,
+   52,
+   "JApfgDydVjdpMoX1mNsX6dDp74DbMn1KWRzWAT18iRZ2",
+   61.552227805,
+   0.615522278,
+   100.0,
+   2.25
+  ],
+  [
+   484430602,
+   354,
+   "9hnnUSgt15bnciWurJbtXeYKd7F91R8EbUhgwM8NTQ2L",
+   61.077620216,
+   0.610776202,
+   100.0,
+   2.25
+  ],
+  [
+   484430601,
+   480,
+   "BU7g3EJQBwH8Qq8TULVoCSFG5Rt9LvNbZr3FZk5gWUe",
+   60.360535103,
+   0.603605351,
+   100.0,
+   2.25
+  ]
+ ]
+}

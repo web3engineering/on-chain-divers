@@ -1,0 +1,21 @@
+{
+ "example": "examples/education/pump_fees/curve_fee_kinds.sql",
+ "sha256": "f8bb3c354c476a508951abb0b2b8a197cb583e1baa9d0c5f0d0388df5da8b427",
+ "ran_at": "2026-12-23 10:36 UTC",
+ "columns": [
+  "trades",
+  "on_holder_reward_coins",
+  "with_block0_fee",
+  "with_token_transfer_fee",
+  "not_priced_in_sol"
+ ],
+ "rows": [
+  [
+   4544037,
+   670086,
+   25842,
+   10854,
+   381759
+  ]
+ ]
+}

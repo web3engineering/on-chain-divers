@@ -143,6 +143,37 @@ def rpc(method: str, params: list | None = None, url: str | None = None) -> Any:
     return answer["result"]
 
 
+def sol_gains(signatures: list[str]) -> list[dict]:
+    """For each transaction: its time and the accounts whose SOL balance went up, with the gain in lamports.
+
+    Read from the public RPC one by one, slowly, because it limits requests. The answers
+    are kept in the temp folder for six hours, so two examples that read the same
+    transactions ask only once.
+    """
+    key = hashlib.sha256("".join(signatures).encode()).hexdigest()[:16]
+    cache = Path(tempfile.gettempdir()) / f"ocd-sol-gains-{key}.json"
+    if cache.exists() and time.time() - cache.stat().st_mtime < 6 * 3600:
+        return json.loads(cache.read_text())
+    out = []
+    for signature in signatures:
+        for attempt in range(10):
+            try:
+                tx = rpc("getTransaction", [signature, {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 1}],
+                         url=ARCHIVE_RPC_URL)
+                break
+            except Exception:  # noqa: BLE001 - the public RPC answers 429 when asked too fast
+                if attempt == 9:
+                    raise
+                time.sleep(3 + 3 * attempt)
+        keys = [account["pubkey"] for account in tx["transaction"]["message"]["accountKeys"]]
+        changes = zip(keys, tx["meta"]["preBalances"], tx["meta"]["postBalances"])
+        out.append({"signature": signature, "time": tx["blockTime"],
+                    "gains": {key: after - before for key, before, after in changes if after > before}})
+        time.sleep(0.5)
+    cache.write_text(json.dumps(out))
+    return out
+
+
 def leader_clients(snapshot: str | None = None) -> dict[str, list[str]]:
     """Validator identities grouped by block-building client, from gossip (`getClusterNodes`).
 
@@ -232,6 +263,72 @@ def b58decode(text: str) -> bytes:
         number = number * 58 + alphabet.index(char)
     zeros = len(text) - len(text.lstrip("1"))
     return b"\0" * zeros + number.to_bytes((number.bit_length() + 7) // 8, "big")
+
+
+def b58encode(data: bytes) -> str:
+    """Encode bytes as base58, such as a public key read from event data."""
+    alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+    number, text = int.from_bytes(data, "big"), ""
+    while number:
+        number, rest = divmod(number, 58)
+        text = alphabet[rest] + text
+    return "1" * (len(data) - len(data.lstrip(b"\0"))) + text
+
+
+# The TradeEvent of the Pump.fun program, field by field, as in its public IDL
+# (github.com/pump-fun/pump-public-docs, idl/pump.json). "key" is a 32-byte address.
+PUMP_TRADE_EVENT = [
+    ("mint", "key"), ("sol_amount", "u64"), ("token_amount", "u64"), ("is_buy", "bool"), ("user", "key"),
+    ("timestamp", "u64"), ("virtual_sol_reserves", "u64"), ("virtual_token_reserves", "u64"),
+    ("real_sol_reserves", "u64"), ("real_token_reserves", "u64"), ("fee_recipient", "key"),
+    ("fee_basis_points", "u64"), ("fee", "u64"), ("creator", "key"), ("creator_fee_basis_points", "u64"),
+    ("creator_fee", "u64"), ("track_volume", "bool"), ("total_unclaimed_tokens", "u64"),
+    ("total_claimed_tokens", "u64"), ("current_sol_volume", "u64"), ("last_update_timestamp", "u64"),
+    ("ix_name", "string"), ("mayhem_mode", "bool"), ("cashback_fee_basis_points", "u64"), ("cashback", "u64"),
+    ("buyback_fee_basis_points", "u64"), ("buyback_fee", "u64"), ("shareholders", "shares"),
+    ("quote_mint", "key"), ("quote_amount", "u64"), ("virtual_quote_reserves", "u64"),
+    ("real_quote_reserves", "u64"), ("holder_rewards_bps", "u64"), ("holder_rewards", "u64"),
+    ("creator_fee_unclaimed", "u64"), ("quote_transfer_fee", "u64"), ("block0_fee", "u64"),
+]
+PUMP_TRADE_EVENT_TAG = hashlib.sha256(b"event:TradeEvent").digest()[:8]
+
+
+def pump_trade_events(tx: dict) -> list[dict]:
+    """The Pump.fun TradeEvents of one transaction (a `getTransaction` answer), decoded.
+
+    The program writes each event as base64 into a "Program data:" log line. An event that
+    is older than a field simply ends before it; such fields are left out.
+    """
+    import base64
+
+    events = []
+    for line in tx["meta"]["logMessages"]:
+        if not line.startswith("Program data: "):
+            continue
+        data = base64.b64decode(line[len("Program data: "):])
+        if data[:8] != PUMP_TRADE_EVENT_TAG:
+            continue
+        event, at = {}, 8
+        for name, kind in PUMP_TRADE_EVENT:
+            if at >= len(data):
+                break
+            if kind == "key":
+                event[name], at = b58encode(data[at:at + 32]), at + 32
+            elif kind == "u64":
+                event[name], at = int.from_bytes(data[at:at + 8], "little"), at + 8
+            elif kind == "bool":
+                event[name], at = bool(data[at]), at + 1
+            elif kind == "string":
+                size = int.from_bytes(data[at:at + 4], "little")
+                event[name], at = data[at + 4:at + 4 + size].decode(), at + 4 + size
+            else:  # shares: a list of (address, share in basis points)
+                count, at = int.from_bytes(data[at:at + 4], "little"), at + 4
+                event[name] = [(b58encode(data[at + 34 * i:at + 34 * i + 32]),
+                                int.from_bytes(data[at + 34 * i + 32:at + 34 * i + 34], "little"))
+                               for i in range(count)]
+                at += 34 * count
+        events.append(event)
+    return events
 
 
 def short(address: str) -> str:

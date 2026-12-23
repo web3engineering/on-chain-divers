@@ -1,0 +1,394 @@
+---
+title: Pump.fun and PumpSwap fees
+description: What a trade on Pump.fun and PumpSwap really costs. Protocol, creator and LP fees, the block 0 fee, market-cap tiers, cashback, Holder Rewards and tokens with their own transfer fee, with the formula that ties our columns together and trades taken apart lamport by lamport. Every query on the page is run on each build.
+---
+
+import {
+  Article,
+  Kicker,
+  Dek,
+  Meta,
+  Note,
+  Notice,
+  PullQuote,
+  Example,
+  ExampleResult,
+  Takeaways,
+  NextReads,
+  ArticleCTA,
+} from '../../components/article/Article'
+
+<Article>
+
+<Kicker>Education · Solana trading costs</Kicker>
+
+# Pump.fun and PumpSwap fees
+
+<Dek>
+  Every trade on Pump.fun pays several fees to several receivers. For some strategies they do not matter. For others
+  they are the whole game. This page lists every fee, shows where to find it in our tables, and takes real trades
+  apart lamport by lamport.
+</Dek>
+
+<Meta published="23 Dec 2026" readTime="14 min read" level="Intermediate" />
+
+## Who has to care about fees
+
+There are two very different ways to trade these markets.
+
+**Looking for runners.** You buy a coin early and hope it goes up five or fifty times. If you are right, a fee of 1% on
+the way in and 1% on the way out changes nothing. If you are wrong, the fee is the smallest part of the loss. People
+who trade this way rarely look at fees, and they are mostly right not to.
+
+**High-frequency trading.** You make a very small profit on each trade, and you make ten thousand trades a day. Here
+the picture turns around. To keep one cent, you first have to win one cent plus all the fees of a buy and a sell. On
+these markets the fees are usually bigger than the cent.
+
+Here is one wallet that trades this way, on one day on PumpSwap. We count only the coins where it sold everything it
+bought that day, so the result is in SOL and needs no price for leftover tokens.
+
+{sql example: examples/education/pump_fees/hft_wallet_day.sql | pinned | fold}
+
+Before fees the wallet won about 0.02 SOL per swap. Pool fees took 44% of that, and the network fee and tips took
+another 6%. About half was left. A strategy that wins a little less per swap than this one has nothing left at all.
+
+<PullQuote>
+  A fast trader does not need to be right about the price. It needs to be right by more than the fees, ten thousand
+  times a day.
+</PullQuote>
+
+## Every cost of one trade
+
+A trade pays up to seven different things. Pump.fun sets only the first four.
+
+| Cost | Who gets it | How much | Where we store it |
+| --- | --- | --- | --- |
+| Protocol fee | Pump.fun. Half of it goes to buybacks | 0.95% on the bonding curve, 0.05% to 0.93% on PumpSwap | `protocol_fee`, `buy_back_fees` on PumpSwap |
+| Creator fee | The coin's creator, or the holders, or the trader (see below) | 0.30% on the curve, 0.05% to 0.95% on PumpSwap | `coin_creator_fees`, `cash_back_fees`, `holder_rewards` |
+| LP fee | Stays in the pool | 0 on the curve, 0.02% to 0.25% on PumpSwap | `lp_fee` |
+| Block 0 fee | Pump.fun | 1% extra in the slot where the coin is created | `block0_fee` |
+| Token transfer fee | Whoever controls the quote token | Set by the token, 1% is common | `quote_transfer_fee` |
+| Network fee | Validators | 5,000 lamports per signature plus the priority fee | `fee`, `provided_gas_fee`, `provided_gas_limit` |
+| Tips and terminal fees | Landing services, trading bots and terminals | Anything | `top_level_transfers_json` |
+
+<Note label="Where the rates come from">
+  The rates on this page are the ones Pump.fun publishes on its [fees page](https://pump.fun/docs/fees) and in its
+  [public program docs](https://github.com/pump-fun/pump-public-docs), read on 23 December 2026. Pump.fun changes
+  them from time to time. The tables under each query are our own data, and they show the rates that trades really
+  paid.
+</Note>
+
+## The bonding curve
+
+A new coin first trades on the bonding curve of the Pump.fun program. The rule is short:
+
+- **Protocol fee 0.95% and creator fee 0.30%**, so 1.25% in total. The rate does not depend on the size of the coin.
+- **On a buy the fees are added on top.** You pay the curve amount plus 1.25%.
+- **On a sell the fees are taken out.** You receive the curve amount minus 1.25%.
+- **Each fee is rounded up on its own**, to a whole lamport.
+
+Let us take one small buy apart. The numbers come from the transaction itself: the program writes an event with every
+fee into its log, and the balances show who was paid.
+
+{python example: examples/education/pump_fees/curve_buy_split.py | pinned | fold}
+
+Three things are worth noticing.
+
+**Pump.fun is the small part.** The protocol and creator fee together are 1.25% of the curve amount. The buyer also
+paid 12% to other receivers. This buy went through a trading terminal, which takes a fixed amount plus its own
+percentage. On a small trade a fixed amount is a large share.
+
+**Half of the protocol fee is the buyback.** It is not an extra fee. It is a part of the 0.95% that is sent to a
+buyback account straight away.
+
+**The creator fee went to holders.** This coin is a Holder Rewards coin, so the 0.30% is marked as holder rewards.
+More about that below.
+
+### The same buy in our table
+
+`pumpfun_v2_swaps` has one row for this buy. Its `quote_coin_amount` is the amount priced on the curve, before any
+fee. The table has no column for the protocol fee and the creator fee, because they follow from the rate, so the query
+computes them.
+
+{sql example: examples/education/pump_fees/curve_buy_row.sql | pinned}
+
+The computed fees are the same as in the transaction. Three fees do have their own columns, because you cannot compute
+them from the curve amount alone: `holder_rewards`, `block0_fee` and `quote_transfer_fee`.
+
+<Notice label="The table does not hold what the terminal took">
+
+**`pumpfun_v2_swaps` records the trade as Pump.fun saw it.** The 12% that went to the terminal in the example above
+is not in any amount column. Direct SOL transfers of the transaction are in `top_level_transfers_json`. What a
+program in the middle kept for itself can only be seen in the balance changes of the transaction.
+
+</Notice>
+
+### Extra fees on some curve trades
+
+Most curve trades pay only the 1.25%. Some pay more. This is one day:
+
+{sql example: examples/education/pump_fees/curve_fee_kinds.sql | pinned}
+
+**Block 0 fee.** Since 4 December 2026 a trade in the same slot as the creation of the coin pays an extra protocol
+fee. The creator's own buy is free of it. The rate is 1% today, and Pump.fun says it will change it often. These are
+the largest such buys of the day:
+
+{sql example: examples/education/pump_fees/block0_buys.sql | pinned}
+
+A sniper that buys in the creating slot pays 2.25% instead of 1.25%. On the largest buy in the table the extra 1% was
+0.85 SOL.
+
+## PumpSwap
+
+When a coin fills its curve it moves to a PumpSwap pool. PumpSwap has three fees: the LP fee, the protocol fee and the
+creator fee. For a pool made by this move, the rates depend on the market cap of the coin, measured in SOL:
+
+| Market cap from | LP | Protocol | Creator | Total |
+| --- | ---: | ---: | ---: | ---: |
+| 0 SOL | 0.02% | 0.93% | 0.30% | 1.25% |
+| 420 SOL | 0.20% | 0.05% | 0.95% | 1.20% |
+| 1,470 SOL | 0.20% | 0.05% | 0.90% | 1.15% |
+| 2,460 SOL | 0.20% | 0.05% | 0.85% | 1.10% |
+| 3,440 SOL | 0.20% | 0.05% | 0.80% | 1.05% |
+| 4,420 SOL | 0.20% | 0.05% | 0.75% | 1.00% |
+| 9,820 SOL | 0.20% | 0.05% | 0.70% | 0.95% |
+| ... then 0.05% less every 4,900 SOL or so | | | | |
+| 49,120 SOL | 0.20% | 0.05% | 0.30% | 0.55% |
+| ... then about 0.025% less every 4,900 SOL | | | | |
+| 98,240 SOL and above | 0.20% | 0.05% | 0.05% | 0.30% |
+
+&nbsp;
+
+Only the creator fee changes after the first step. A pool that somebody created by hand, without the curve, pays a
+flat 0.25% LP fee and 0.05% protocol fee.
+
+You do not have to look the rate up. Every swap row carries the rates it paid, in basis points (100 basis points are
+1%). This is one day, grouped by rate:
+
+{sql example: examples/education/pump_fees/pumpswap_fee_tiers.sql | pinned}
+
+The largest group pays 1.20% per swap, which is 2.40% for a buy and a sell. The 70 biggest coins pay 0.30%. A fast
+trader pays four times less for the same round trip on a big coin than on a small one.
+
+### One buy, line by line
+
+All the amount columns of `pumpswap_all_swaps` fit into one short rule. On a buy, every fee is a share of
+`swap_quote_amount`, the SOL that the curve asks for the tokens:
+
+{sql example: examples/education/pump_fees/pumpswap_buy.sql | pinned | fold}
+
+The `check` column recomputes each line and compares it with the stored value. The buyer paid the curve amount plus
+exactly 1.00%. Of the three fees only the LP fee stays in the pool, so the pool grew by the curve amount plus the LP
+fee.
+
+### One sell, line by line
+
+A sell uses the same fees the other way round. They are taken out of the SOL that the curve gives for the tokens:
+
+{sql example: examples/education/pump_fees/pumpswap_sell.sql | pinned | fold}
+
+### Fees and price impact are two different costs
+
+`swap_quote_amount` itself contains no fee. It comes from the constant-product curve. The next query recomputes it
+from the reserves and then splits what the buyer paid into the price move and the fees.
+
+{sql example: examples/education/pump_fees/pumpswap_curve_check.sql | pinned}
+
+This buy of 2.27 SOL moved the price by 0.60% and paid 1.00% in fees. On a small trade in a deep pool the price move
+goes to zero, and the fee does not. This is why a fast trader, who trades small, feels the fees more than anybody.
+
+<Note label="The SOL side of the curve">
+  The curve is priced on `pool_quote_token_reserves_before + virtual_quote_reserves`. The second term is a correction
+  the pool keeps since 2026, and it can be negative. If you rebuild prices from reserves and leave it out, your
+  prices will be a few percent off.
+</Note>
+
+### The formulas in one place
+
+For the bonding curve, with `q = quote_coin_amount` of `pumpfun_v2_swaps`:
+
+```
+protocol fee = ceil(q * 95 / 10000) + block0_fee
+creator fee  = ceil(q * 30 / 10000)
+buyer pays   = q + protocol fee + creator fee + quote_transfer_fee
+seller gets  = q - protocol fee - creator fee - quote_transfer_fee
+```
+
+On a Holder Rewards coin the creator fee is the `holder_rewards` column. A coin that is priced in a custom token can
+set this rate itself, up to 3%, so for such coins take the rate from `holder_rewards_bps`.
+
+For PumpSwap, with `s = swap_quote_amount` of `pumpswap_all_swaps`:
+
+```
+lp_fee            = ceil(s * lp_fee_basis_points / 10000)
+protocol_fee      = ceil(s * protocol_fee_basis_points / 10000)
+coin_creator_fees = ceil(s * coin_creator_fees_basis_points / 10000)
+cash_back_fees    = ceil(s * cash_back_fees_basis_points / 10000)
+
+fees = lp_fee + protocol_fee + coin_creator_fees + cash_back_fees
+
+buy:   user_quote_amount = s + fees
+sell:  user_quote_amount = s - fees
+
+pool SOL after a buy   = pool SOL before + s + lp_fee
+pool SOL after a sell  = pool SOL before - s + lp_fee
+```
+
+`buy_back_fees` is a part of `protocol_fee`, so do not add it again. On top of both come the network fee in `fee`
+and whatever the transaction sent to tip accounts and terminals.
+
+## Fees that come back
+
+Two kinds of coins send the creator fee somewhere else. For a fast trader they could not be more different.
+
+### Cashback coins: the trader gets the creator fee
+
+On a cashback coin the creator fee of every trade is credited to the wallet that made the trade. It can be claimed
+later. It depends on nothing but the trade itself, so a wallet that holds for one second gets it in full. Pump.fun
+stopped offering cashback for new coins in September 2026, but the old coins still trade.
+
+In our PumpSwap table the amount is in `cash_back_fees`, and `coin_creator_fees` is zero for these swaps. These are
+the wallets that earned the most cashback in one day:
+
+{sql example: examples/education/pump_fees/cashback_wallets.sql | pinned}
+
+For every wallet in the table the cashback was larger than the LP and protocol fees it paid on the same swaps, for
+most of them two to four times larger. On a cashback coin the real cost of a swap is only the LP fee and the protocol
+fee.
+
+### Holder Rewards: the holders get the creator fee
+
+Holder Rewards coins replaced cashback in September 2026. The creator fee of each trade goes to a vault of the coin.
+From time to time an operator of Pump.fun pays the vault out to the holders.
+
+Pump.fun publishes the rules but not the exact formula. The rules say: the payout is in proportion to holdings, only
+wallets that hold at least $20 of the coin count, the balance may be measured more than once and the lower value
+used, and the time a wallet has held does not matter. When and how often the balances are measured is not written
+anywhere.
+
+So we measured it. We took one coin, found every payout from its vault, and compared the paid wallets with the trades
+in our table.
+
+{python example: examples/education/pump_fees/holder_rounds.py | pinned | fold}
+
+What the rounds show:
+
+- **A round comes when the vault holds about 0.4 SOL**, not at a fixed time. On a busy day this coin was paid every
+  15 to 30 minutes. On a quiet day there were 10 and 19 hours between rounds.
+- **Inside a round the payout follows the balance exactly.** Every paid wallet got the same amount per token it held
+  at that moment.
+- **A long history is not needed.** In most rounds somebody was paid who had bought less than 15 minutes before.
+- **One round pays a holder 0.2% to 2% of the position**, and more when few holders are left.
+
+Now the question for a fast trader: does a wallet that holds for seconds ever get paid? We put every wallet that
+traded this coin into a group by the longest time it held without a break.
+
+{python example: examples/education/pump_fees/holder_who_is_paid.py | pinned | fold}
+
+Of 369 wallets that never held for ten minutes, three were paid. Of the wallets that held for more than an hour,
+about half were paid, and they took almost 90% of the money.
+
+<PullQuote>
+  Holder rewards are paid for being a holder at the moment of a round. A bot that is in the coin for a few seconds is
+  almost never there at that moment.
+</PullQuote>
+
+For a fast trader this means the creator fee on a Holder Rewards coin is a plain cost, the same as on a normal coin.
+For a holder it is income, and the fast traders are the ones who pay it.
+
+<Note label="What this measurement cannot see">
+  Holdings are rebuilt from trades on the bonding curve only. A wallet that received its tokens by a transfer, or sent
+  them away, has a different real balance. That is the likely reason why a few wallets with a very short holding time
+  appear as paid. The result is for one coin over three days, so treat the shares as an example, not as a rule.
+</Note>
+
+## Tokens that charge their own fee
+
+Since 2026 a Pump.fun coin does not have to be priced in SOL. It can be priced in USDC or in another token. Some
+of those tokens have a transfer fee built in: the token program keeps a share of every transfer, whoever makes it.
+These are often called tax tokens.
+
+When such a token is the quote side of a coin, every trade of the coin pays the transfer fee as well. These quote
+tokens had it in the last week:
+
+{sql example: examples/education/pump_fees/tax_quote_coins.sql | pinned}
+
+Almost all of them charge 1%. The first one in the list names itself "OpenAI PreStocks" in its metadata, and more
+than 500 coins are priced in it.
+
+Here is one buy of such a coin:
+
+{python example: examples/education/pump_fees/tax_buy_split.py | pinned | fold}
+
+The buyer sent 2.98% more than the curve amount: 0.95% protocol fee, 1% holder rewards, and 1.03% transfer fee. The
+transfer fee is a little above 1% because it is charged on everything the buyer sends, fees included. A sell pays it
+again. A round trip in this coin costs about 6% before any network fee.
+
+In `pumpfun_v2_swaps` the amount is in `quote_transfer_fee`, in units of the quote token.
+
+## What our tables do not show
+
+**The protocol and creator fee on the bonding curve.** They have no column. Compute them with the formula above. The
+rate has been the same for every coin priced in SOL or USDC.
+
+**Fees of programs in the middle.** A terminal or a router that keeps a part of the money does not appear in any fee
+column. Use `parent_program` to see that a trade went through one, and the transaction to see what it kept.
+
+**A transfer fee on the coin itself.** `quote_transfer_fee` covers the quote side. We do not record a transfer fee
+charged by the traded coin.
+
+**Payouts of cashback and holder rewards.** We store what each trade put aside, not the later claim or payout. The
+payouts in this article were read from the chain.
+
+<Takeaways
+  items={[
+    <>
+      <strong>Fees decide fast strategies.</strong> The wallet in the first example lost half of its winnings to
+      fees. A round trip costs 0.6% on the biggest coins and 2.4% to 2.5% on the small ones.
+    </>,
+    <>
+      <strong>The bonding curve is 1.25%, plus 1% in the creating slot.</strong> Fees are added on a buy and taken
+      out on a sell, and each fee is rounded up.
+    </>,
+    <>
+      <strong>On PumpSwap the rate is in every row.</strong> Read the basis-point columns, and check your accounting
+      with user_quote_amount = swap_quote_amount plus or minus the fees.
+    </>,
+    <>
+      <strong>Cashback comes back to fast traders, holder rewards do not.</strong> Cashback is paid per trade.
+      Holder rewards go to wallets that hold at the moment of a round.
+    </>,
+    <>
+      <strong>Check the quote token.</strong> A coin priced in a token with a transfer fee costs about 6% for a
+      round trip.
+    </>,
+    <>
+      <strong>Pump.fun is often the smaller part.</strong> Terminals, tips and priority fees are not in the fee
+      columns, and on small trades they are larger than everything else.
+    </>,
+  ]}
+/>
+
+<NextReads
+  items={[
+    {
+      title: 'Jito Searchers & Snipers',
+      desc: 'Who buys in the creating slot, what they tip, and what the tip buys.',
+      href: '/research/jito-searchers',
+    },
+    {
+      title: 'Best SWQoS for PumpSwap',
+      desc: 'Which landing services the fastest PumpSwap traders pay.',
+      href: '/research/swqos-providers-pumpswap',
+    },
+    {
+      title: 'Solana Table Reference',
+      desc: 'Every table and column you can query.',
+      href: '/solana/tables',
+    },
+  ]}
+/>
+
+<ArticleCTA />
+
+</Article>

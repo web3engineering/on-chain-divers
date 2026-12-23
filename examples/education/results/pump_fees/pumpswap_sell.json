@@ -1,0 +1,62 @@
+{
+ "example": "examples/education/pump_fees/pumpswap_sell.sql",
+ "sha256": "309559a14b19e1d0875c7a10f3bc8bb5cc737d1b6a8dccd63650426dca965a69",
+ "ran_at": "2026-12-23 10:36 UTC",
+ "columns": [
+  "item",
+  "amount",
+  "check"
+ ],
+ "rows": [
+  [
+   "pool SOL before",
+   377781357444,
+   ""
+  ],
+  [
+   "pool tokens before",
+   56661584623676,
+   ""
+  ],
+  [
+   "tokens sold",
+   344035091141,
+   "pool tokens after - before"
+  ],
+  [
+   "SOL priced on the curve",
+   2361688563,
+   ""
+  ],
+  [
+   "LP fee, 20 bps",
+   4723378,
+   ""
+  ],
+  [
+   "protocol fee, 5 bps",
+   1180845,
+   ""
+  ],
+  [
+   "creator fee, 75 bps",
+   17712665,
+   ""
+  ],
+  [
+   "seller received",
+   2338071675,
+   "ok: curve - three fees"
+  ],
+  [
+   "pool SOL after",
+   375424392259,
+   "ok: before - curve + LP fee"
+  ],
+  [
+   "pool tokens after",
+   57005619714817,
+   ""
+  ]
+ ]
+}

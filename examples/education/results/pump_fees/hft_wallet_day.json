@@ -1,0 +1,27 @@
+{
+ "example": "examples/education/pump_fees/hft_wallet_day.sql",
+ "sha256": "43fa0e9c1b0ad0e8772056c6e38c5f554aee7e149293887f21ab8dda8b3e7528",
+ "ran_at": "2026-12-23 10:38 UTC",
+ "columns": [
+  "swaps",
+  "won_before_fees_sol",
+  "pool_fees_sol",
+  "network_fees_sol",
+  "tips_sol",
+  "left_sol",
+  "won_per_swap_lamports",
+  "left_per_swap_lamports"
+ ],
+ "rows": [
+  [
+   10190,
+   207.5,
+   90.8,
+   7.3,
+   6.0,
+   103.4,
+   20363101.0,
+   10147203.0
+  ]
+ ]
+}

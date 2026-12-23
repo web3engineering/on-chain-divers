@@ -1,0 +1,27 @@
+{
+ "example": "examples/education/pump_fees/pumpswap_curve_check.sql",
+ "sha256": "2db9e6c63c475fc481abbc18867df76d77f85623d7bca724b50481c58505a635",
+ "ran_at": "2026-12-23 10:39 UTC",
+ "columns": [
+  "curve_sol_before",
+  "curve_lamports",
+  "from_formula",
+  "price_before",
+  "price_on_curve",
+  "price_paid",
+  "price_impact_bps",
+  "fees_bps"
+ ],
+ "rows": [
+  [
+   375646179160,
+   2272649306,
+   2272649306,
+   6369.599,
+   6408.135,
+   6472.217,
+   60.0,
+   100.0
+  ]
+ ]
+}

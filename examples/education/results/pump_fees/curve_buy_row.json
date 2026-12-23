@@ -1,0 +1,25 @@
+{
+ "example": "examples/education/pump_fees/curve_buy_row.sql",
+ "sha256": "09d13887d502f9f2846a5bdfcf864bbe92351fcaabe235476ea3958944201c6f",
+ "ran_at": "2026-12-23 10:38 UTC",
+ "columns": [
+  "curve_lamports",
+  "protocol_fee",
+  "creator_fee",
+  "holder_rewards",
+  "block0_fee",
+  "paid_to_pump",
+  "network_fee"
+ ],
+ "rows": [
+  [
+   8800000,
+   83600,
+   26400,
+   26400,
+   0,
+   8910000,
+   5000
+  ]
+ ]
+}

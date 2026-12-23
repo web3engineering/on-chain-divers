@@ -72,6 +72,7 @@ export default defineConfig({
       collapsed: false,
       items: [
         { text: 'Funds transfers in indexer', link: '/education/sol-topups-vs-funding-vs-transfers' },
+        { text: 'Pump.fun & PumpSwap Fees', link: '/education/pump-fees' },
       ],
     },
     { text: 'Fees API', link: '/fees-api' },
