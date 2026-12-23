@@ -25,6 +25,7 @@ Options, separated by `|`:
     fold          show the result first and keep the code under a "Show the query" toggle.
     table=no      with a figure view: draw only the figure, without the table of rows.
     db=hl         run a SQL example on the Hyperliquid L4 database (ocd.hl_query).
+    db=ink        run a SQL example on the EVM indexer (ocd.evm_query); addresses link to the Ink explorer.
     view=NAME     table (default), heatmap, pipe, cross, auctions or lines (a figure drawn from the rows).
     key=value     passed to the view component (for example x=, y=, value=).
 
@@ -62,6 +63,8 @@ import ocd  # noqa: E402
 DIRECTIVE = re.compile(r"^\{(sql|python) example:\s*([^|}\s]+)\s*((?:\|[^}]*)?)\}\s*$")
 BASE58 = re.compile(r"^[1-9A-HJ-NP-Za-km-z]+$")
 HL_ADDRESS = re.compile(r"^0x[0-9a-f]{40}$")
+# db= values served by the EVM indexer, and where their addresses link to.
+EVM_EXPLORERS = {"ink": "https://explorer.inkonchain.com/address/"}
 PLAIN_INT_COLUMNS = re.compile(r"(^|_)(slot|idx|index|version|hop|bucket)$")
 
 
@@ -86,6 +89,8 @@ def parse_options(raw: str) -> dict[str, str]:
 def run_sql(path: Path, database: str | None = None) -> list[dict]:
     if database == "hl":
         return ocd.hl_query(path.read_text())
+    if database in EVM_EXPLORERS:
+        return ocd.evm_query(path.read_text())
     return ocd.query(path.read_text())
 
 
@@ -160,7 +165,7 @@ def escape(text: str) -> str:
     return html.escape(text, quote=False).replace("|", "&#124;").replace("{", "&#123;").replace("}", "&#125;")
 
 
-def cell(value, column: str) -> str:
+def cell(value, column: str, explorer: str = "https://app.hyperliquid.xyz/explorer/address/") -> str:
     if value is None:
         return ""
     if isinstance(value, bool):
@@ -170,10 +175,10 @@ def cell(value, column: str) -> str:
     if isinstance(value, float):
         return f"{value:,.4f}".rstrip("0").rstrip(".")
     if isinstance(value, list):
-        return ", ".join(cell(item, column) for item in value)
+        return ", ".join(cell(item, column, explorer) for item in value)
     text = str(value).rstrip("\x00")
     if HL_ADDRESS.match(text):
-        return f"[`{text[:6]}…{text[-4:]}`](https://app.hyperliquid.xyz/explorer/address/{text})"
+        return f"[`{text[:6]}…{text[-4:]}`]({explorer}{text})"
     if BASE58.match(text):
         if 32 <= len(text) <= 44:
             return f"[`{text[:4]}…{text[-4:]}`](https://solscan.io/account/{text})"
@@ -184,14 +189,15 @@ def cell(value, column: str) -> str:
     return escape(text)
 
 
-def table(columns: list[str], rows: list[list]) -> str:
+def table(columns: list[str], rows: list[list], explorer: str | None = None) -> str:
     numeric = [all(isinstance(r[i], (int, float)) and not isinstance(r[i], bool) for r in rows) for i in range(len(columns))]
     lines = [
         "| " + " | ".join(f"`{c}`" for c in columns) + " |",
         "| " + " | ".join("--:" if n else ":--" for n in numeric) + " |",
     ]
     for row in rows:
-        lines.append("| " + " | ".join(cell(v, c) for v, c in zip(row, columns)) + " |")
+        link = {"explorer": explorer} if explorer else {}
+        lines.append("| " + " | ".join(cell(v, c, **link) for v, c in zip(row, columns)) + " |")
     return "\n".join(lines)
 
 
@@ -223,7 +229,7 @@ def render_example(kind: str, relative: str, options: dict[str, str], result: di
         component = VIEWS[view]
         parts += [f"<{component} data={{{json.dumps(records)}}} {extra} />", ""]
     if view != "heatmap" and not (view in VIEWS and options.get("table") == "no"):
-        parts += [table(columns, shown), ""]
+        parts += [table(columns, shown, EVM_EXPLORERS.get(options.get("db", ""))), ""]
     parts += ["</ExampleResult>", ""]
     if fold:
         what = "query" if kind == "sql" else "script"

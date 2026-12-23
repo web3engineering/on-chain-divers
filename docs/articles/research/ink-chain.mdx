@@ -1,0 +1,262 @@
+---
+title: Ink in numbers. A short guide to Kraken's L2
+description: Ink is the Ethereum L2 built by Kraken, and it is now in our EVM indexer. This page is a short reference. When it launched and how it works, how money gets in, where the money sits, which DEXes and launchpads we index, the largest pools and their volume, how many tokens are launched a day and how far the best of them go, and how many wallets trade. Network facts are from public sources on 23 December 2026. Every table of our own numbers is a query that runs on each build.
+---
+
+import {
+  Article,
+  Kicker,
+  Dek,
+  Meta,
+  Note,
+  PullQuote,
+  Example,
+  ExampleResult,
+  Takeaways,
+  NextReads,
+  ArticleCTA,
+} from '../../components/article/Article'
+import { LineChart } from '../../components/article/figures'
+
+<Article>
+
+<Kicker>Research · Ink</Kicker>
+
+# Ink in numbers. A short guide to Kraken's L2
+
+<Dek>
+  Ink is the Ethereum L2 built by Kraken. We added it to the EVM indexer on 22 December 2026, next to BSC and
+  Robinhood Chain. This is a short reference for a trader or a researcher who is new to the chain: what it is, how
+  money gets in, where the money sits, and what trading on it looks like in our data.
+</Dek>
+
+<Meta published="23 Dec 2026" readTime="8 min read" level="Beginner" />
+
+## The network in one table
+
+| | |
+| :-- | :-- |
+| Built by | Kraken. Since August 2026 Optimism runs the sequencer, RPC and explorer; the Ink Foundation runs the ecosystem |
+| Mainnet | Live since 18 December 2024 |
+| Technology | OP Stack optimistic rollup, member of the Superchain. Chain id 57073 |
+| Gas token | ETH. A swap costs a fraction of a cent |
+| Block time | 1 second, with 200 ms pre-confirmations ("subblocks") |
+| Data | Posted to Ethereum as blobs |
+| Security stage | Stage 1 on L2BEAT since January 2025, with permissionless fraud proofs |
+| Native withdrawal to Ethereum | About 7 days |
+| Own token | Not launched. The Ink Foundation previewed INK around 17 December 2026 and targets Q1 2027 |
+
+If you know Base or Optimism, you know Ink. The same contracts work, addresses look the same, and the same
+tools connect. The difference is who stands behind it: Kraken sends its exchange users there, and you can deposit
+to Ink and withdraw from it directly in a Kraken account.
+
+## How money gets in
+
+- **From Kraken.** Deposit and withdraw on the Ink network directly. For a Kraken user this is the cheapest way.
+- **Fast bridges.** [Relay](https://relay.link), [Across](https://across.to), [Bungee](https://bungee.exchange),
+  Rhino.fi and Stargate move funds from other chains in seconds to minutes. By bridge fees in the last 30 days,
+  Relay is by far the most used.
+- **The native bridge** ([Superbridge](https://superbridge.app)). Slow on the way out, about 7 days, so people use
+  it mostly to bring funds in.
+- **USD₮0** has its own bridge at usdt0.to.
+
+The tokens you will meet in almost every pool:
+
+| Token | What it is | Supply on Ink |
+| :-- | :-- | --: |
+| ETH / WETH | Gas and the main quote for small tokens | 8,618 WETH |
+| USD₮0 | Tether's cross-chain USDT. The main stablecoin in DEX pools | $67M |
+| USDC | Native USDC, also deposited straight from Kraken | $46M |
+| USDG | Global Dollar. The quote for tokenized stocks | $41M |
+| kBTC | Kraken Wrapped Bitcoin | 1,421 BTC |
+| USDe | Ethena's dollar. The largest by supply, held almost entirely in vaults | $562M |
+
+## Where the money sits
+
+Not in DEX pools. Most of the capital on Ink is in lending and vaults:
+
+| Protocol | What it does | Value locked |
+| :-- | :-- | --: |
+| Tydro | Lending, built on Aave, Ink only | $99M deposited, $526M borrowed |
+| Nado | Order-book spot and perps exchange, Ink only | $39M |
+| Avant avkBTC | kBTC vault | $11M |
+| Uniswap v4 | DEX | $7M |
+| TheDeep | Liquidity manager | $6M |
+| Uniswap v3 | DEX | $2M |
+
+DefiLlama counts $150 million of TVL on Ink. L2BEAT counts $828 million of assets on the chain, most of it
+stablecoins. The two numbers differ because of method: about $636 million sits in Veda vaults curated by Sentora,
+which DefiLlama leaves out of the chain total so it is not counted twice.
+
+<Note label="Where these numbers are from">
+  The three tables above are public figures read on 23 December 2026: Ink docs and the Kraken and Optimism blogs
+  for the network, DefiLlama and L2BEAT for supply and value locked. Everything below this note is our own data,
+  and each table is produced by the query under it.
+</Note>
+
+## What we index
+
+Our `ink` database has every swap, pool and liquidity change on these venues, from the first block:
+
+- **Uniswap v2, v3 and v4.**
+- **Velodrome Slipstream**, the concentrated-liquidity pools of Velodrome.
+- **Calamari**, a separate DEX built on Uniswap v4 code with its own pool manager.
+- **20 launchpads**, with every token they created: InkyPump, Sentry, Krakt, Hookit, Tsunami and smaller ones.
+
+One table, `ink.swaps`, has the trades of all venues in one format. Token creations are in
+`ink.launchpad_creations`, token names in `ink.tokens`, hourly pool state in `ink.pool_snapshots`.
+
+<Note label="History">
+  Pools, tokens, liquidity changes and launches go back to December 2024. Swaps currently start on
+  7 December 2026, so every volume figure on this page covers 7 to 22 December.
+</Note>
+
+## Where trading happens
+
+{sql example: examples/research/ink_chain/venues.sql | pinned | db=ink | fold}
+
+Uniswap v4 is the centre of the chain: nine tenths of the volume and most of the pools. Velodrome Slipstream is
+second, with few pools and many small swaps. Uniswap v2 and v3, the main venues on older chains, are small here.
+Ink grew up after v4 was released, so new projects went straight to it.
+
+The pools with the most volume:
+
+{sql example: examples/research/ink_chain/top_pools.sql | pinned | db=ink | fold}
+
+Read the first row with care. The USD₮0 / USDe pool did $177 million in 153 swaps, with single swaps of
+$5 million. That is not trading in the usual sense. It is large holders moving between two dollars, most likely
+for the vaults that hold USDe. Without that pool Ink's DEX volume in these 16 days is about $118 million, or
+$7 million a day.
+
+The rest of the list is the real market: ETH and kBTC against stablecoins, and then the tokens of the launchpads
+themselves.
+
+And the pools with the most money in them:
+
+{python example: examples/research/ink_chain/pool_liquidity.py | pinned | db=ink | fold | rows=17}
+
+About $7 million sits in the pools that traded in the last two weeks. The deepest pool on the chain holds
+$1.1 million. That sets the size you can trade: a $50,000 swap is the largest we see outside the stablecoin pool,
+and it moves the price.
+
+<PullQuote>
+  Ink has $700 million of stablecoins and $7 million of DEX liquidity. The money is in vaults and lending. The
+  DEX market is small, and a small wallet is a normal participant in it.
+</PullQuote>
+
+Tokenized stocks are a local feature. Wrapped xStocks such as wSPYx, wQQQx, wTSLAx and wNVDAx trade against USDG,
+and some launchpads use them as the quote token for new coins.
+
+## December: the chain woke up
+
+{sql example: examples/research/ink_chain/daily.sql | pinned | db=ink | fold | view=lines | x=day | series=wallets,launches | labels=Wallets that swapped,Tokens launched | yLabel=per day | rows=16}
+
+Until the middle of December about 750 wallets a day swapped on Ink, and launchpads created 2 to 20 tokens a
+day. Then both numbers went up more than ten times in a week: 11,835 wallets on 22 December, and 2,034 new tokens
+on 21 December.
+
+The timing matches one event. Around 17 December the Ink Foundation published the first details of the INK token.
+A chain with an airdrop ahead attracts wallets that want to be active on it, and launchpads that want to serve
+them. Thirteen of the twenty launchpads we index created their first token on or after 16 December.
+
+Volume did not follow. It stayed at $7 to 16 million a day, so the new wallets are small.
+
+## Launchpads
+
+{sql example: examples/research/ink_chain/launchpads.sql | pinned | db=ink | fold | rows=20}
+
+How the main ones work:
+
+- **Sentry** is a wallet and launchpad. A token gets a pool on Calamari at once, with locked liquidity.
+- **Krakt** has no bonding curve. All 1 billion tokens go into a permanent position in the token's own Uniswap v4
+  pool. It opened on 17 December and created 1,807 tokens in six days.
+- **Hookit** creates the token, a Uniswap v4 pool and a hook in one transaction. The quote can be ETH, USDG or a
+  tokenized stock.
+- **Tsunami** is the classic model: a bonding curve with a 1% fee, then a move to a Calamari pool.
+- **InkyPump** is the oldest, live since January 2025, with about 7,100 tokens. It is quiet now: 14 tokens last week.
+
+Most of these launch straight into a Uniswap v4 pool, with a hook that locks the liquidity and takes the fee.
+There is no "migration" moment to wait for, as on Pump.fun. The token trades on the DEX from its first second.
+
+Names like `pad_1331` are launchpad contracts we index by address and have not matched to a product yet.
+
+## How far do launched tokens go?
+
+For every token launched from 7 to 21 December we took its first swap price and its highest later price:
+
+{sql example: examples/research/ink_chain/launch_outcomes.sql | pinned | db=ink | fold}
+
+- **Most tokens never trade.** On Sentry 221 of 1,945 launched tokens were ever bought. On Krakt 339 of 1,634.
+  Hookit is the exception: 224 of 317.
+- **Few get a crowd.** Ten different buyers is a low bar, and only 1 to 4% of the tokens on the two largest pads
+  reach it. On Hookit, one in four.
+- **A typical token with a crowd doubles.** On all pads but one the median peak is 1.3 to 3.9 times the first
+  price.
+- **The top 10% depends on the pad.** On Krakt and Hookit the best tenth peaked about 5 times above the start.
+  On Sentry, 21 times. On the small new pads the number is over 100, but there it is one or two tokens out of
+  five to eleven, so do not read it as a rule.
+- **They do not hold.** The median token is now at 27 to 72% of its peak, and most of these tokens are less than
+  a week old.
+
+What to look at in a new token here: whether anyone bought it at all, how many different wallets did, and which
+pad it is from. A token with ten buyers is already in the top few percent of its launchpad.
+
+## Who trades
+
+{sql example: examples/research/ink_chain/traders.sql | pinned | db=ink | fold}
+
+20,365 wallets swapped in the week of 16 to 22 December. Four in five traded less than $1,000 in the whole week,
+and two in five less than $100. At the other end, 41 wallets did 72% of the volume, with a median of 2,054 swaps
+each: these are bots and arbitrageurs, not people.
+
+So "active traders" has two answers. About 20,000 wallets a week touch a DEX. About 350 wallets trade more than
+$10,000 a week.
+
+<Takeaways
+  title="Ink in six lines"
+  items={[
+    <>
+      <strong>It is an OP Stack chain with Kraken behind it.</strong> Live since December 2024, 1-second blocks, ETH
+      for gas, no token yet. Everything from Base or Optimism works the same way.
+    </>,
+    <>
+      <strong>Money comes in from Kraken or over a fast bridge.</strong> Relay is the most used bridge. The native
+      bridge takes about 7 days on the way out.
+    </>,
+    <>
+      <strong>The capital is not on the DEX.</strong> About $700 million of stablecoins, mostly in vaults and
+      lending. About $7 million in the DEX pools that trade.
+    </>,
+    <>
+      <strong>Uniswap v4 is the main venue.</strong> Nine tenths of the volume. The core pairs are ETH and kBTC
+      against USD₮0 and USDC, at roughly $7 million a day in total.
+    </>,
+    <>
+      <strong>December changed the chain.</strong> After the INK token preview, daily wallets went from 750 to
+      almost 12,000 and daily launches from about 15 to 2,000.
+    </>,
+    <>
+      <strong>Launchpads are many and thin.</strong> Twenty of them, most a week old. Most tokens are never
+      bought. One with ten buyers is already rare, and it typically peaks at two to four times its first price.
+    </>,
+  ]}
+/>
+
+<NextReads
+  items={[
+    {
+      title: 'Robinhood Chain indexer',
+      desc: 'The same tables on another new chain in the same indexer.',
+      href: '/robinhood/',
+    },
+    {
+      title: 'Jito searchers and Pump.fun snipers',
+      desc: 'What a launch looks like on Solana, auction by auction.',
+      href: '/research/jito-searchers',
+    },
+  ]}
+/>
+
+<ArticleCTA />
+
+</Article>

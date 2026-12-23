@@ -1,0 +1,111 @@
+{
+ "example": "examples/research/ink_chain/top_pools.sql",
+ "sha256": "3ca71927be885385fbd1b702a98deb4e29358140c71ff2b4393806b5facae729",
+ "ran_at": "2026-12-23 01:18 UTC",
+ "columns": [
+  "pair",
+  "venue",
+  "volume_usd_m",
+  "swaps",
+  "wallets",
+  "largest_swap_usd_k"
+ ],
+ "rows": [
+  [
+   "USD\u20ae0 / USDe",
+   "uniswap_v4",
+   177.0,
+   153,
+   49,
+   5001.0
+  ],
+  [
+   "USDC / kBTC",
+   "uniswap_v4",
+   18.9,
+   17756,
+   189,
+   50.0
+  ],
+  [
+   "WETH / kBTC",
+   "uniswap_v4",
+   16.6,
+   21747,
+   906,
+   26.0
+  ],
+  [
+   "USD\u20ae0 / kBTC",
+   "uniswap_v4",
+   14.1,
+   11481,
+   174,
+   50.0
+  ],
+  [
+   "USD\u20ae0 / WETH",
+   "slipstream",
+   12.8,
+   101474,
+   1582,
+   44.0
+  ],
+  [
+   "USD\u20ae0 / WETH",
+   "uniswap_v4",
+   10.0,
+   19660,
+   492,
+   50.0
+  ],
+  [
+   "ETH / INKU",
+   "uniswap_v4",
+   3.4,
+   10351,
+   1214,
+   4.0
+  ],
+  [
+   "USDC / WETH",
+   "uniswap_v4",
+   2.9,
+   30757,
+   908,
+   7.0
+  ],
+  [
+   "USD\u20ae0 / kBTC",
+   "slipstream",
+   2.9,
+   40292,
+   396,
+   13.0
+  ],
+  [
+   "USD\u20ae0 / USDC",
+   "slipstream",
+   2.9,
+   6854,
+   429,
+   17.0
+  ],
+  [
+   "WETH / WIRED",
+   "uniswap_v4",
+   1.8,
+   4610,
+   485,
+   9.0
+  ],
+  [
+   "INKU / WETH",
+   "uniswap_v4",
+   1.7,
+   9419,
+   519,
+   8.0
+  ]
+ ]
+}

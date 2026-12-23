@@ -1,0 +1,55 @@
+{
+ "example": "examples/research/ink_chain/traders.sql",
+ "sha256": "2d69d3391ec1a4ced6456a8fab165fe11d99c82531ffb17cdf103d8b3df03173",
+ "ran_at": "2026-12-23 01:18 UTC",
+ "columns": [
+  "traded_in_week",
+  "wallets",
+  "pct_of_wallets",
+  "volume_usd_m",
+  "pct_of_volume",
+  "median_swaps"
+ ],
+ "rows": [
+  [
+   "a: under $100",
+   8266,
+   40.6,
+   0.2,
+   0.2,
+   1.0
+  ],
+  [
+   "b: $100 to $1k",
+   8123,
+   39.9,
+   3.2,
+   4.3,
+   3.0
+  ],
+  [
+   "c: $1k to $10k",
+   3625,
+   17.8,
+   10.6,
+   14.1,
+   10.0
+  ],
+  [
+   "d: $10k to $100k",
+   310,
+   1.5,
+   6.7,
+   8.9,
+   119.0
+  ],
+  [
+   "e: $100k and more",
+   41,
+   0.2,
+   54.3,
+   72.4,
+   2054.0
+  ]
+ ]
+}

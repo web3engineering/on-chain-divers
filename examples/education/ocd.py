@@ -96,6 +96,32 @@ def hl_query(sql: str, parameters: dict[str, Any] | None = None) -> list[dict]:
 
 
 # Public mainnet RPC: rate-limited, but it serves blocks and transactions from any slot.
+# EVM indexer (databases ink, robinhood, bsc, arc). Credentials in `.env`:
+# ROBINHOOD_CLICKHOUSE_URL (host:port), ROBINHOOD_CLICKHOUSE_USER, ROBINHOOD_CLICKHOUSE_PASSWORD.
+_evm_client = None
+
+
+def evm_query(sql: str, parameters: dict[str, Any] | None = None) -> list[dict]:
+    """Run one read-only query on the EVM indexer and return rows as dictionaries.
+
+    Name the database in the query (`ink.swaps`). Times are UTC. Token amounts are raw integers:
+    divide by 10^decimals of the token.
+    """
+    global _evm_client
+    if _evm_client is None:
+        env = dotenv_values(ROOT / ".env")
+        host, _, port = env["ROBINHOOD_CLICKHOUSE_URL"].partition(":")
+        _evm_client = clickhouse_connect.get_client(
+            host=host,
+            port=int(port or 8123),
+            username=env["ROBINHOOD_CLICKHOUSE_USER"],
+            password=env["ROBINHOOD_CLICKHOUSE_PASSWORD"],
+            compress=False,
+        )
+    result = _evm_client.query(sql, parameters=parameters, settings={"readonly": 1, "max_execution_time": 300})
+    return [dict(zip(result.column_names, row)) for row in result.result_rows]
+
+
 ARCHIVE_RPC_URL = "https://api.mainnet-beta.solana.com"
 
 

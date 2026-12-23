@@ -64,6 +64,7 @@ export default defineConfig({
         { text: 'Best SWQoS for Meteora DLMM', link: '/research/swqos-providers-dlmm' },
         { text: 'Jito Searchers & Snipers', link: '/research/jito-searchers' },
         { text: 'Anatomy of the ZEC Breakout', link: '/research/zec-breakout' },
+        { text: 'Ink in Numbers', link: '/research/ink-chain' },
       ],
     },
     {

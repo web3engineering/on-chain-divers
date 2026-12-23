@@ -1,0 +1,115 @@
+{
+ "example": "examples/research/ink_chain/pool_liquidity.py",
+ "sha256": "26c7a3c4520d66738b70aa6bc33fe8da834ccb4336f50f8ef73938b7e4f4d4ef",
+ "ran_at": "2026-12-23 01:18 UTC",
+ "columns": [
+  "pair",
+  "venue",
+  "liquidity_usd_k",
+  "tokens_valued"
+ ],
+ "rows": [
+  [
+   "all 3140 active pools",
+   "all",
+   6938,
+   ""
+  ],
+  [
+   "all pools",
+   "uniswap_v4",
+   4661,
+   ""
+  ],
+  [
+   "all pools",
+   "slipstream",
+   1138,
+   ""
+  ],
+  [
+   "all pools",
+   "uniswap_v3",
+   756,
+   ""
+  ],
+  [
+   "all pools",
+   "calamari_v4",
+   383,
+   ""
+  ],
+  [
+   "USD\u20ae0 / kBTC",
+   "uniswap_v4",
+   1128,
+   "both"
+  ],
+  [
+   "USD\u20ae0 / WETH",
+   "uniswap_v4",
+   1001,
+   "both"
+  ],
+  [
+   "WETH / kBTC",
+   "uniswap_v4",
+   499,
+   "both"
+  ],
+  [
+   "kBTC / SolvBTC",
+   "uniswap_v3",
+   477,
+   "one of two"
+  ],
+  [
+   "USDC / kBTC",
+   "uniswap_v4",
+   466,
+   "both"
+  ],
+  [
+   "USDG / wSPYx",
+   "uniswap_v4",
+   250,
+   "one of two"
+  ],
+  [
+   "USD\u20ae0 / syrupUSDT",
+   "slipstream",
+   248,
+   "one of two"
+  ],
+  [
+   "wQQQx / USDG",
+   "uniswap_v4",
+   233,
+   "one of two"
+  ],
+  [
+   "USD\u20ae0 / GHO",
+   "slipstream",
+   199,
+   "one of two"
+  ],
+  [
+   "USD\u20ae0 / WETH",
+   "slipstream",
+   195,
+   "both"
+  ],
+  [
+   "USD\u20ae0 / kBTC",
+   "slipstream",
+   182,
+   "both"
+  ],
+  [
+   "USDC / WETH",
+   "uniswap_v4",
+   138,
+   "both"
+  ]
+ ]
+}

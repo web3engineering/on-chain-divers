@@ -1,0 +1,63 @@
+{
+ "example": "examples/research/ink_chain/venues.sql",
+ "sha256": "72ca0c8ceaeb19ecf98ca533873c83aa2e737b7a078ac90ad00a91985c9b2828",
+ "ran_at": "2026-12-23 01:18 UTC",
+ "columns": [
+  "venue",
+  "volume_usd_m",
+  "swaps",
+  "pools",
+  "wallets",
+  "median_swap_usd"
+ ],
+ "rows": [
+  [
+   "uniswap_v4",
+   264.6,
+   415777,
+   2231,
+   18109,
+   30.0
+  ],
+  [
+   "slipstream",
+   21.2,
+   184516,
+   46,
+   3333,
+   55.0
+  ],
+  [
+   "calamari_v4",
+   3.2,
+   29208,
+   278,
+   2516,
+   20.0
+  ],
+  [
+   "uniswap_v3",
+   2.8,
+   71430,
+   110,
+   2774,
+   20.0
+  ],
+  [
+   "uniswap_v2",
+   2.5,
+   34924,
+   187,
+   2629,
+   7.0
+  ],
+  [
+   "tsunami",
+   0.2,
+   5887,
+   93,
+   367,
+   7.0
+  ]
+ ]
+}
