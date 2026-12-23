@@ -50,7 +50,7 @@ Our receiver in Frankfurt records the moment the last shred of every transaction
 `indexer3_tx_timestamps_shreds_reflow_fra` holds that time for every transaction, with the slot and its index in the
 block. When we look at one slot through it, the transactions do not arrive as a stream. They arrive in bursts:
 
-<Example file={"examples/research/jito_searchers/slot_auctions.sql"} href={"https://github.com/web3engineering/on-chain-divers/blob/master/examples/research/jito_searchers/slot_auctions.sql"} ranAt={"2026-12-13 22:21 UTC"} rowCount={5} shown={5} snapshot={false}>
+<Example file={"examples/research/jito_searchers/slot_auctions.sql"} href={"https://github.com/web3engineering/on-chain-divers/blob/master/examples/research/jito_searchers/slot_auctions.sql"} ranAt={"2026-12-13 22:21 UTC"} rowCount={5} shown={5} snapshot={true}>
 
 ```sql
 -- Slot 481107434, built by a BAM leader, as our Frankfurt shred receiver saw it.
@@ -215,7 +215,7 @@ Gossip tells you what client a validator says it runs (`AgaveBam`, `JitoLabs` an
 measure it instead. For every validator we take the gaps between the starts of consecutive bursts in its slots. A
 validator runs auctions if at least half of those gaps are 35 to 45 ms:
 
-<Example file={"examples/research/jito_searchers/auction_validators.py"} href={"https://github.com/web3engineering/on-chain-divers/blob/master/examples/research/jito_searchers/auction_validators.py"} ranAt={"2026-12-14 02:23 UTC"} rowCount={4} shown={4} snapshot={false}>
+<Example file={"examples/research/jito_searchers/auction_validators.py"} href={"https://github.com/web3engineering/on-chain-divers/blob/master/examples/research/jito_searchers/auction_validators.py"} ranAt={"2026-12-14 02:23 UTC"} rowCount={4} shown={4} snapshot={true}>
 
 ```python
 """Which validators run 40 ms auctions? Measured from shreds, compared with what they announce.
@@ -279,7 +279,7 @@ A BAM leader also writes its auctions into the block. Each auction carries a sma
 Its data holds the slot, a timestamp in nanoseconds and the length of an auction: 40 ms. Here are the ticks of our
 Banter slot next to the bursts our receiver saw:
 
-<Example file={"examples/research/jito_searchers/auction_ticks.py"} href={"https://github.com/web3engineering/on-chain-divers/blob/master/examples/research/jito_searchers/auction_ticks.py"} ranAt={"2026-12-14 18:33 UTC"} rowCount={5} shown={5} snapshot={false}>
+<Example file={"examples/research/jito_searchers/auction_ticks.py"} href={"https://github.com/web3engineering/on-chain-divers/blob/master/examples/research/jito_searchers/auction_ticks.py"} ranAt={"2026-12-14 18:33 UTC"} rowCount={5} shown={5} snapshot={true}>
 
 ```python
 """The auction ticks in slot 481107434, next to the bursts our Frankfurt shred receiver saw.
@@ -377,7 +377,7 @@ We have not yet checked how their ticks line up with what our receiver sees.
 Inside an auction, BAM orders transactions by what they pay. Take neighbouring trades on the same token in the same
 burst and ask whether the second one bid the same or less than the first:
 
-<Example file={"examples/research/jito_searchers/priority_order.py"} href={"https://github.com/web3engineering/on-chain-divers/blob/master/examples/research/jito_searchers/priority_order.py"} ranAt={"2026-12-14 02:32 UTC"} rowCount={3} shown={3} snapshot={false}>
+<Example file={"examples/research/jito_searchers/priority_order.py"} href={"https://github.com/web3engineering/on-chain-divers/blob/master/examples/research/jito_searchers/priority_order.py"} ranAt={"2026-12-14 02:32 UTC"} rowCount={3} shown={3} snapshot={true}>
 
 ```python
 """Inside one burst, are trades on the same token ordered by priority fee?
@@ -449,7 +449,7 @@ On BAM leaders 81% of neighbouring trades are in falling order, more than on any
 A buy in the same auction as the create, and after it, was sent before the create was public. On BAM auction slots
 over 24 hours, we split every such buy by who sent it:
 
-<Example file={"examples/research/jito_searchers/creating_auction.py"} href={"https://github.com/web3engineering/on-chain-divers/blob/master/examples/research/jito_searchers/creating_auction.py"} ranAt={"2026-12-14 02:32 UTC"} rowCount={5} shown={5} snapshot={false}>
+<Example file={"examples/research/jito_searchers/creating_auction.py"} href={"https://github.com/web3engineering/on-chain-divers/blob/master/examples/research/jito_searchers/creating_auction.py"} ranAt={"2026-12-14 02:32 UTC"} rowCount={5} shown={5} snapshot={true}>
 
 ```python
 """Who lands in the same BAM auction as the create?
@@ -611,7 +611,7 @@ they existed, and 97% of the failed early attempts. Only 15 wallets tried it on 
 
 ## How many searchers there are
 
-<Example file={"examples/research/jito_searchers/searcher_count.py"} href={"https://github.com/web3engineering/on-chain-divers/blob/master/examples/research/jito_searchers/searcher_count.py"} ranAt={"2026-12-14 02:32 UTC"} rowCount={1} shown={1} snapshot={false}>
+<Example file={"examples/research/jito_searchers/searcher_count.py"} href={"https://github.com/web3engineering/on-chain-divers/blob/master/examples/research/jito_searchers/searcher_count.py"} ranAt={"2026-12-14 02:32 UTC"} rowCount={1} shown={1} snapshot={true}>
 
 ```python
 """How many searchers are there, and how many meet on one launch?
@@ -661,7 +661,7 @@ on BAM auction slots. The top ten make 45% of the buys. A launch usually has one
 
 For searchers active on at least five launches, we count the launches each pair shares:
 
-<Example file={"examples/research/jito_searchers/searcher_overlap.py"} href={"https://github.com/web3engineering/on-chain-divers/blob/master/examples/research/jito_searchers/searcher_overlap.py"} ranAt={"2026-12-14 02:32 UTC"} rowCount={10} shown={10} snapshot={false}>
+<Example file={"examples/research/jito_searchers/searcher_overlap.py"} href={"https://github.com/web3engineering/on-chain-divers/blob/master/examples/research/jito_searchers/searcher_overlap.py"} ranAt={"2026-12-14 02:32 UTC"} rowCount={10} shown={10} snapshot={true}>
 
 ```python
 """Do the same searchers meet on the same launches?
@@ -719,7 +719,7 @@ share little. Searchers mostly pick different launches.
 
 The most active of them:
 
-<Example file={"examples/research/jito_searchers/searchers.py"} href={"https://github.com/web3engineering/on-chain-divers/blob/master/examples/research/jito_searchers/searchers.py"} ranAt={"2026-12-14 12:51 UTC"} rowCount={15} shown={12} snapshot={false}>
+<Example file={"examples/research/jito_searchers/searchers.py"} href={"https://github.com/web3engineering/on-chain-divers/blob/master/examples/research/jito_searchers/searchers.py"} ranAt={"2026-12-14 12:51 UTC"} rowCount={15} shown={12} snapshot={true}>
 
 ```python
 """The 15 most active searchers.
@@ -786,7 +786,7 @@ ocd.show([{
 No. For every launch we ask whether a searcher bought anything in the slot where the token was created, by the kind
 of slot:
 
-<Example file={"examples/research/jito_searchers/searchers_by_leader.py"} href={"https://github.com/web3engineering/on-chain-divers/blob/master/examples/research/jito_searchers/searchers_by_leader.py"} ranAt={"2026-12-14 02:32 UTC"} rowCount={4} shown={4} snapshot={false}>
+<Example file={"examples/research/jito_searchers/searchers_by_leader.py"} href={"https://github.com/web3engineering/on-chain-divers/blob/master/examples/research/jito_searchers/searchers_by_leader.py"} ranAt={"2026-12-14 02:32 UTC"} rowCount={4} shown={4} snapshot={true}>
 
 ```python
 """Do searchers buy only on BAM? Their buys in creation slots, by the kind of slot.
@@ -919,7 +919,7 @@ Does the tip buy a better place? We pair two buys on the same token in the same 
 0.0001 SOL, one without a tip but with a higher priority fee. If only the priority fee counted, the tipped buy would
 always come second.
 
-<Example file={"examples/research/jito_searchers/tip_vs_priority.py"} href={"https://github.com/web3engineering/on-chain-divers/blob/master/examples/research/jito_searchers/tip_vs_priority.py"} ranAt={"2026-12-14 02:34 UTC"} rowCount={6} shown={6} snapshot={false}>
+<Example file={"examples/research/jito_searchers/tip_vs_priority.py"} href={"https://github.com/web3engineering/on-chain-divers/blob/master/examples/research/jito_searchers/tip_vs_priority.py"} ranAt={"2026-12-14 02:34 UTC"} rowCount={6} shown={6} snapshot={true}>
 
 ```python
 """Does a Jito tip move a buy ahead of a rival that bid a higher priority fee?
@@ -1000,7 +1000,7 @@ first 86% of the time; when it is not, 12% of the time.
 
 That is the searchers' edge, and it shows in their own buys:
 
-<Example file={"examples/research/jito_searchers/searcher_tips.py"} href={"https://github.com/web3engineering/on-chain-divers/blob/master/examples/research/jito_searchers/searcher_tips.py"} ranAt={"2026-12-14 02:34 UTC"} rowCount={2} shown={2} snapshot={false}>
+<Example file={"examples/research/jito_searchers/searcher_tips.py"} href={"https://github.com/web3engineering/on-chain-divers/blob/master/examples/research/jito_searchers/searcher_tips.py"} ranAt={"2026-12-14 02:34 UTC"} rowCount={2} shown={2} snapshot={true}>
 
 ```python
 """Does a Jito tip decide whether a searcher's same-auction buy lands?
@@ -1039,7 +1039,7 @@ ocd.show(out)
 A searcher's tipped buy in the creating auction lands 95% of the time, an untipped one 24%. Yet they tip
 inconsistently:
 
-<Example file={"examples/research/jito_searchers/searcher_tip_habits.py"} href={"https://github.com/web3engineering/on-chain-divers/blob/master/examples/research/jito_searchers/searcher_tip_habits.py"} ranAt={"2026-12-14 02:34 UTC"} rowCount={1} shown={1} snapshot={false}>
+<Example file={"examples/research/jito_searchers/searcher_tip_habits.py"} href={"https://github.com/web3engineering/on-chain-divers/blob/master/examples/research/jito_searchers/searcher_tip_habits.py"} ranAt={"2026-12-14 02:34 UTC"} rowCount={1} shown={1} snapshot={true}>
 
 ```python
 """Does each searcher tip the same way every time?
@@ -1096,7 +1096,7 @@ from 0.001 to 0.08 SOL, with the odd one above 1 SOL. There is no common price: 
 
 ## Who the searchers are
 
-<Example file={"examples/research/jito_searchers/searcher_balances.py"} href={"https://github.com/web3engineering/on-chain-divers/blob/master/examples/research/jito_searchers/searcher_balances.py"} ranAt={"2026-12-14 02:34 UTC"} rowCount={1} shown={1} snapshot={false}>
+<Example file={"examples/research/jito_searchers/searcher_balances.py"} href={"https://github.com/web3engineering/on-chain-divers/blob/master/examples/research/jito_searchers/searcher_balances.py"} ranAt={"2026-12-14 02:34 UTC"} rowCount={1} shown={1} snapshot={true}>
 
 ```python
 """How much SOL do the searchers hold? Balances read from the RPC now.

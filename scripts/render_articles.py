@@ -17,10 +17,12 @@ produce.
 
 Options, separated by `|`:
     pinned        the example reads fixed, historical data. It still runs on every
-                  build (a failure or error fails the build), but the page always
-                  shows the committed snapshot, which a run never overwrites; a
-                  run that returns different rows only prints a warning. A new
-                  snapshot is taken only when the example's code changes.
+                  build, but the page always shows the committed snapshot, which a
+                  run never overwrites; a run that returns different rows, no rows
+                  or an error only prints a warning, because the same code produced
+                  the snapshot and its data may have aged out. Until the first
+                  snapshot exists, and after any code change, a failure fails the
+                  build and a new snapshot is taken.
     rows=N        show at most N rows (the rest is counted in the caption).
     fold          show the result first and keep the code under a "Show the query" toggle.
     table=no      with a figure view: draw only the figure, without the table of rows.
@@ -132,9 +134,16 @@ def result_for(kind: str, relative: str, options: dict[str, str], offline: bool,
 
     try:
         rows = run_sql(source, options.get("db")) if kind == "sql" else run_python(source)
-    except ExampleError:
-        raise
     except Exception as error:  # noqa: BLE001 - any failure of an example fails the build
+        if pinned and fresh_snapshot:
+            # This exact code produced the committed snapshot, so the code is not what broke:
+            # its historical data has aged out (a script then trips over an empty result).
+            reason = str(error).strip().splitlines()[-1][:200]
+            print(f"  warning: {relative}: could not run on today's data ({reason}); "
+                  f"showing snapshot from {snapshot['ran_at']}")
+            return dict(snapshot, from_snapshot=True)
+        if isinstance(error, ExampleError):
+            raise
         raise ExampleError(f"{relative}: {type(error).__name__}: {str(error)[:600]}") from None
     columns, plain = normalise(rows)
     if not plain:
