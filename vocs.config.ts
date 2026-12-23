@@ -6,8 +6,8 @@ export default defineConfig({
       allowedHosts: ['onchaindivers.com'],
     },
   },
-  title: 'OnchainDivers Examples',
-  description: 'Executable examples for the OnchainDivers Solana, Polymarket, HyperLiquid, and Robinhood Chain indexers',
+  title: 'OnchainDivers',
+  description: 'On-chain trading data for Solana, HyperLiquid, Polymarket and Robinhood Chain: every swap by wallet, in ClickHouse',
   topNav: [
     { text: 'Blog', link: 'https://onchaindivers.substack.com/' },
     { text: 'Request Trial', link: 'https://forms.gle/b5Fuuns7jcA3nHKv5' },

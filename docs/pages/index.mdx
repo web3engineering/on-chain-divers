@@ -1,22 +1,20 @@
 ---
-title: OnchainDivers — blockchain trading data in ClickHouse
-description: Direct read-only ClickHouse access to decoded Solana, HyperLiquid, Polymarket and Robinhood Chain trading data. No API, no rate limits. $200/month per chain.
+title: On-chain trading data, trade by trade and wallet by wallet
+description: Trade on-chain with data, not a price chart. Every trade on Solana, HyperLiquid, Polymarket and Robinhood Chain, by wallet, with wallet fingerprints and markouts. Direct ClickHouse access, $200/month per chain.
 ---
 
-# Blockchain trading data, straight from the database
+# On-chain trading data: every trade, every wallet
 
-**16B+ rows · since Jan 2024 · 4 chains · direct ClickHouse access**
+How do you raise your chance of a profitable trade on-chain? Our answer is
+simple: use data, and use more of it than the price chart shows.
 
-Read-only ClickHouse credentials for decoded trading data across every major Solana
-venue — Pump.fun, PumpSwap, Raydium, Meteora — plus HyperLiquid, Polymarket and
-Robinhood Chain. Connect with DBeaver, DataGrip, Python, or anything else that
-speaks ClickHouse. No API layer, no rate limits, no credits.
+OnchainDivers is a database of every trade on Solana, HyperLiquid, Polymarket
+and Robinhood Chain. Each trade comes with the wallet that made it and the way
+the transaction was built. You query it yourself in SQL.
 
-**$200/month per chain · one-week free trial**
+**16B+ rows · since Jan 2024 · 4 chains · $200/month per chain · one-week free trial**
 
 [Start free trial](https://forms.gle/b5Fuuns7jcA3nHKv5) · [See a query](#a-query-not-a-download)
-
-We also offer fast Solana nodes — gRPC, shreds and preconfirmations, from $200/month. [Jump to nodes →](#then-trade-it)
 
 <div style={{ marginTop: '32px', paddingTop: '20px', borderTop: '1px solid var(--vocs-color_border)' }}>
   <div style={{ fontSize: '12px', opacity: 0.6, marginBottom: '14px' }}>Covered protocols</div>
@@ -48,14 +46,88 @@ We also offer fast Solana nodes — gRPC, shreds and preconfirmations, from $200
   </div>
 </div>
 
----
+## A price chart is not enough
+
+On a normal exchange a trader sees price and time. Candles, volume, maybe the
+order book. Everybody has the same picture, so it gives nobody an edge.
+
+Most crypto data products copy this picture. They take the chain and turn it
+into candles.
+
+We keep what the candles throw away.
+
+## A blockchain is not an exchange
+
+A blockchain is a general-purpose engine. Trading is only one of the things
+people do on it, and there is no single way to do it. For every swap somebody
+chose:
+
+- which program sends the swap: a trading bot, a terminal, an aggregator or
+  their own contract;
+- how much to pay for priority, and which landing service gets the tip;
+- how much compute to ask for, and how much slippage to allow;
+- which wallet pays the fee, and where that wallet got its first SOL.
+
+All of this is public and written in the transaction. A candle keeps none of
+it. Our tables keep all of it.
+
+This matters on every market, from a Pump.fun launch to an Orca pool or a
+HyperLiquid perpetual. It matters most in small caps: when a token has a few
+hundred traders, who they are tells you more than the chart does.
+
+## Wallet fingerprints
+
+These choices repeat. A bot uses the same tip sizes, the same compute settings
+and the same route, trade after trade. We call this pattern the wallet's
+**fingerprint**.
+
+A fingerprint answers questions that a price cannot:
+
+- Is this buyer a sniper bot, a terminal user or a person with a phone wallet?
+- Do these 40 "different" buyers belong to one operator?
+- Is this the same team that launched the token that died yesterday?
+- Did a wallet you follow change hands or change its software?
+
+[Example: wallets whose fingerprint changed →](/research/wallet-fingerprint-changes)
+
+## Every trade, by wallet
+
+Chain data is open, so we store single trades, not totals. For any wallet you
+can see what it bought, when, at what price, and what the price did next.
+
+The price move after a trade is called a **markout**. Markouts show which
+wallets are right again and again, and which ones only got lucky once. This is
+the base of copy-trading research: first find wallets with good markouts, then
+check how early you would need to follow them, and what you would pay to do it.
+
+[Example: who bought first in a 40% move, and who was paid for it →](/research/zec-breakout)
+
+## Your competitors, in the open
+
+If you run arbitrage or sniping, the same tables show you the people you race
+against:
+
+- how often they tip, how much, and through which landing service;
+- where in the block their transactions land, and how many of them fail;
+- how fast they react, measured against the time the shreds reached us.
+
+From this you can tell whether the speed you have is enough. Sometimes a faster
+feed wins the trade. Sometimes it does not matter, because the validator has
+its own speed bump: some leaders collect transactions into 40 ms batches, and
+inside one batch the order depends on what you pay, not on when you arrived. It is better
+to know this before you pay for another millisecond.
+
+[Example: what a tip buys, and when waiting is cheap →](/research/jito-searchers) ·
+[Which landing service is fastest →](/research/swqos-providers)
 
 ## A query, not a download
 
-You get a hostname, a user and a password. That's the entire onboarding.
+You get a hostname, a user and a password. Connect with DBeaver, DataGrip,
+Python or anything else that speaks ClickHouse. There is no API layer, and
+there are no rate limits, row caps or credits.
 
-The ten most prolific Pump.fun creators of the last 30 days, and how much of
-each token's supply they bought into their own launch bundle:
+The ten most active Pump.fun creators of the last 30 days, and how much of
+each token's supply they bought in their own launch bundle:
 
 ```sql
 SELECT
@@ -91,126 +163,45 @@ The aggregation runs on our server. You get ten rows back, not ten million.
 
 [Setup takes about five minutes →](/solana/getting-started)
 
----
+## What is in the database
 
-## Why this is hard to get elsewhere
+| Chain | What you get | Since |
+| --- | --- | --- |
+| [Solana](/solana) | Pump.fun, PumpSwap, Raydium, Meteora and Orca swaps, launches, migrations, Jito tips, transfers, first funders | Jan 2024 |
+| [HyperLiquid](/hyperliquid) | Perpetual fills with position, PnL and fees; order-book archives | Jul 2025 |
+| [Polymarket](/polymarket) | Exchange fills, market metadata, order-book archives | 2024 |
+| [Robinhood Chain](/robinhood) | Uniswap v3 and v4 pools and swaps, launchpads, wallet funding | May 2026 |
 
-### Depth
-
-Pump.fun activity back to January 2024, across launches, bonding-curve trades,
-migrations and creator fees. Nothing sampled, nothing rolled up into hourly
-candles before it reaches you.
-
-### Resolution
-
-Every swap carries the execution context you need to model it properly: pool
-reserves before and after, priority fees and compute units, the parent program
-that invoked the instruction, the fee payer, and slippage against the requested
-amount. Most providers hand you a price and a size.
-
-### Direct access
-
-It's a ClickHouse database, not an API. Run a full table scan. Pull two years of
-swaps into a dataframe. JOIN across tables. Aggregate server-side and take back
-only the result. No rate limits, no row caps, no credits, no pagination. If a
-query gets heavy, we help you make it faster — we don't throttle you.
-
----
-
-## Coverage
-
-### Solana
-
-`Pump.fun · PumpSwap · Raydium · Meteora · since January 2024`
-
-Pump.fun and Pump.fun v2, PumpSwap, Raydium (AMM, CPMM, CLMM, Launchpad), and
-Meteora DLMM, DAMM v2 and Dynamic Bonding Curve. Pool creations, liquidity events
-and limit-order instructions complement swaps and launch migrations. USD-enriched
-swap views, quote prices, token supply and aggregate token statistics support
-valuation alongside Jito tips, transfers, first funding and block data.
-
-[Solana data →](/solana)
-
-### HyperLiquid
-
-`Perpetual fills · order-book archives · since July 2025`
-
-Fills at the block level with millisecond fill times: price, size, side, position
-before the fill, realized PnL, fees, builder fees, liquidation detail and TWAP
-identifiers. Wallet and position views are computed at query time. Outcome
-market, question and deployer metadata label outcome fills; perpetual DEX
-metadata identifies venues and collateral. Raw order-book archives support
-historical book reconstruction.
-
-[HyperLiquid data →](/hyperliquid)
-
-### Polymarket
-
-`On-chain fills · market metadata · CLOB archives · since 2024`
-
-CTF Exchange fills with maker/taker side, fees and full EVM transaction context,
-joined to event and market metadata — questions, resolution sources, categories,
-liquidity and volume across AMM and CLOB. Raw snapshot and delta archives support
-book replay at a specific moment.
-
-[Polymarket data →](/polymarket)
-
-### Robinhood Chain
-
-`Uniswap v3 and v4 · since May 2026`
-
-Decoded pools and swaps: signed balance deltas, square-root price and tick after
-each swap, in-range liquidity, pool fees and hooks, plus token metadata.
-Launchpad creation and trading datasets, unified swaps, trace-decoded Pons
-launch inputs, quote prices and wallet funding relationships extend this coverage.
-
-[Robinhood Chain data →](/robinhood)
-
----
-
-## What people build on it
-
-Train models, backtest strategies, analyze wallets, measure your own execution.
-
-**Research and modeling.** Build features from decoded trade flow. Study trader
-and creator behavior, token launches, migrations and cross-venue activity.
-
-**Backtesting.** Test signals against decoded trades and the order book as it
-actually was at that moment, not as it looks today.
-
-**Production.** Dashboards, alerts, scheduled reports, notebooks and data
-pipelines on documented schemas that don't change under you.
-
-More specifically:
-
-- Research token launches, migrations, swaps, transfers, creator fees and trader
-  behavior across the main Solana venues.
-- Backtest signals against decoded trades and reconstructed order books, using
-  the market state as it was at that moment.
-- Analyze wallets, positions, fills, fees, slippage, pool state and protocol
-  activity in plain ClickHouse SQL.
-- Build reproducible notebooks, scheduled reports, dashboards and monitoring jobs
-  on the same documented schemas.
+Every swap row has the execution details: pool reserves before and after,
+priority fee, compute units, the program that called the swap, the fee payer
+and slippage. Selected views add USD prices, volume and market cap.
 
 [Query examples →](/solana/examples) · [Table reference →](/solana/tables)
 
----
+## What people do with it
+
+- **Screen token launches.** Check the creator's history and who is in the
+  first block before you buy.
+- **Track and copy wallets.** Rank wallets by markout and follow the ones that
+  keep being right.
+- **Backtest strategies.** Test a signal on trades as they really happened,
+  in their real order.
+- **Measure your own execution.** Compare your fees, tips and landing speed
+  with other traders.
+- **Train models.** Pull two years of swaps into a dataframe as features.
 
 ## We use this data ourselves
 
-We built it for our own trading, then opened it up. Everything published on this
-site — every chart, every research table — is regenerated from the live database
-on each build. Nothing here is hand-drawn.
+We built the database for our own trading and then opened it. The research on
+this site runs on the same tables you get.
 
-See our work on execution routing, token launches and wallet behavior in
-[Research](/research/swqos-providers).
-
----
+[Best landing services for Pump.fun](/research/swqos-providers) ·
+[Reliable Pump.fun creators](/research/reliable-pumpfun-creators) ·
+[Jito searchers and snipers](/research/jito-searchers)
 
 ## Then trade it
 
-Trading has two phases. Research — you need the data. Execution — you need the
-nodes.
+Research needs data. Execution needs nodes. We sell both.
 
 | Service | Price | Best for |
 | --- | --- | --- |
@@ -221,22 +212,19 @@ nodes.
 | Shreds | $500/month | Raw block propagation before RPC assembly |
 | Preconfirmations | $1,600/month | Execution status before shreds and RPC commitment |
 
-Same infrastructure the data comes from.
-
 [Nodes and low-latency feeds →](/solana-nodes)
-
----
 
 ## Getting access
 
 **$200/month per chain.** Full access to that database, plus a direct support
 channel with the people who built the schemas.
 
-**One-week free trial.** Same access as a paid account — no reduced tables, no
-row limits.
+**One-week free trial.** Same access as a paid account: all tables, no row
+limits.
 
 [Start free trial](https://forms.gle/b5Fuuns7jcA3nHKv5) ·
-[Talk to us on Telegram](https://t.me/inventandchill)
+[Talk to us on Telegram](https://t.me/inventandchill) ·
+[Blog](https://onchaindivers.substack.com/)
 
 ### Questions
 
@@ -264,13 +252,3 @@ Yes. It's a database — pull whatever you need, however you need it.
 
 **Do you cover a protocol that isn't listed?**
 Ask. We add coverage regularly.
-
----
-
-## Start
-
-[Get trial credentials](https://forms.gle/b5Fuuns7jcA3nHKv5)
-
-[Telegram](https://t.me/inventandchill) ·
-[Blog](https://onchaindivers.substack.com/) ·
-[Solana setup guide](/solana/getting-started)

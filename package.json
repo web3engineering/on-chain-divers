@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vocs dev",
-    "build": "vocs build",
+    "build": "vocs build && node scripts/generate_sitemap.mjs docs/dist",
     "preview": "vocs preview",
     "generate": "python3 scripts/generate_table_docs.py",
     "verify-examples": "python3 scripts/verify_examples.py --strict-live",

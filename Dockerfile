@@ -37,7 +37,7 @@ RUN npm ci
 
 # Build the site from the MDX generated in the preceding Python stage.
 COPY --from=checker /app/docs ./docs
-COPY scripts/verify_static_links.mjs ./scripts/verify_static_links.mjs
+COPY scripts/verify_static_links.mjs scripts/generate_sitemap.mjs ./scripts/
 COPY tsconfig.json vocs.config.ts ./
 
 RUN npm run build && npm run verify-links
