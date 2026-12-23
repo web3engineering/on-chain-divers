@@ -1,0 +1,52 @@
+{
+ "example": "examples/research/zec_pump/arbitrageurs.py",
+ "sha256": "3443e0ad11e30cb6085493edeb43f7b40d348197e7e9d7227e405ba4b975ae56",
+ "ran_at": "2026-12-23 00:32 UTC",
+ "columns": [
+  "group",
+  "wallets",
+  "lag_buyers",
+  "lag_buys_usd_k",
+  "net_bought_zec",
+  "usual_vol_pct",
+  "evening_vol_pct"
+ ],
+ "rows": [
+  [
+   "24 lag arbitrageurs",
+   23,
+   10,
+   77,
+   -30806,
+   3.4,
+   7.7
+  ],
+  [
+   "of them: the fader",
+   1,
+   0,
+   0,
+   -13337,
+   0.3,
+   1.2
+  ],
+  [
+   "the sprinter",
+   1,
+   1,
+   145,
+   0,
+   0.0,
+   0.0
+  ],
+  [
+   "everyone else",
+   11205,
+   19,
+   87,
+   30806,
+   96.6,
+   92.3
+  ]
+ ]
+}

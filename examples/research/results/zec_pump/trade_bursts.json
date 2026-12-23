@@ -1,0 +1,217 @@
+{
+ "example": "examples/research/zec_pump/trade_bursts.sql",
+ "sha256": "6829034446fdb3250be5596a7550907f2b4e55a843cfe212a10da92a5ceab2a5",
+ "ran_at": "2026-12-23 00:20 UTC",
+ "columns": [
+  "placed_utc",
+  "filled_utc",
+  "role",
+  "action",
+  "zec",
+  "avg_px",
+  "order_kinds",
+  "taker_share"
+ ],
+ "rows": [
+  [
+   "16:03",
+   "17:53:23",
+   "holder with a stop",
+   "buy",
+   1000.0,
+   598.0,
+   "limit Gtc",
+   0.0
+  ],
+  [
+   "18:46",
+   "18:46:32",
+   "momentum trader",
+   "buy",
+   1830.0,
+   599.0,
+   "limit Gtc, market",
+   0.91
+  ],
+  [
+   "19:58",
+   "19:58:50",
+   "pyramider",
+   "buy",
+   1000.0,
+   646.0,
+   "limit Gtc",
+   0.05
+  ],
+  [
+   "20:00",
+   "20:00:42",
+   "pyramider",
+   "buy",
+   6000.0,
+   678.5,
+   "market",
+   1.0
+  ],
+  [
+   "20:20",
+   "20:20:24",
+   "whale",
+   "buy",
+   28139.0,
+   692.6,
+   "limit Gtc",
+   0.73
+  ],
+  [
+   "20:21",
+   "20:21:29",
+   "momentum trader",
+   "buy",
+   1458.0,
+   691.9,
+   "limit Gtc",
+   0.95
+  ],
+  [
+   "20:23",
+   "20:23:03",
+   "top caller",
+   "sell",
+   6000.0,
+   683.3,
+   "market",
+   1.0
+  ],
+  [
+   "20:24",
+   "20:24:07",
+   "pyramider",
+   "sell",
+   7000.0,
+   676.1,
+   "limit Gtc",
+   1.0
+  ],
+  [
+   "20:33",
+   "20:33:15",
+   "pyramider",
+   "buy",
+   7500.0,
+   715.5,
+   "market",
+   1.0
+  ],
+  [
+   "20:40",
+   "20:40:08",
+   "pyramider",
+   "buy",
+   2500.0,
+   723.6,
+   "market",
+   1.0
+  ],
+  [
+   "20:43",
+   "20:43:47",
+   "momentum trader",
+   "buy",
+   543.0,
+   724.0,
+   "market",
+   1.0
+  ],
+  [
+   "21:08",
+   "21:08:23",
+   "top caller",
+   "buy",
+   1000.0,
+   744.2,
+   "market",
+   1.0
+  ],
+  [
+   "21:11",
+   "21:11:19",
+   "pyramider",
+   "buy",
+   2500.0,
+   757.7,
+   "market",
+   1.0
+  ],
+  [
+   "21:11",
+   "21:11:23",
+   "top caller",
+   "buy",
+   3000.0,
+   762.9,
+   "market",
+   1.0
+  ],
+  [
+   "21:15",
+   "21:15:00",
+   "top caller",
+   "sell",
+   518.0,
+   749.0,
+   "market",
+   1.0
+  ],
+  [
+   "21:43",
+   "21:43:13",
+   "top caller",
+   "buy",
+   2518.0,
+   775.9,
+   "market",
+   1.0
+  ],
+  [
+   "20:48",
+   "22:18:20",
+   "whale",
+   "sell",
+   703.0,
+   824.0,
+   "limit Gtc, limit Ioc",
+   0.2
+  ],
+  [
+   "22:31",
+   "22:31:56",
+   "whale",
+   "sell",
+   1100.0,
+   809.5,
+   "limit Gtc",
+   0.91
+  ],
+  [
+   "22:24",
+   "22:32:24",
+   "holder with a stop",
+   "sell",
+   3963.0,
+   794.4,
+   "stop market",
+   1.0
+  ],
+  [
+   "22:39",
+   "22:39:35",
+   "momentum trader",
+   "sell",
+   2001.0,
+   811.0,
+   "market",
+   1.0
+  ]
+ ]
+}

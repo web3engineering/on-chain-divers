@@ -1,0 +1,37 @@
+{
+ "example": "examples/research/zec_pump/market_scale.sql",
+ "sha256": "5430128fd322e4fa63f543421d91375b40cf279b94d17ba0d5aa07e572f995be",
+ "ran_at": "2026-12-23 00:31 UTC",
+ "columns": [
+  "evening",
+  "wallets",
+  "takers",
+  "makers",
+  "usd_m",
+  "over_1m",
+  "top10_taker_pct",
+  "top10_maker_pct"
+ ],
+ "rows": [
+  [
+   "21 Dec, a quiet evening",
+   1300,
+   1065,
+   368,
+   20.0,
+   7,
+   60.0,
+   51.0
+  ],
+  [
+   "22 Dec, the move",
+   11229,
+   10591,
+   2204,
+   758.0,
+   209,
+   19.0,
+   42.0
+  ]
+ ]
+}

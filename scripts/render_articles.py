@@ -22,6 +22,8 @@ Options, separated by `|`:
                   run that returns different rows only prints a warning. A new
                   snapshot is taken only when the example's code changes.
     rows=N        show at most N rows (the rest is counted in the caption).
+    fold          show the result first and keep the code under a "Show the query" toggle.
+    table=no      with a figure view: draw only the figure, without the table of rows.
     db=hl         run a SQL example on the Hyperliquid L4 database (ocd.hl_query).
     view=NAME     table (default), heatmap, pipe, cross, auctions or lines (a figure drawn from the rows).
     key=value     passed to the view component (for example x=, y=, value=).
@@ -209,17 +211,26 @@ def render_example(kind: str, relative: str, options: dict[str, str], result: di
     }
     props = " ".join(f"{key}={{{json.dumps(value)}}}" for key, value in meta.items())
     fence = "````" if "```" in code else "```"
-    parts = [f"<Example {props}>", "", f"{fence}{'sql' if kind == 'sql' else 'python'}", code, fence, "", "<ExampleResult>", ""]
+    code_block = [f"{fence}{'sql' if kind == 'sql' else 'python'}", code, fence, ""]
+    fold = "fold" in options
+    parts = [f"<Example {props}>", ""] + ([] if fold else code_block) + ["<ExampleResult>", ""]
     if view in VIEWS:
         records = [dict(zip(columns, row)) for row in rows]
         extra = " ".join(
-            f"{key}={json.dumps(value)}" for key, value in options.items() if key not in ("view", "rows", "pinned", "db")
+            f"{key}={json.dumps(value)}" for key, value in options.items()
+            if key not in ("view", "rows", "pinned", "db", "fold", "table")
         )
         component = VIEWS[view]
         parts += [f"<{component} data={{{json.dumps(records)}}} {extra} />", ""]
-    if view != "heatmap":
+    if view != "heatmap" and not (view in VIEWS and options.get("table") == "no"):
         parts += [table(columns, shown), ""]
-    parts += ["</ExampleResult>", "", "</Example>"]
+    parts += ["</ExampleResult>", ""]
+    if fold:
+        what = "query" if kind == "sql" else "script"
+        lines = code.count("\n") + 1
+        parts += ['<details className="oa-example__fold">', f"<summary>Show the {what} ({lines} lines)</summary>", ""]
+        parts += code_block + ["</details>", ""]
+    parts += ["</Example>"]
     return "\n".join(parts)
 
 

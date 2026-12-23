@@ -1589,3 +1589,30 @@
 #oa .oa-lines__key.ln--2 { background: var(--oa-l2); }
 #oa .oa-lines__key.ln--3 { background: var(--oa-l3); }
 #oa .oa-lines__key.ln--4 { background: var(--oa-l4); }
+
+/* Folded example code: the result comes first, the query opens on demand (`fold` option). */
+#oa .oa-example__fold {
+  border-top: 1px solid var(--oa-rule);
+}
+#oa .oa-example__fold > summary {
+  padding: 0.625rem 1.125rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--oa-muted);
+  cursor: pointer;
+  user-select: none;
+}
+#oa .oa-example__fold > summary:hover {
+  color: var(--oa-accent);
+}
+#oa .oa-example__fold[open] > summary {
+  border-bottom: 1px solid var(--oa-rule);
+}
+@media (max-width: 720px) {
+  #oa .oa-example__fold > summary {
+    padding-inline: var(--oa-bleed);
+  }
+}
+#oa .oa-example__head + .oa-result {
+  border-top: 0;
+}
