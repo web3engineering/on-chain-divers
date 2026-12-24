@@ -1,0 +1,160 @@
+{
+ "example": "examples/research/pre_create_buys/tools.sql",
+ "sha256": "f1c8a6d7cd4ca3988768c1fcb76fdd76646ebdce43ec4af355ab6298d7f43be4",
+ "ran_at": "2026-12-24 23:35 UTC",
+ "columns": [
+  "route",
+  "tool",
+  "launches",
+  "creators",
+  "pct_of_route",
+  "bought_before_per_1000",
+  "bought_right_after_per_1000"
+ ],
+ "rows": [
+  [
+   "not Hello Moon",
+   "v1, CU limit 500000, fee to KfHbT5\u2026",
+   7979,
+   4142,
+   7.0,
+   0.8,
+   23.1
+  ],
+  [
+   "not Hello Moon",
+   "v1, CU limit 600000, fee to nobody",
+   5417,
+   2416,
+   4.7,
+   1.1,
+   22.5
+  ],
+  [
+   "not Hello Moon",
+   "v1, CU limit 500000, fee to nobody",
+   4324,
+   2535,
+   3.8,
+   0.0,
+   2.1
+  ],
+  [
+   "not Hello Moon",
+   "v0, CU limit 0, fee to nobody",
+   3593,
+   2126,
+   3.1,
+   0.8,
+   19.8
+  ],
+  [
+   "not Hello Moon",
+   "v-1, CU limit 0, fee to nobody",
+   3376,
+   1525,
+   3.0,
+   0.0,
+   3.3
+  ],
+  [
+   "not Hello Moon",
+   "v0, CU limit 400000, fee to nobody",
+   2904,
+   980,
+   2.5,
+   1.7,
+   16.2
+  ],
+  [
+   "not Hello Moon",
+   "v1, CU limit 1400000, fee to nobody",
+   2794,
+   2535,
+   2.4,
+   14.7,
+   5.0
+  ],
+  [
+   "not Hello Moon",
+   "v0, CU limit 320000, fee to nobody",
+   2234,
+   1049,
+   2.0,
+   0.4,
+   11.6
+  ],
+  [
+   "Hello Moon",
+   "v1, CU limit 300000, fee to nobody",
+   11822,
+   1862,
+   29.7,
+   26.4,
+   80.9
+  ],
+  [
+   "Hello Moon",
+   "v0, CU limit 0, fee to uxtoRP\u2026",
+   6124,
+   1265,
+   15.4,
+   1.6,
+   53.4
+  ],
+  [
+   "Hello Moon",
+   "v1, CU limit 1000000, fee to nobody",
+   1882,
+   333,
+   4.7,
+   48.4,
+   63.8
+  ],
+  [
+   "Hello Moon",
+   "v1, CU limit 600000, fee to devAAv\u2026",
+   1283,
+   420,
+   3.2,
+   0.0,
+   0.0
+  ],
+  [
+   "Hello Moon",
+   "v0, CU limit 0, fee to nobody",
+   1207,
+   298,
+   3.0,
+   0.8,
+   45.6
+  ],
+  [
+   "Hello Moon",
+   "v1, CU limit 1400000, fee to nobody",
+   1093,
+   376,
+   2.7,
+   9.1,
+   32.9
+  ],
+  [
+   "Hello Moon",
+   "v1, CU limit 1200000, fee to nobody",
+   943,
+   348,
+   2.4,
+   24.4,
+   49.8
+  ],
+  [
+   "Hello Moon",
+   "v1, CU limit 300000, fee to devAAv\u2026",
+   919,
+   396,
+   2.3,
+   33.7,
+   69.6
+  ]
+ ]
+}

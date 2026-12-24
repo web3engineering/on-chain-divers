@@ -1,0 +1,88 @@
+{
+ "example": "examples/research/pre_create_buys/wallet_targets.sql",
+ "sha256": "c5db17e1a3863d632bd120629108b40ad786bdae646b7a598659a1105ba3f82d",
+ "ran_at": "2026-12-24 22:18 UTC",
+ "columns": [
+  "base",
+  "creator_tipped",
+  "launches",
+  "pct_of_launches",
+  "sniped",
+  "pct_of_sniped",
+  "sniped_per_1000"
+ ],
+ "rows": [
+  [
+   "all launches",
+   "no tip",
+   170826,
+   45.9,
+   1556,
+   34.7,
+   9.1
+  ],
+  [
+   "all launches",
+   "Helius",
+   144100,
+   38.7,
+   316,
+   7.1,
+   2.2
+  ],
+  [
+   "all launches",
+   "Hello Moon",
+   41846,
+   11.2,
+   2293,
+   51.2,
+   54.8
+  ],
+  [
+   "all launches",
+   "other service",
+   15651,
+   4.2,
+   313,
+   7.0,
+   20.0
+  ],
+  [
+   "not Mayhem, with a creator buy",
+   "no tip",
+   57501,
+   47.1,
+   1501,
+   34.1,
+   26.1
+  ],
+  [
+   "not Mayhem, with a creator buy",
+   "Hello Moon",
+   33199,
+   27.2,
+   2275,
+   51.7,
+   68.5
+  ],
+  [
+   "not Mayhem, with a creator buy",
+   "Helius",
+   18998,
+   15.6,
+   312,
+   7.1,
+   16.4
+  ],
+  [
+   "not Mayhem, with a creator buy",
+   "other service",
+   12356,
+   10.1,
+   312,
+   7.1,
+   25.3
+  ]
+ ]
+}

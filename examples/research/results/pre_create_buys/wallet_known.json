@@ -1,0 +1,23 @@
+{
+ "example": "examples/research/pre_create_buys/wallet_known.sql",
+ "sha256": "ef2fb68cb46e1e3e912482b103595c97c28fe7e79ce97ddeaa27478f55fc36ff",
+ "ran_at": "2026-12-24 21:08 UTC",
+ "columns": [
+  "launches_tried",
+  "bought",
+  "attempt_before_create",
+  "attempt_before_or_at_create",
+  "pct_of_tried",
+  "bought_at_create"
+ ],
+ "rows": [
+  [
+   4478,
+   2221,
+   48,
+   591,
+   13.2,
+   394
+  ]
+ ]
+}

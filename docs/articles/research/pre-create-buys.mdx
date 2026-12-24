@@ -1,0 +1,372 @@
+---
+title: Buying a token before it exists. Who knows a Pump.fun create in advance
+description: A sniper wallet that turns over about $4 million a month on Pump.fun sends buys for tokens that have not been created yet. Failed transactions are in our index, so those buys can be counted. We take every launch that somebody tried to buy before its create and split it by the three places a create can leak from, the landing service, the validator that built the block and the validator before it. Every query on the page is run on each build.
+---
+
+import { Article, Kicker, Dek, Meta, Note, Example, ExampleResult, Takeaways, NextReads, ArticleCTA } from '../../components/article/Article'
+import { Heatmap } from '../../components/article/figures'
+
+<Article>
+
+<Kicker>Research · Solana order flow</Kicker>
+
+# Buying a token before it exists. Who knows a Pump.fun create in advance
+
+<Dek>
+  We were sorting Pump.fun snipers into kinds and stopped at one wallet. Some of its buys land in the block before
+  the token they buy has been created. Nobody can react that fast, so the wallet had the create transaction before
+  the rest of us saw it. This page counts how often that happens, what it is worth, and where the create could have
+  leaked.
+</Dek>
+
+<Meta published="24 Dec 2026" readTime="10 min read" level="Advanced" />
+
+## The wallet
+
+The wallet is `6Z91Dgiz9E44bMW11rQuMBjt1NwwPoQGXFNZieGfVtAb`. It buys new Pump.fun tokens in the slot where they are
+created or in the next one, holds for a few seconds and sells. Thirty days of its trading:
+
+{python example: examples/research/pre_create_buys/wallet_month.py | pinned}
+
+It bought tokens for about 63,600 SOL in a month, close to $4 million, and kept 4,343 SOL after fees and tips, about
+$270,000. Two of every five transactions it sends on the bonding curve fail. That is normal for a sniper: it sends
+several copies of each buy by different routes and only one can win.
+
+Most of what it does is fast but ordinary. It sees a create in the shreds and its buy lands tens of milliseconds
+later. One part is different.
+
+## A buy that fails because the token is not there yet
+
+Here is one launch, every Pump.fun transaction on the token in its creation slot, in block order:
+
+{sql example: examples/research/pre_create_buys/one_launch.sql | pinned}
+
+Seven buys sit above the create. They failed, because the token did not exist yet when they ran. Four are from one
+wallet and three from ours. Then comes the create with the creator's own buy, six small buys in three
+transactions right behind it, and five places after the create our wallet buys 2.9 SOL.
+
+Most public data keeps only successful transactions, and there the last row looks like one more buy of the launch
+bundle: a wallet of the launch team, buying together with the create. Our `pumpfun_v2_swaps` table keeps failed
+transactions too, so the three rows above the create are visible. They tell a different story. The wallet was
+firing at this mint before the create landed, and it does the same on dozens of unrelated creators. It is not part
+of the launch. It had the create transaction before the create was in a block.
+
+<Note label="What counts as knowing early">
+  A buy placed before the create is certain proof, but it is the unlucky case. The lucky case is a buy that lands
+  just after the create, and it looks like a reaction. To catch it we use the time each transaction reached our
+  Frankfurt shred receiver: a buy that arrives no later than 2 ms after the create, in a different transaction, was
+  not a reaction either.
+</Note>
+
+## How often, and what it is worth
+
+Seven days of the wallet's launches:
+
+{sql example: examples/research/pre_create_buys/wallet_known.sql | pinned}
+
+It tried 4,478 launches. On 48 of them a buy sits before the create. With the 2 ms rule the count is 591, or 13% of
+what it tries, and on 394 of them the buy went through.
+
+{sql example: examples/research/pre_create_buys/wallet_profit.sql | pinned}
+
+Those launches are a sixth of what it buys and bring 42% of the profit: 20.5% on the SOL spent against 5.6% when it
+reacts like everybody else, and 0.71 SOL per launch against 0.21. A reaction can be copied with a faster machine.
+This part cannot.
+
+## Where can a create leak?
+
+A create passes through four kinds of hands before it is in a block:
+
+- **The launch tool.** The bot, terminal or website that builds the create is the first to have it, often before
+  the creator has even signed. Some of them can leak too.
+- **The RPC provider** the launch tool sends it to.
+- **The landing service** that forwards it to the leader for a small tip.
+- **The validator.** The leader that builds the block, and often the leader before it, because a transaction sent
+  near the end of one leader's slots is forwarded to the next one.
+
+The first two leave no trace on chain. The other two do: the tip in the create names the landing service, and the
+block names the validator. A launch tool usually sends through one landing service, so the tip is also the best
+trace of the tool that we have. So we stop following one wallet and take every launch of the week that somebody
+tried to buy before its create.
+
+## Everybody who does it
+
+{sql example: examples/research/pre_create_buys/early_wallets.sql | pinned}
+
+The create's own signer is left out, and so is any wallet seen on fewer than three creators: a launch team that
+sends its buys too early is not a leak. What is left is a short list. Two wallets are behind most of these launches,
+and our wallet is fifth with 48.
+
+## By landing service and by validator
+
+One grid answers both questions. Each column says what the creator tipped in the create: Hello Moon, any other tip
+service, or nothing. Each row is a
+validator that built the block with the create; the top row is all validators together. A cell says: of the launches
+this validator built for creators who tipped this service, how many per thousand had a buy before the create.
+
+A leak at a landing service would light up a column. A leak at a validator would light up a row.
+
+{python example: examples/research/pre_create_buys/heat_leader.py | pinned | fold | view=heatmap | x=creator_tipped | xOrder=column | y=validator | yOrder=row | value=per_1000 | xLabel="Landing service tipped in the create" | yLabel="Validator" | unit="per 1,000 launches" | total=no}
+
+One column is lit. Creates that tip Hello Moon are bought before they exist 15.6 times per thousand, against 0.5 for
+creates that tip any other service and 1.0 for creates with no tip. The column is lit on every validator, from 5 to 29 per
+thousand; a cell holds only 5 to 40 such launches, so the differences between rows are noise. No row is lit: outside
+the Hello Moon column every validator is between 0 and 2.6.
+
+These wallets hunt serial launchers, creators that make 50 to 200 tokens a week, and most of those launch through
+tools that tip Hello Moon. So the column may belong to the service or to the tools that use it; the next section
+separates the two. Our wallet never tips Hello Moon itself.
+
+A create sent near the end of one leader's slots also reaches the next leader. So the same grid again, where the row
+is the validator that led the four slots just before the block with the create:
+
+{python example: examples/research/pre_create_buys/heat_previous.py | pinned | fold | view=heatmap | x=creator_tipped | xOrder=column | y=validator | yOrder=row | value=per_1000 | xLabel="Landing service tipped in the create" | yLabel="Validator" | unit="per 1,000 launches" | total=no}
+
+The same picture: one column, 10 to 20 per thousand on every validator, and no row. Failed buys before the create
+point at how the create was sent. They do not point at any validator, as leader or as the leader before.
+
+## The tool or the service?
+
+A launch tool usually sends through one landing service. So a lit Hello Moon column can mean two things: Hello Moon
+leaks, or a tool that happens to use Hello Moon leaks. To separate them we need the same kind of launch with and
+without Hello Moon.
+
+A simple mark of the tool is how many buys it packs into the create transaction. A plain launch has one, the
+creator's. A bundled launch has several: wallets of the launch team buying in the same transaction. The same grid,
+with that count in the rows:
+
+{sql example: examples/research/pre_create_buys/heat_bundle.sql | pinned | fold | view=heatmap | x=creator_tipped | xOrder=column | y=buys_in_create | yOrder=row | value=per_1000 | xLabel="Landing service tipped in the create" | yLabel="Buys inside the create transaction" | unit="per 1,000 launches" | total=no}
+
+Both show, and they are different effects.
+
+- **The row with two buys is lit all the way across:** 33 per thousand with Hello Moon, 29 with other services,
+  23 with no tip at all. This kind of launch is bought before its create whatever route it takes. That is the
+  tool, or the team behind it, not the service.
+- **In every other row Hello Moon stands alone.** A plain launch with one buy: 3.6 per thousand through Hello Moon
+  against 0.5 and 1.0. Four or more buys: 55 against 12 and 8. Same kind of launch, different route, several times
+  the rate.
+- **A create with no buy in it is never bought early,** on any route. There is nothing to get in front of.
+
+So the answer to "tool or service" is both. One kind of bundled launch is known in advance on any route, and
+on top of that a create sent through Hello Moon is known in advance several times more often than the same kind of
+create sent another way.
+
+### Which tools
+
+The count of buys is a rough mark. A finer one is how the create is built: the transaction version, the compute
+limit it asks for, and the account the tool pays its own fee to. The eight largest tools with a Hello Moon tip and
+the eight largest without, with two rates for each: launches bought before the create, and launches bought no
+later than 2 ms after it by the same front-running wallets.
+
+{sql example: examples/research/pre_create_buys/tools.sql | pinned | fold}
+
+**Without Hello Moon.** Seven of the eight tools are almost never bought before the create, 0 to 1.7 per thousand.
+One is: version 1 with a compute limit of 1,400,000, at 14.7 per thousand. It uses a new creator wallet for nearly
+every launch, 2,535 creators on 2,794 launches, which is how a bundled launch looks. Buys right after the create
+are more common, about 20 per thousand on four of the tools.
+
+**With Hello Moon.** The rates are of another order, and they differ from tool to tool:
+
+- The largest tool, 30% of Hello Moon launches, is bought before the create 26 times per thousand and right after
+  it 81 times.
+- The second largest pays its fee to an account that starts with `uxto`. By the name it is most likely
+  [Uxento](https://www.uxento.io), which calls itself the "#1 Deployer Platform"; we could not confirm the account
+  from their site. All of its launches go through Hello Moon, 15% of the Hello Moon total, and they are almost
+  never bought before the create: 1.6 per thousand. Right after the create they are bought 53 times per thousand.
+  The Uxento app gives the creator "Bundle & Sniper wallets" with a "Block 0 bundle → Block 1-2 snipe" mode, so
+  part of those buys may be the creators' own.
+- One tool is never bought early at all. It puts no buy into the create.
+
+So Hello Moon is not one stream. A sixth of it is a platform whose creates nobody gets in front of, and most of the
+rest comes from a few tools whose creates are front-run 25 to 50 times per thousand. Without Hello Moon the same
+thing is rare, with one exception.
+
+## Too close after the create
+
+A failed buy before the create is the mistake, not the trade. The trade is a buy that lands right behind the create.
+So the same grid once more, now for our wallet alone and for the buys that work: a buy later in the block than the
+create that reached our shred receiver no later than 2 ms after it.
+
+{python example: examples/research/pre_create_buys/heat_wallet.py | pinned | fold | view=heatmap | x=creator_tipped | xOrder=column | y=validator | yOrder=row | value=per_1000 | xLabel="Landing service tipped in the create" | yLabel="Validator that built the block" | unit="per 1,000 launches" | total=no}
+
+Now there are rows. The Hello Moon column is still the lit one, 8.1 per thousand over all validators, but two rows
+stand far above the rest: "Figment" with 25.9 and "Ledger by Figment" with 27.2, against 1 to 13 on the other ten.
+The same two rows lead the no-tip column, 2.5 and 2.8 against 0.8 for all validators.
+
+While looking at these blocks we found a second wallet doing the same thing,
+`HiDadYCi6sCoF5bh8XqXbP2zAmNK2c3cF9wfcD8vHNoc`. Its grid:
+
+{python example: examples/research/pre_create_buys/heat_wallet_2.py | pinned | fold | view=heatmap | x=creator_tipped | xOrder=column | y=validator | yOrder=row | value=per_1000 | xLabel="Landing service tipped in the create" | yLabel="Validator that built the block" | unit="per 1,000 launches" | total=no}
+
+Two rows and nothing else. On blocks of the two Figment validators this wallet is right behind the create on 56 to 59
+of every thousand Hello Moon launches, 6 to 8 of every thousand launches with no tip and 3 to 4 of every thousand
+that tip another service. On the ten other large validators it did this once in the whole week. The wallet appeared on 18 December. When both wallets went for the same token it
+was ahead of ours almost every time.
+
+So there are two different things. A create that tips Hello Moon is known early to several wallets on any leader:
+that is the column. And on blocks of two validators, two wallets get behind the create far more often than anywhere
+else: those are the rows.
+
+### How these buys are sent
+
+{sql example: examples/research/pre_create_buys/tip_routes.sql | pinned}
+
+Our wallet sends most of its buys by four routes at once, each with a 0.004 SOL tip, and 95 to 99% of those copies
+fail: one copy wins and the rest find the tokens gone. Two routes are different. Buys with a Jito tip never fail
+and almost never land on Figment blocks. Buys that tip a group of accounts starting with "Bifr" never fail either,
+and 89% of them land on Figment blocks.
+
+The second wallet uses one route only: a tip of 0.0055 SOL to a single account, on every buy. None of its 513 buys
+failed, and 87% landed on Figment blocks.
+
+Both wallets pay for a route that works on these two validators and does not fail. We do not know whose accounts
+these are.
+
+## Is Hello Moon a signal for the wallet?
+
+One more check, leaving timing aside. If the landing service meant nothing to the wallet, it would snipe the same
+share of launches whatever the creator tipped.
+
+{sql example: examples/research/pre_create_buys/wallet_targets.sql | pinned}
+
+It does not. Creates that tip Hello Moon are 11% of all launches and 51% of the launches this wallet goes for. It
+snipes 55 of every thousand Hello Moon launches, 9 of every thousand with no tip and 2 of every thousand sent
+through Helius.
+
+Part of that gap is Mayhem-mode launches, which it never touches and which mostly go through Helius. Without them
+the gap is smaller and still large: Hello Moon is 27% of launches and 52% of its targets, 68 per thousand against
+26 with no tip and 16 through Helius.
+
+The data cannot say why. The tip may simply mark the launch tools whose tokens are worth sniping, the launch tool
+itself may pass its creates on, or the wallet may see them through a channel the others do not have. Either way the choice is not random.
+
+<Note label="What this does and does not show">
+  The data shows when a buyer had a create early and what that create has in common with others. It does not show how
+  the buyer got it. A launch tool can send the create and tell a partner at the same moment. A transaction can be
+  seen at a relay or a node on the way to the leader. A validator's operator may know nothing about it. Hello Moon
+  and Figment are named here because the tip accounts and the validator names are public and anyone can repeat the
+  queries. We report what the blocks show. If the operators have an explanation, we will add it here.
+</Note>
+
+## "No front-running"
+
+Services that carry order flow, landing services, private RPCs and trading terminals, like to say the same thing:
+your transaction will not be front-run.
+
+Look again at the launch above. A wallet learns about a transaction that is not public yet and places its own buy
+in the block in front of it. That is front-running in the plainest sense of the word, with nothing to interpret:
+the buy sits before the transaction it was copied from.
+
+It fails for one reason only. On Pump.fun the token does not exist until the create runs, so a buy placed ahead of
+it has nothing to buy. The protection comes from how a launch works, not from the service that carried the create.
+The same early knowledge about a swap in a pool that already exists would not fail. And when the buy lands one place
+later, right behind the create, it works, and the creator's first real buyers pay for it.
+
+## What do the stakers get?
+
+A validator builds blocks because people delegate SOL to it: the more stake, the more leader slots. Figment's two
+validators hold 26 million SOL of other people's stake, and whatever happens in their blocks happens in slots that
+this stake earned. Hello Moon, the landing service, runs a validator too. So a fair question is whether the stakers
+of these three see anything unusual in their rewards.
+
+{python example: examples/research/pre_create_buys/staking_yield.py | pinned}
+
+They do not. Stakers on the two Figment validators earn 4.73% and 4.78% a year, below the 4.95% average of the
+network: 77 to 86% of all stake sits on validators that pay more. Both take 7% of the staking rewards and 7% of the
+Jito tips. The Hello Moon validator takes no commission and pays 5.15%, a little above the middle, like many other
+zero-commission validators.
+
+A staker is paid from three sources, all on chain: inflation, block fees and Jito tips. The tips our two wallets
+pay for the route that works on Figment blocks go to none of them. They go to plain accounts, 0.005 SOL at a time,
+and we do not know whose accounts those are. If a validator is paid for early access to transactions, that money
+does not pass through the stake accounts, and the stakers' yield here shows no trace of it.
+
+What the operators say in public, as of 24 December 2026:
+
+- **Figment.** Its [documentation](https://docs.figment.io/docs/public-vs-whitelabel-validator) says that 93% of
+  inflation rewards and 93% of MEV rewards go to delegators, and that priority fees go to the validator in full. We
+  found nothing there about private routes, early access to transactions or any income from them.
+- **Hello Moon.** Its [landing service documentation](https://docs.hellomoon.io/reference/lunar-lander) says
+  transactions are processed "in order of received as well as by tip amount". Protection is an option the sender
+  has to switch on, and it is described as protection from sandwiches. We found no promise that a transaction is
+  kept private until it lands, and no page about its validator at all.
+
+So the stakers are not told, and they are not paid. If we missed a page, tell us and we will add it.
+
+## What to do with it
+
+- **If you launch tokens.** Whoever has your create early buys right behind your own buy, before any real buyer.
+  Run the launch query above on your own tokens and see how often it happens to you on the route you use.
+- **If you snipe.** One launch in eight that this wallet tries is already taken before you can see it, and those are
+  its best ones. A buy that lands within 2 ms of the create tells you so. Do not chase it.
+- **If you study a wallet.** Count its failed transactions. A wallet that looks fast in successful trades may simply
+  have been early, and only the failed buys show the difference.
+
+<Takeaways
+  items={[
+    <>
+      <strong>Failed transactions are evidence.</strong> A buy that fails because the token does not exist yet
+      proves that the buyer had the create before it was in a block.
+    </>,
+    <>
+      <strong>It is a small club.</strong> In a week, 1,055 of 372,000 launches were bought before the create, and
+      two wallets are behind most of them.
+    </>,
+    <>
+      <strong>It pays.</strong> For the wallet we followed, launches it knew early are a sixth of its buys and 42% of
+      its profit, at 20.5% return against 5.6%.
+    </>,
+    <>
+      <strong>Tool and service both show.</strong> Creates with two bundled buys are bought early on any route.
+      Every other kind is bought early several times more often when it goes through Hello Moon.
+    </>,
+    <>
+      <strong>The landing service shows, the previous leader does not.</strong> Creates that tip Hello Moon are 11%
+      of launches and 72% of those bought before the create. No validator stands out, as leader or as the leader
+      before.
+    </>,
+    <>
+      <strong>Two wallets are early on two validators.</strong> Buys that land right behind the create are several
+      times more frequent on blocks of Figment's two validators. One of the wallets does it nowhere else, and both
+      pay tip accounts whose buys never fail there.
+    </>,
+    <>
+      <strong>The wallet picks Hello Moon launches.</strong> They are 11% of launches and 51% of its targets.
+    </>,
+    <>
+      <strong>How the create gets out is still open.</strong> The chain shows who was early and where, not the
+      channel.
+    </>,
+    <>
+      <strong>The stakers see none of it.</strong> Figment's two validators pay 4.73% and 4.78% a year against a
+      network average of 4.95%.
+    </>,
+    <>
+      <strong>A buy placed before the create is a front-run.</strong> It fails only because the token does not
+      exist yet. A creator who pays a service to land a create does not expect it to be read on the way.
+    </>,
+  ]}
+/>
+
+![A crowd behind a barrier holds signs "Figment", "Where are our stakes?!" and "We want our APY!"; a smiling policeman stands in front of them](/research/pre-create-buys-stakers.jpg)
+
+![Rows of riot police with "HELL OMOH" on their vests stand on cracked rock among lava falls and volcanoes](/research/pre-create-buys-hell.jpg)
+
+<NextReads
+  items={[
+    {
+      title: 'Jito Searchers & Snipers',
+      desc: 'How BAM auctions order a launch slot, and who buys in the creating auction.',
+      href: '/research/jito-searchers',
+    },
+    {
+      title: 'Best SWQoS for Pump.fun',
+      desc: 'Which landing services Pump.fun traders pay, and what they get.',
+      href: '/research/swqos-providers',
+    },
+  ]}
+/>
+
+<ArticleCTA />
+
+</Article>

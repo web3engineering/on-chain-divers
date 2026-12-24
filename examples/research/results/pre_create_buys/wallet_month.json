@@ -1,0 +1,51 @@
+{
+ "example": "examples/research/pre_create_buys/wallet_month.py",
+ "sha256": "4128bcdd51ff26dd9bbe334a61ef3e5993ddb9ed0a7d89878408eaf38c8432fb",
+ "ran_at": "2026-12-24 21:07 UTC",
+ "columns": [
+  "venue",
+  "transactions",
+  "failed",
+  "bought_sol",
+  "sold_sol",
+  "tx_fees_sol",
+  "tips_sol",
+  "net_sol",
+  "net_usd"
+ ],
+ "rows": [
+  [
+   "Pump.fun curve",
+   155672,
+   66059,
+   52051.0,
+   56255.0,
+   2728.0,
+   144.0,
+   1332.0,
+   83000
+  ],
+  [
+   "PumpSwap",
+   22466,
+   0,
+   11594.0,
+   15330.0,
+   694.0,
+   31.0,
+   3011.0,
+   188000
+  ],
+  [
+   "Total",
+   178138,
+   66059,
+   63645.0,
+   71585.0,
+   3422.0,
+   175.0,
+   4343.0,
+   271000
+  ]
+ ]
+}

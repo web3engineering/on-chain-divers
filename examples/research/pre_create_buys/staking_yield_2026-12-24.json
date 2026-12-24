@@ -1,0 +1,5173 @@
+{
+"source": "api.stakewiz.com/validators: stake, commission, Jito MEV commission and APY estimates per validator; delinquent validators left out",
+"taken_utc": "2026-12-24",
+"epoch": 1124,
+"validators": [
+{
+"identity": "ECZx4Dfyn2o55KTYbM9r3Dt4VZRcrdfdrst7sUbWgrdU",
+"stake_sol": 231601,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.34,
+"mev_apy": 0.2,
+"total_apy": 5.54
+},
+{
+"identity": "popscoyTKVksa4TyTXw488b3vvFxM7qQEyTBeMQopKu",
+"stake_sol": 179621,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.19,
+"mev_apy": 0.12,
+"total_apy": 5.31
+},
+{
+"identity": "2gDeeRa3mwPPtw1CMWPkEhRWo9v5izNBBfEXanr8uibX",
+"stake_sol": 239281,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.23,
+"mev_apy": 0.14,
+"total_apy": 5.37
+},
+{
+"identity": "BoNKmNCGvoHS4CkKvYRnF21iEpUP827pZjhFGdA4t5as",
+"stake_sol": 236199,
+"commission_pct": 0.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 5.36,
+"mev_apy": 0.15,
+"total_apy": 5.51
+},
+{
+"identity": "4b1onMDEasBh4BuPekQWijx3BYR64hAE1z2jJyeZUkck",
+"stake_sol": 289957,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.12,
+"mev_apy": 0.11,
+"total_apy": 5.23
+},
+{
+"identity": "LimeA3gMLb2SjxrKbP7NsWk1UwTZrw4B6Ctc9dmVU6E",
+"stake_sol": 153028,
+"commission_pct": 0.0,
+"mev_commission_pct": 5.0,
+"staking_apy": 5.03,
+"mev_apy": 0.08,
+"total_apy": 5.11
+},
+{
+"identity": "BeSovDCzhEAfgwDyXBuhmCFKsu5WQ3PaX61GEfteNzXM",
+"stake_sol": 220154,
+"commission_pct": 0.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 5.1,
+"mev_apy": 0.13,
+"total_apy": 5.23
+},
+{
+"identity": "AiBEt9kE8yZ4CnaLfTCGMp7Fg2wCtqhPTfvJ8D3zrLfu",
+"stake_sol": 197332,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.14,
+"mev_apy": 0.16,
+"total_apy": 5.3
+},
+{
+"identity": "4VrjyXQT61WFSjuG3ehgqZUK1jqvYqB46veQbXLotq3n",
+"stake_sol": 172967,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.09,
+"mev_apy": 0.12,
+"total_apy": 5.21
+},
+{
+"identity": "CtvdyHYt8cMuGVHFarV2RADfoCdnrbd8e9jAsB225uMW",
+"stake_sol": 159864,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.21,
+"mev_apy": 0.1,
+"total_apy": 5.31
+},
+{
+"identity": "2uxEHizFmmnLekKG2LZJwxNabhpymEYfdVCpgDxjt87m",
+"stake_sol": 175571,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.2,
+"mev_apy": 0.11,
+"total_apy": 5.31
+},
+{
+"identity": "CVRr5oHCAAooVbYze7CvXtRp4FUtkMCSqBZU7MVu8v8e",
+"stake_sol": 172504,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.21,
+"mev_apy": 0.18,
+"total_apy": 5.39
+},
+{
+"identity": "Cu9Ls6dsTL6cxFHZdStHwVSh1uy2ynXz8qPJMS5FRq86",
+"stake_sol": 485024,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.05,
+"mev_apy": 0.14,
+"total_apy": 5.19
+},
+{
+"identity": "HVXXmNKkmDZbZwj74iL2Y9Wu4SyrchBoxAfFYVAktLrG",
+"stake_sol": 125121,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.12,
+"mev_apy": 0.13,
+"total_apy": 5.25
+},
+{
+"identity": "3s97yjq2MhoPVPC3U9VeE3Z5S643Pweovg88ysvrQPw5",
+"stake_sol": 211273,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.14,
+"mev_apy": 0.13,
+"total_apy": 5.27
+},
+{
+"identity": "D4r6Rcua2L7nHHhdaiZe2k2bTfPg2WQqcNYpG6bugvCG",
+"stake_sol": 130995,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.35,
+"mev_apy": 0.28,
+"total_apy": 5.63
+},
+{
+"identity": "9XhmwxwWtoR6oD4xpSHutoTXku8hXyq76XoTKFZb7ct7",
+"stake_sol": 179171,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.98,
+"mev_apy": 0.08,
+"total_apy": 5.06
+},
+{
+"identity": "WUNoB9YQXmXXRcJsjY1G8PfVag5aAfnyGmFd6YwJVwp",
+"stake_sol": 372689,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.89,
+"mev_apy": 0.11,
+"total_apy": 5
+},
+{
+"identity": "hy1oMaD3ViyJ8i6w1xjP79zAWBBaRd1zWdTW8zYXnwu",
+"stake_sol": 349729,
+"commission_pct": 0.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 5.32,
+"mev_apy": 0.11,
+"total_apy": 5.43
+},
+{
+"identity": "8aySXUFrqJz5kath6aVijrkBH8ZtxMWJGhYXwYBpKmHK",
+"stake_sol": 135656,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.27,
+"mev_apy": 0.1,
+"total_apy": 5.37
+},
+{
+"identity": "8augxYLUge2iWmitQMwbcBL5VQEpsM6aJdRofhwpnzyw",
+"stake_sol": 129464,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.36,
+"mev_apy": 0.12,
+"total_apy": 5.48
+},
+{
+"identity": "parafiUS6h6oLhCFwhjvEmQJKw8pF1iXsxMJdTq46dS",
+"stake_sol": 157390,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.17,
+"mev_apy": 0.12,
+"total_apy": 5.29
+},
+{
+"identity": "qZMH9GWnnBkx7aM1h98iKSv2Lz5N78nwNSocAxDQrbP",
+"stake_sol": 288916,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.36,
+"mev_apy": 0.25,
+"total_apy": 5.61
+},
+{
+"identity": "8h831APNLqSunofNt2rfyHpuo4hnnJiLoPo8Yt5JQwaz",
+"stake_sol": 236080,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.42,
+"mev_apy": 0.16,
+"total_apy": 5.58
+},
+{
+"identity": "NordEHiwa6wT5TCjdeWJzpsA7DSmWQPqfSS7m2b6cv3",
+"stake_sol": 249690,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.94,
+"mev_apy": 0.14,
+"total_apy": 5.08
+},
+{
+"identity": "6k1YkmTKwPRUhChnxA9ryJmbtuQMbro4xFTL6mL9jycB",
+"stake_sol": 142316,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.31,
+"mev_apy": 0.1,
+"total_apy": 5.41
+},
+{
+"identity": "9dH6wfdJVgnDcbCUjT8rkmejAzTnGQaFarmLfvBYXANK",
+"stake_sol": 138127,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.22,
+"mev_apy": 0.1,
+"total_apy": 5.32
+},
+{
+"identity": "9FXD1NXrK6xFU8i4gLAgjj2iMEWTqJhSuQN8tQuDfm2e",
+"stake_sol": 180936,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.81,
+"mev_apy": 0.14,
+"total_apy": 4.95
+},
+{
+"identity": "AsMpvJ3DZ2Ydu1WTRMAyMH4QjSLiUG39rKzfzvtE1bWr",
+"stake_sol": 222181,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.36,
+"mev_apy": 0.16,
+"total_apy": 5.52
+},
+{
+"identity": "PAWsME7oYbjt5TRNc11mBa33JhKnQr9AYherdr9YAZ6",
+"stake_sol": 222790,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.15,
+"mev_apy": 0.16,
+"total_apy": 5.31
+},
+{
+"identity": "FyrwfMaomErzqrFUXMjCJ7mA4u81DsiDdrzC3MJD6d4j",
+"stake_sol": 324887,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.14,
+"mev_apy": 0.11,
+"total_apy": 5.25
+},
+{
+"identity": "sbidYi7fbif6qNsMpwBKvyF5DKcLCbjaegpADsKqNux",
+"stake_sol": 271254,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.45,
+"mev_apy": 0.13,
+"total_apy": 5.58
+},
+{
+"identity": "Ee8dX3qtwrDRnxYK6NGQfmMeKT3Qpp2QZHpxiAiw23W9",
+"stake_sol": 187102,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.72,
+"mev_apy": 0.08,
+"total_apy": 4.8
+},
+{
+"identity": "HwN6eoEe9N3kwHi66hpQDBMFPk6ASQGthWKPX5MZmisp",
+"stake_sol": 151850,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.18,
+"mev_apy": 0.14,
+"total_apy": 5.32
+},
+{
+"identity": "4XspXDcJy3DWZsVdaXrt8pE1xhcLpXDKkhj9XyjmWWNy",
+"stake_sol": 313891,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.12,
+"mev_apy": 0.12,
+"total_apy": 5.24
+},
+{
+"identity": "GREEDkgav1ox1jYyd9Anv6exLqKV2vYnxMw5prGwmNKc",
+"stake_sol": 538167,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.04,
+"mev_apy": 0.13,
+"total_apy": 5.17
+},
+{
+"identity": "CTwsruptUccEtZGNxBDbuusHYxkBX3P6ndrxVjSG213y",
+"stake_sol": 152679,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.92,
+"mev_apy": 0.12,
+"total_apy": 5.04
+},
+{
+"identity": "8pyp3vfVPRziYdAYEyqkwytdBbdVbQmHqfQAVDcRV3w",
+"stake_sol": 204844,
+"commission_pct": 1.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.73,
+"mev_apy": 0.02,
+"total_apy": 4.75
+},
+{
+"identity": "9gFxqsXbFyrKXUkqpAatonn47uYZ7sEZSnMxhzQoXrUJ",
+"stake_sol": 285792,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.12,
+"mev_apy": 0.13,
+"total_apy": 5.25
+},
+{
+"identity": "EdFUcP2f6j9iBg5BqsgJn3WDr1JieiKCo41hZ5Zrsk6w",
+"stake_sol": 790779,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.31,
+"mev_apy": 0.17,
+"total_apy": 5.48
+},
+{
+"identity": "EQhTjikb1L2jvxsCaSW2o2TuRXh4Do6HzBEWCxpeM44W",
+"stake_sol": 275822,
+"commission_pct": 0.0,
+"mev_commission_pct": 100.0,
+"staking_apy": 5.36,
+"mev_apy": 0,
+"total_apy": 5.36
+},
+{
+"identity": "vaoJKVZYPAsqc52T2nNQhABR1gU6Cy2koDKfCQaEiva",
+"stake_sol": 127151,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.85,
+"mev_apy": 0.11,
+"total_apy": 4.96
+},
+{
+"identity": "YuRBAsy9Stw1u46A8dMp7WQVBFweLP1PKuYibzYAMmQ",
+"stake_sol": 126944,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.04,
+"mev_apy": 0.14,
+"total_apy": 5.18
+},
+{
+"identity": "nSGZ3tv2UhskkPqiB666yDVj7PTi9qKgDqvjHyw5JgM",
+"stake_sol": 110832,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.2,
+"mev_apy": 0.17,
+"total_apy": 5.37
+},
+{
+"identity": "LeapzTYnLnD19fbZiSToNFDfCCRJkxj4uL7htqa7cRL",
+"stake_sol": 639520,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5,
+"mev_apy": 0.2,
+"total_apy": 5.2
+},
+{
+"identity": "A23LfQn6khffj2hGhGfXr6P52W2pxrVcCaHVQLYQgiX2",
+"stake_sol": 140964,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.26,
+"mev_apy": 0.11,
+"total_apy": 5.37
+},
+{
+"identity": "Diman2GphWLwECE3swjrAEAJniezpYLxK1edUydiDZau",
+"stake_sol": 258564,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.24,
+"mev_apy": 0,
+"total_apy": 5.24
+},
+{
+"identity": "2mDrrmhSzpSyaF12izGk8hnFjtKCGeCFPwQHpRiJDby2",
+"stake_sol": 285641,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.05,
+"mev_apy": 0.22,
+"total_apy": 5.27
+},
+{
+"identity": "2P9ZYA4vBoBBr56hrEFTmrd5ctuz3r7wtvRYmbgk6jRL",
+"stake_sol": 131457,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.01,
+"mev_apy": 0.11,
+"total_apy": 5.12
+},
+{
+"identity": "5ysfTZ42VT1TjnjzQShZSrix7wdVtjXwssocSeYKDs5d",
+"stake_sol": 112576,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.21,
+"mev_apy": 0.1,
+"total_apy": 5.31
+},
+{
+"identity": "7PpXQgDb9eCHN1Uudgi77Wm89cRz4T85YgDw83qvaJXd",
+"stake_sol": 80029,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.33,
+"mev_apy": 0.13,
+"total_apy": 5.46
+},
+{
+"identity": "6XKqyUVUcpe3CNucjF6gk5zonJDqNGvob6kaTy4Ps1U",
+"stake_sol": 754814,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.13,
+"mev_apy": 0.11,
+"total_apy": 5.24
+},
+{
+"identity": "57i31UEyDg4koaZMZ1wAHbYuezXv3AVaHtvJgJarxt3f",
+"stake_sol": 131024,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.94,
+"mev_apy": 0.12,
+"total_apy": 5.06
+},
+{
+"identity": "BxkAkLR2W3agWtjMXBNvhxmB8vsn7zhjNQcyfost99KY",
+"stake_sol": 87829,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5,
+"mev_apy": 0.09,
+"total_apy": 5.09
+},
+{
+"identity": "2zykwzzo1pd3H2oSj5j5SRLTvmpa9Nr2S2Bh8tTVd5Tq",
+"stake_sol": 219388,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.13,
+"mev_apy": 0.09,
+"total_apy": 5.22
+},
+{
+"identity": "2X7WoaXX9KPqNrNfvguhnwo3rjFPNsfw2t75fGjWRthz",
+"stake_sol": 154367,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.93,
+"mev_apy": 0.1,
+"total_apy": 5.03
+},
+{
+"identity": "6gnbmed7kzwQVQ7ghsjgEuCoYmGeWciV2qCwni6WS6HU",
+"stake_sol": 130918,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.54,
+"mev_apy": 0.12,
+"total_apy": 5.66
+},
+{
+"identity": "6YY2VS44RP1sBosdEsvSaiw7gETDNx3tmg5mM5wHpTqM",
+"stake_sol": 776832,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.16,
+"mev_apy": 0.02,
+"total_apy": 5.18
+},
+{
+"identity": "G4GT8z4AKWNoy3x6nuzxW83UfFXLXzrwn7DZQt4GvWdU",
+"stake_sol": 79994,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.26,
+"mev_apy": 0.2,
+"total_apy": 5.46
+},
+{
+"identity": "LitxAVo3RnYXD2sX1TyRJxfnKy48amXgyGiysPZjZwE",
+"stake_sol": 91793,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.57,
+"mev_apy": 0.15,
+"total_apy": 5.72
+},
+{
+"identity": "4QNekaDqrLmUENqkVhGCJrgHziPxkX9kridbKwunx9su",
+"stake_sol": 146319,
+"commission_pct": 2.0,
+"mev_commission_pct": 2.0,
+"staking_apy": 4.81,
+"mev_apy": 0.11,
+"total_apy": 4.92
+},
+{
+"identity": "GwHH8ciFhR8vejWCqmg8FWZUCNtubPY2esALvy5tBvji",
+"stake_sol": 169620,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.1,
+"mev_apy": 0.13,
+"total_apy": 5.23
+},
+{
+"identity": "CJFQNDPydtX4eL6TsgWS1hKxjh8xpJQXgkLTvkCBL4g2",
+"stake_sol": 90550,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.06,
+"mev_apy": 0.14,
+"total_apy": 5.2
+},
+{
+"identity": "LodeuWMHPiPj2PUHUyca2bkpFv9HyzR3gaDBmGJ9TSS",
+"stake_sol": 93115,
+"commission_pct": 1.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.84,
+"mev_apy": 0.13,
+"total_apy": 4.97
+},
+{
+"identity": "8x5Tti54yDZ3PwqPTYHtDf8FWcuDWHApxsPk2bJ1to4",
+"stake_sol": 530082,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.05,
+"mev_apy": 0.2,
+"total_apy": 5.25
+},
+{
+"identity": "7EzbSahSfSjeRexHcNDLDpzHBAGBLjLKtjbmuoQnEtjE",
+"stake_sol": 751596,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.01,
+"mev_apy": 0.24,
+"total_apy": 5.25
+},
+{
+"identity": "8ebFZA8NPLBZD91CwsG1HWQsa2B5Ludgdyf5Hi3sYhhs",
+"stake_sol": 148489,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.97,
+"mev_apy": 0.12,
+"total_apy": 5.09
+},
+{
+"identity": "HLnodbYkL5PFA8hjAZDkm5pGzV7eLTvcs671AW2L6St9",
+"stake_sol": 1225427,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.15,
+"mev_apy": 0.18,
+"total_apy": 5.33
+},
+{
+"identity": "mXv18ov8qCiQGs3ieoen981LdgZzYJjJak6reK6fpNC",
+"stake_sol": 203342,
+"commission_pct": 0.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.64,
+"mev_apy": 0.02,
+"total_apy": 4.66
+},
+{
+"identity": "B94PGWcxE9iEDov8sZobTkqEY96Yb5gfcsYWSWpQxh6S",
+"stake_sol": 52941,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.1,
+"mev_apy": 0.23,
+"total_apy": 5.33
+},
+{
+"identity": "ETcW7iuVraMKLMJayNCCsr9bLvKrJPDczy1CMVMPmXTc",
+"stake_sol": 229920,
+"commission_pct": 0.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 5.2,
+"mev_apy": 0.12,
+"total_apy": 5.32
+},
+{
+"identity": "C1ocKDYMCm2ooWptMMnpd5VEB2Nx4UMJgRuYofysyzcA",
+"stake_sol": 1011975,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.04,
+"mev_apy": 0.03,
+"total_apy": 5.07
+},
+{
+"identity": "STKEsvUSpD38eDxkAJN6cENMYfjVxieajVpmVVkgd1t",
+"stake_sol": 463927,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.98,
+"mev_apy": 0.25,
+"total_apy": 5.23
+},
+{
+"identity": "BFmqBsaGjeYA7gHpReKmnVkRyhqiMmHoR9ttv1crWmzy",
+"stake_sol": 740341,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.94,
+"mev_apy": 0.12,
+"total_apy": 5.06
+},
+{
+"identity": "6BXRXxGPwyYrCAq62oepqen2UTjwqqJ6jZHnoZTvTyvF",
+"stake_sol": 38483,
+"commission_pct": 0.0,
+"mev_commission_pct": 5.0,
+"staking_apy": 4.56,
+"mev_apy": 0.06,
+"total_apy": 4.62
+},
+{
+"identity": "3CKKAoVi94EnfX8QcVxEmk8CAvZTc6nAYzXp1WkSUofX",
+"stake_sol": 127058,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.11,
+"mev_apy": 0.07,
+"total_apy": 5.18
+},
+{
+"identity": "MagiCBYNPD9iTBXqiFybAFCREQzG6MSM4LmFLXQZxuV",
+"stake_sol": 94220,
+"commission_pct": 0.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.85,
+"mev_apy": 0.07,
+"total_apy": 4.92
+},
+{
+"identity": "JD549HsbJHeEKKUrKgg4Fj2iyv2RGjsV7NTZjZUrHybB",
+"stake_sol": 2347969,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.11,
+"mev_apy": 0.14,
+"total_apy": 5.25
+},
+{
+"identity": "9PRr9k87HjjdLMRkxtxygidjxVta9VQ1kAsqgLBWXKdQ",
+"stake_sol": 112777,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.08,
+"mev_apy": 0.02,
+"total_apy": 5.1
+},
+{
+"identity": "EdGevanA2MZsDpxDXK6b36FH7RCcTuDZZRcc6MEyE9hy",
+"stake_sol": 107231,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.92,
+"mev_apy": 0.09,
+"total_apy": 5.01
+},
+{
+"identity": "FdH9QEQBxPQfaF2JpcjgdfcMnDb7rjZkCDRCWLRjTQwj",
+"stake_sol": 186864,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.91,
+"mev_apy": 0.09,
+"total_apy": 5
+},
+{
+"identity": "38zm5bBgDaNRSQBDUAL72kMH3RsX4UKmZiNmmrjuTq8W",
+"stake_sol": 103253,
+"commission_pct": 0.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 5.11,
+"mev_apy": 0.12,
+"total_apy": 5.23
+},
+{
+"identity": "FLwV8tm3pL8pZj6d927VASzPrgW51Gf4nRJuTewrfega",
+"stake_sol": 523841,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.06,
+"mev_apy": 0.03,
+"total_apy": 5.09
+},
+{
+"identity": "CoG8d9Fp2TFJRkAmrPMiPsGhQWHzdTTVoegEp9svRgmJ",
+"stake_sol": 1624306,
+"commission_pct": 0.0,
+"mev_commission_pct": 5.0,
+"staking_apy": 5.08,
+"mev_apy": 0.17,
+"total_apy": 5.25
+},
+{
+"identity": "8GLRbAstsabZuZUx73AoyfGi1FRCWSUhRgMugFyofEz7",
+"stake_sol": 171894,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.33,
+"mev_apy": 0.18,
+"total_apy": 5.51
+},
+{
+"identity": "6xFDLX751L7H9d5fQT9sf2SM5RWWE9LDgqz25pPDbWoJ",
+"stake_sol": 92671,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.9,
+"mev_apy": 0.1,
+"total_apy": 5
+},
+{
+"identity": "3kNX3jVfGE169HQNaHEr8AgrEFpEu4HhCteh5uVAstLU",
+"stake_sol": 701475,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.15,
+"mev_apy": 0.18,
+"total_apy": 5.33
+},
+{
+"identity": "ana2y2YvQ3ZPMwm6qhnN3nJoUSiT3qx5Pvetkq9xcfY",
+"stake_sol": 2087445,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.03,
+"mev_apy": 0.1,
+"total_apy": 5.13
+},
+{
+"identity": "3RXKQBRv7xKTQeNdLSPhCiD4QcUfxEQ12rtgUkMf5LnS",
+"stake_sol": 385035,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.03,
+"mev_apy": 0.12,
+"total_apy": 5.15
+},
+{
+"identity": "9bkyxgYxRrysC1ijd6iByp9idn112CnYTw243fdH2Uvr",
+"stake_sol": 52838,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.71,
+"mev_apy": 0.1,
+"total_apy": 4.81
+},
+{
+"identity": "svsD6T44XJnuXQWB15sy1pBxxruzrFy8rR7gXy8Jsj3",
+"stake_sol": 95280,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.94,
+"mev_apy": 0.11,
+"total_apy": 5.05
+},
+{
+"identity": "2nhGaJvR17TeytzJVajPfABHQcAwinKoCG8F69gRdQot",
+"stake_sol": 48315,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.6,
+"mev_apy": 0.08,
+"total_apy": 5.68
+},
+{
+"identity": "9q16BB7WGmBxf1nJTdxH5zPnBUhtHqdqXqRFjSjuM4k7",
+"stake_sol": 113550,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.27,
+"mev_apy": 0.1,
+"total_apy": 5.37
+},
+{
+"identity": "ciTyjzN9iyobidMycjyqRRM7vXAHXkFzH3m8vEr6cQj",
+"stake_sol": 195887,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.24,
+"mev_apy": 0.2,
+"total_apy": 5.44
+},
+{
+"identity": "GGX3BEoZDqjxcw4AbCdu62ZTMrkpSgmPt81oP2mVuZNS",
+"stake_sol": 141927,
+"commission_pct": 3.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.76,
+"mev_apy": 0.1,
+"total_apy": 4.86
+},
+{
+"identity": "9GHvMeJ4ZWuAX6sDGscFL1TBMszx2EehnrcTVUy4MZJQ",
+"stake_sol": 274928,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.34,
+"mev_apy": 0.12,
+"total_apy": 5.46
+},
+{
+"identity": "BBva1HAjEbT82VHador3jAhQb2NcgwzWNtMDYJ6tpz9J",
+"stake_sol": 165849,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.7,
+"mev_apy": 0.08,
+"total_apy": 4.78
+},
+{
+"identity": "G9vCpJUUSpEm4zPwzSNpDmZ8MGwLEbiSLV59EBzCGvzM",
+"stake_sol": 527486,
+"commission_pct": 1.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.08,
+"mev_apy": 0.16,
+"total_apy": 5.24
+},
+{
+"identity": "ALp2GdA1eJV8vZHMHazCtTxNXe3BLUSco9LDASgjDs8R",
+"stake_sol": 555868,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.16,
+"mev_apy": 0.02,
+"total_apy": 5.18
+},
+{
+"identity": "KESTR4VhkALtPjwn4QLEErMB6vEmi8nyDo8JRqJ7KsH",
+"stake_sol": 11474,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.19,
+"mev_apy": 0.09,
+"total_apy": 5.28
+},
+{
+"identity": "H9ENbtmy2tWFtAJNmpC8xQtbcr1NTp4FXLdphRaG8L2T",
+"stake_sol": 209269,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.21,
+"mev_apy": 0.02,
+"total_apy": 5.23
+},
+{
+"identity": "GmCxjmjKZoaKN1DKunbYq8RCYib94Nm3sHyncFfofaF5",
+"stake_sol": 169385,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.99,
+"mev_apy": 0.12,
+"total_apy": 5.11
+},
+{
+"identity": "6xUK9Nbonr4eoJNtHGoUEMmYKoPz5mipKzyDBv6deX4d",
+"stake_sol": 141122,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.9,
+"mev_apy": 0.06,
+"total_apy": 4.96
+},
+{
+"identity": "RoYFUUD7QD9aQ34UCMcwfye8dC5YvJeXz2J3mmoy5S4",
+"stake_sol": 100992,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.88,
+"mev_apy": 0.1,
+"total_apy": 4.98
+},
+{
+"identity": "93Q99nhdKjuSe6WNXgMBbC3s8QVQEAoHKt91PNRkUkMn",
+"stake_sol": 107370,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.46,
+"mev_apy": 0.11,
+"total_apy": 5.57
+},
+{
+"identity": "vR6bU4NATnWqoFBSWeL8XEavgPMrBJ8uej6KWYJ1to3",
+"stake_sol": 527774,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.16,
+"mev_apy": 0.12,
+"total_apy": 5.28
+},
+{
+"identity": "HLXxkmjb47spcmbbKi3UCfZ2qmFY29t8MN562AEmh2Qh",
+"stake_sol": 159950,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.19,
+"mev_apy": 0,
+"total_apy": 5.19
+},
+{
+"identity": "D1Vbgkrhp1TmLGhfUD1urRMx5Ntz9AqQpgdX8DR8QMC1",
+"stake_sol": 343613,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.96,
+"mev_apy": 0.14,
+"total_apy": 5.1
+},
+{
+"identity": "8AkVj5aAtJ27tYXeq89cnSf68V43NarFHMx2iSDjZv7c",
+"stake_sol": 144185,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.07,
+"mev_apy": 0.1,
+"total_apy": 5.17
+},
+{
+"identity": "peNgUgnzs1jGogUPW8SThXMvzNpzKSNf3om78xVPAYx",
+"stake_sol": 71587,
+"commission_pct": 0.0,
+"mev_commission_pct": 3.0,
+"staking_apy": 5.19,
+"mev_apy": 0.03,
+"total_apy": 5.22
+},
+{
+"identity": "anza1rXDVhy1NfVNtsbT3kSBh2jgB1BGZUKuUibSAJd",
+"stake_sol": 213217,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.21,
+"mev_apy": 0,
+"total_apy": 5.21
+},
+{
+"identity": "nymsGg7ZXcYBwGYKZL8qEHk9PQ8sAkKvnXgUNLPyGDV",
+"stake_sol": 171598,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.06,
+"mev_apy": 0.02,
+"total_apy": 5.08
+},
+{
+"identity": "uEhHSnCXvWgtgvVaYscPHjG13G3peMmngQQ2ghC54i3",
+"stake_sol": 118867,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.11,
+"mev_apy": 0.14,
+"total_apy": 5.25
+},
+{
+"identity": "8LDyyeJQTjR2hNRpjEVYNT2WFMXDpiCs4r98EpWSTt8D",
+"stake_sol": 163463,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.25,
+"mev_apy": 0.02,
+"total_apy": 5.27
+},
+{
+"identity": "2XmhZKHmfjku3T3nC9xKhgr5bm1CAmWXqNsNt49mo82C",
+"stake_sol": 152101,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 5.16,
+"mev_apy": 0.12,
+"total_apy": 5.28
+},
+{
+"identity": "CVGwNaC1FaG95hRBHUuieDLyQU2hJuGhPduu2cMyHnw6",
+"stake_sol": 47930,
+"commission_pct": 0.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 5.22,
+"mev_apy": 0.11,
+"total_apy": 5.33
+},
+{
+"identity": "3DaifGfDESUzer5ggUeo6UDjqEKMkCpdNSrrvyuggHVe",
+"stake_sol": 36907,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.43,
+"mev_apy": 0.1,
+"total_apy": 5.53
+},
+{
+"identity": "6TkKqq15wXjqEjNg9zqTKADwuVATR9dW3rkNnsYme1ea",
+"stake_sol": 1419890,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.22,
+"mev_apy": 0.19,
+"total_apy": 5.41
+},
+{
+"identity": "GFXVa19rX6iwfs3sLS5UvX9Exu2usRsG4V5MRMDRo23V",
+"stake_sol": 151272,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.23,
+"mev_apy": 0.11,
+"total_apy": 5.34
+},
+{
+"identity": "gUvo3g5LfH4Pd8qnG7T6MPEFa5bPr8LhDdxDahwYqis",
+"stake_sol": 311170,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.93,
+"mev_apy": 0.04,
+"total_apy": 4.97
+},
+{
+"identity": "ADjyeNzWd8yhEjCVyAqT87eqoyGRbimERQsNhFQcXjop",
+"stake_sol": 146334,
+"commission_pct": 4.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.16,
+"mev_apy": 0.11,
+"total_apy": 5.27
+},
+{
+"identity": "3KNGMiXwhy2CAWVNpLoUt25sNngFnX1mZpaiEeVccBA6",
+"stake_sol": 109447,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.08,
+"mev_apy": 0.01,
+"total_apy": 5.09
+},
+{
+"identity": "CpgSfd6QUoBw1267rTtJoZhELqC5q7isKLojBifSbNEE",
+"stake_sol": 78116,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.05,
+"mev_apy": 0.1,
+"total_apy": 5.15
+},
+{
+"identity": "2X5yarNUWGyyiJDtRoPATvJYeNecvWG7zCkBrY2J1to1",
+"stake_sol": 508735,
+"commission_pct": 4.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.99,
+"mev_apy": 0.16,
+"total_apy": 5.15
+},
+{
+"identity": "sTepQGoReJq2tBKStL19DT6nnGHcGiAvFjyYaokLyuM",
+"stake_sol": 189513,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.87,
+"mev_apy": 0.08,
+"total_apy": 4.95
+},
+{
+"identity": "shftkxnsXmqAkmLgz9Mn7bNB5Fr6mKgFc58kFHfVikj",
+"stake_sol": 3762079,
+"commission_pct": 0.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 5.15,
+"mev_apy": 0.03,
+"total_apy": 5.18
+},
+{
+"identity": "3V2xaccDpFib4DbTksdiveNDmiwpXBqSWyjSof3w1Bg7",
+"stake_sol": 119327,
+"commission_pct": 4.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.81,
+"mev_apy": 0.12,
+"total_apy": 4.93
+},
+{
+"identity": "FNTPSUuRpDoJx1hwFmB5ncNLLMX42aE83P4hsFYUfNRL",
+"stake_sol": 305550,
+"commission_pct": 0.0,
+"mev_commission_pct": 7.0,
+"staking_apy": 5.17,
+"mev_apy": 0.16,
+"total_apy": 5.33
+},
+{
+"identity": "9JA6JfdR73VGt9coKFG5ytQh8ZLQBGjvoCBg3g73fp6q",
+"stake_sol": 616845,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.05,
+"mev_apy": 0.02,
+"total_apy": 5.07
+},
+{
+"identity": "jzDsimGW1g8esbD1Kr2oRvr9X573XS2zQd7AsYJ1to5",
+"stake_sol": 2460810,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.12,
+"mev_apy": 0.24,
+"total_apy": 5.36
+},
+{
+"identity": "dxa6QFqLcByyHykLCAW5tv1VYNVQFV3v6oovM2h8inH",
+"stake_sol": 209612,
+"commission_pct": 5.0,
+"mev_commission_pct": 5.0,
+"staking_apy": 5.01,
+"mev_apy": 0.14,
+"total_apy": 5.15
+},
+{
+"identity": "gVALrRd3xq4D62KJNGDCpMMGz976w2x1Vo79mSNn4bh",
+"stake_sol": 152600,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.82,
+"mev_apy": 0.08,
+"total_apy": 4.9
+},
+{
+"identity": "AfZTWYoFQbzqCMmUBTD7XwxFvjob1FVyCvkaXRryxtKc",
+"stake_sol": 301914,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.88,
+"mev_apy": 0.17,
+"total_apy": 5.05
+},
+{
+"identity": "EydLxzdWfD434DDxZYXkTcajvK5VKH7p6CofEDCRUkJ4",
+"stake_sol": 152414,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.75,
+"mev_apy": 0.08,
+"total_apy": 4.83
+},
+{
+"identity": "LunaowJnt875WWoqDkhHhE93SNYHa6tfFNVn1rqc57c",
+"stake_sol": 140322,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.73,
+"mev_apy": 0.09,
+"total_apy": 4.82
+},
+{
+"identity": "FACb6bbTDRBHCK999V8ox8jga5JBnt1r3vvzmAYAMv2o",
+"stake_sol": 293403,
+"commission_pct": 4.0,
+"mev_commission_pct": 5.0,
+"staking_apy": 4.85,
+"mev_apy": 0.1,
+"total_apy": 4.95
+},
+{
+"identity": "VQwCCSfW3o5NDx7n5FBr9SoYiLXVgetstHvaWBvv2YH",
+"stake_sol": 412443,
+"commission_pct": 3.0,
+"mev_commission_pct": 3.0,
+"staking_apy": 4.93,
+"mev_apy": 0.11,
+"total_apy": 5.04
+},
+{
+"identity": "BCJN2vZFAHDYmufBDcbD5UAQHSyerXfc6UQkgX3mSWuh",
+"stake_sol": 64692,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.93,
+"mev_apy": 0.02,
+"total_apy": 4.95
+},
+{
+"identity": "6VE9GiQPPkaYLJZ7eNKYbmtsxGj8gvuBJHnQYiU3aRMy",
+"stake_sol": 292715,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.19,
+"mev_apy": 0.13,
+"total_apy": 5.32
+},
+{
+"identity": "91oPXTs2oq8VvJpQ5TnvXakFGnnJSpEB6HFWDtSctwMt",
+"stake_sol": 180117,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.86,
+"mev_apy": 0.09,
+"total_apy": 4.95
+},
+{
+"identity": "FWwwP9tNttSy9dJFxwf6ebXWfc6VJXqFNMTccrMiLFTH",
+"stake_sol": 1157137,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.11,
+"mev_apy": 0.16,
+"total_apy": 5.27
+},
+{
+"identity": "ALPHA6rdHZkx1om79xp47vX1iZXcbM3qfEwLyttZ1T7R",
+"stake_sol": 260453,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.12,
+"mev_apy": 0.17,
+"total_apy": 5.29
+},
+{
+"identity": "DViARWAWKkxAzp4UCgbw5B9pLSrBY3PaztFErcwgVUKX",
+"stake_sol": 203636,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.9,
+"mev_apy": 0.14,
+"total_apy": 5.04
+},
+{
+"identity": "CeJjdkRwfqYjrb7ZgKgqTurxx88H6kZyRadJwNJBcQwC",
+"stake_sol": 104013,
+"commission_pct": 0.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 5.12,
+"mev_apy": 0.11,
+"total_apy": 5.23
+},
+{
+"identity": "Av8EnYrPBnSJHK5e2wmTdnCpSy7nzmBgyFaUKSyLnBfe",
+"stake_sol": 133417,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.03,
+"mev_apy": 0.12,
+"total_apy": 5.15
+},
+{
+"identity": "adramSYKBv1yHoZTub4kepcmF5LybPxwyJcsz4fpfi7",
+"stake_sol": 263707,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.99,
+"mev_apy": 0.1,
+"total_apy": 5.09
+},
+{
+"identity": "CZanBzZHFzrGY5qKzaX3CNhJ5smHEMTWFFnoeUi4J6dr",
+"stake_sol": 169229,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.9,
+"mev_apy": 0.01,
+"total_apy": 4.91
+},
+{
+"identity": "CwyVpfmfSiMeCexi3JgUNvaiDfYN14cLDjzT99zcBuD2",
+"stake_sol": 1080488,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.05,
+"mev_apy": 0.13,
+"total_apy": 5.18
+},
+{
+"identity": "2t53LvZfskcpXkdwLaBnfZLbNgyVHPu2BNFpcRBaEBhM",
+"stake_sol": 161627,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.82,
+"mev_apy": 0.09,
+"total_apy": 4.91
+},
+{
+"identity": "spcti6GQVvinbtHU9UAkbXhjTcBJaba1NVx4tmK4M5F",
+"stake_sol": 202811,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.86,
+"mev_apy": 0.18,
+"total_apy": 5.04
+},
+{
+"identity": "idCE5k2BtTpwXdwAC7Var1enT9reut9fWECcxQP7LY7",
+"stake_sol": 197070,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.79,
+"mev_apy": 0.11,
+"total_apy": 4.9
+},
+{
+"identity": "novaeuhY2JH2WHhc9KVTHDx2cyJZdXJC6faf4CtARZn",
+"stake_sol": 161617,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5,
+"mev_apy": 0.09,
+"total_apy": 5.09
+},
+{
+"identity": "zeroT6PTAEjipvZuACTh1mbGCqTHgA6i1ped9DcuidX",
+"stake_sol": 205977,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.03,
+"mev_apy": 0.16,
+"total_apy": 5.19
+},
+{
+"identity": "Raydiumm3w3a4nGanDBLkUtKxMFooSPmeg9qwUKMsMc",
+"stake_sol": 299590,
+"commission_pct": 5.0,
+"mev_commission_pct": 5.0,
+"staking_apy": 4.78,
+"mev_apy": 0.12,
+"total_apy": 4.9
+},
+{
+"identity": "4k6wgP5WPBKQpsFGtzuXNrjcTE2fKWLj17nDvFeG5zSF",
+"stake_sol": 286991,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.13,
+"mev_apy": 0.03,
+"total_apy": 5.16
+},
+{
+"identity": "6NDen7aDi65apHo8m1Vea4nuS6LyjQeM6pDNqcW4Q5Pg",
+"stake_sol": 105496,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.9,
+"mev_apy": 0.06,
+"total_apy": 4.96
+},
+{
+"identity": "2Wf9V9rPeVRUTfmWdPedCJuWVr6MFfyLuigEq42DuMDc",
+"stake_sol": 401567,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.28,
+"mev_apy": 0.18,
+"total_apy": 5.46
+},
+{
+"identity": "EN5F2BU5juUEWr9zRNNqKuQMi9zBUY1YLPHV5EyMrvnW",
+"stake_sol": 142746,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.17,
+"mev_apy": 0.12,
+"total_apy": 5.29
+},
+{
+"identity": "58KprHKFNHgH1Cvo4QwxWkDeJNaSQVteCoAAFUWjtESn",
+"stake_sol": 1111794,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.14,
+"mev_apy": 0.13,
+"total_apy": 5.27
+},
+{
+"identity": "Ed9WjPnZfAXsPttcqxMwj94qsuXVRyBsyXnDkxFva2Zv",
+"stake_sol": 188427,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.93,
+"mev_apy": 0.06,
+"total_apy": 4.99
+},
+{
+"identity": "BNtHBLo1L2vAG7PBQ6mJvWz7GqVPxBnioXsY2Gjtubrg",
+"stake_sol": 128077,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.81,
+"mev_apy": 0.11,
+"total_apy": 4.92
+},
+{
+"identity": "6gL3uHvuUjaPp9mTBf2VZ4tpKiYhbWyPrAPboGByzEHd",
+"stake_sol": 116851,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.67,
+"mev_apy": 0.1,
+"total_apy": 4.77
+},
+{
+"identity": "6qwYjs5vCSEKaTMBbHinnW8fvdGj1r8cpzPoAV1EHKsw",
+"stake_sol": 127984,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.99,
+"mev_apy": 0.1,
+"total_apy": 5.09
+},
+{
+"identity": "GQiWnDYrzHMALWG9avt5FCu1wisAQHjGY5ve7GMBiPEe",
+"stake_sol": 128872,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.51,
+"mev_apy": 0.06,
+"total_apy": 4.57
+},
+{
+"identity": "BEsnodYCgiGB6MjzxGJoVM6iNhyM3ndEfNuSd7fRHUTG",
+"stake_sol": 125572,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.42,
+"mev_apy": 0.02,
+"total_apy": 5.44
+},
+{
+"identity": "5zuNci3TV79w6zLoJZzbZujMvkVZb2FcSPhgv9aT24AK",
+"stake_sol": 164423,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.68,
+"mev_apy": 0.11,
+"total_apy": 4.79
+},
+{
+"identity": "cybi55ebub37HZW9YmRaLh59Lh3kqaLTsEBQwW6vFkC",
+"stake_sol": 131359,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.86,
+"mev_apy": 0.11,
+"total_apy": 4.97
+},
+{
+"identity": "ArMBx6veRq33ffEP9sxHafiPRgrtzww4XvbwZbSMfXiM",
+"stake_sol": 109511,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.83,
+"mev_apy": 0.14,
+"total_apy": 4.97
+},
+{
+"identity": "DeepM3FDWaAb7o53rvyZk5YvHLG3FvDiVXJLRY78z51p",
+"stake_sol": 62392,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.59,
+"mev_apy": 0.11,
+"total_apy": 4.7
+},
+{
+"identity": "2VKu11f8zc3huqDQUN6WJTFpX32PgHpXXjf72P6YvYMd",
+"stake_sol": 132639,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.06,
+"mev_apy": 0.09,
+"total_apy": 5.15
+},
+{
+"identity": "JC7bH7HSZoDhwggBXtRF31cVt71WiizY2J6YDDQfG5er",
+"stake_sol": 252300,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.68,
+"mev_apy": 0.02,
+"total_apy": 4.7
+},
+{
+"identity": "DeXsDvvZzKhVux4YfDFE6p4acJLGzr8yKt5pSTjzZB8t",
+"stake_sol": 207318,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.81,
+"mev_apy": 0.12,
+"total_apy": 4.93
+},
+{
+"identity": "8uJiHDJ1b7UDQ4KFsQGJXK9nUCkokdKRJymg1Wy9nxvM",
+"stake_sol": 1010434,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.14,
+"mev_apy": 0.16,
+"total_apy": 5.3
+},
+{
+"identity": "DEU4agzdUCA5oZ1QSLxCyZb1smvdu5j1NXXsK2r823Uu",
+"stake_sol": 39880,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.53,
+"mev_apy": 0.15,
+"total_apy": 5.68
+},
+{
+"identity": "3WDh9HgusCujDmXCVhophLrHvoKHQd1Sd4uFHz1Awo35",
+"stake_sol": 192604,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.98,
+"mev_apy": 0.13,
+"total_apy": 5.11
+},
+{
+"identity": "chrtyETASKQhsndRM9pr6qC3gAHG5MuRwCgXSNVqnJL",
+"stake_sol": 101903,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.68,
+"mev_apy": 0.13,
+"total_apy": 4.81
+},
+{
+"identity": "3rqEEEGjHRyndHuduBcjkf17rX3hgmGACpYTQYeZ5Ltk",
+"stake_sol": 119052,
+"commission_pct": 0.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 5.16,
+"mev_apy": 0.13,
+"total_apy": 5.29
+},
+{
+"identity": "4uH4G6YiD5G8rU3mtPg73C2Uqamrqedy3FboTZcZrh6x",
+"stake_sol": 132109,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.91,
+"mev_apy": 0.14,
+"total_apy": 5.05
+},
+{
+"identity": "grptonHnt7YSmJokGK9TJJTBXDT8ca4LSWMHCCfzzPa",
+"stake_sol": 222627,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.17,
+"mev_apy": 0.02,
+"total_apy": 5.19
+},
+{
+"identity": "bookoVmqw4QjVj5BbkFacouadx9M7816wyRkfM7A5Lo",
+"stake_sol": 126341,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.79,
+"mev_apy": 0.11,
+"total_apy": 4.9
+},
+{
+"identity": "7MTjmteQHhthwwTZhUzsc2dP4NBvGNRqj8jzdqNxHFGE",
+"stake_sol": 136664,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.86,
+"mev_apy": 0.08,
+"total_apy": 4.94
+},
+{
+"identity": "6Rk694kh1QTyQkirdb1uDZmS5xqG9bNaYtxx8d311Mr7",
+"stake_sol": 118311,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.62,
+"mev_apy": 0.1,
+"total_apy": 4.72
+},
+{
+"identity": "gridqZmeBcsUKT2Mv4M9YFHFN3tVLFb2TCtTcLD1cAd",
+"stake_sol": 265085,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.74,
+"mev_apy": 0.1,
+"total_apy": 4.84
+},
+{
+"identity": "4DraK9wUrMSpzbGjUbSWTHAhJimMyB49HyKhvfwe6e51",
+"stake_sol": 201604,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.84,
+"mev_apy": 0.17,
+"total_apy": 5.01
+},
+{
+"identity": "mineL1YNwcRnxN93B2sX6q22R11WfRqxnY4NBV8KfFY",
+"stake_sol": 572056,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.9,
+"mev_apy": 0.17,
+"total_apy": 5.07
+},
+{
+"identity": "5aD6KB8g4MPt3xJafmMmun86hHMDnoFiGbd5gYiMFZw7",
+"stake_sol": 176521,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.24,
+"mev_apy": 0.15,
+"total_apy": 5.39
+},
+{
+"identity": "3Rv6ZVGUuRczP76322LyhTTYw2iM4avV4B5xFJocQJer",
+"stake_sol": 73157,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.7,
+"mev_apy": 0.09,
+"total_apy": 4.79
+},
+{
+"identity": "SQDS9iwyWvT2mQbSZzuNKGoxuBug5jRHouF6SuMRBkA",
+"stake_sol": 105357,
+"commission_pct": 4.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.68,
+"mev_apy": 0.11,
+"total_apy": 4.79
+},
+{
+"identity": "9KiUwrsjWVN9CuNexoGZvjgGfGjCRu9SUzPeKZ2GRFye",
+"stake_sol": 148252,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.79,
+"mev_apy": 0.06,
+"total_apy": 4.85
+},
+{
+"identity": "8Nvaxzif1NrdvxNkRetjT8xJvd33EHkKVrfL8EDkgaNy",
+"stake_sol": 101416,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.01,
+"mev_apy": 0.1,
+"total_apy": 5.11
+},
+{
+"identity": "GEqtKWb5qD39xvBXM2GMxuWvvqQS1wwEXThB1frA4iZH",
+"stake_sol": 14331,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.33,
+"mev_apy": 0.07,
+"total_apy": 5.4
+},
+{
+"identity": "HM19KBHDJy93DYEJv4iFayMmCbJ1QVAk2EDG6XDgmnJS",
+"stake_sol": 512167,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.02,
+"mev_apy": 0.13,
+"total_apy": 5.15
+},
+{
+"identity": "Ninja1spj6n9t5hVYgF3PdnYz2PLnkt7rvaw3firmjs",
+"stake_sol": 1385827,
+"commission_pct": 0.0,
+"mev_commission_pct": 100.0,
+"staking_apy": 5.2,
+"mev_apy": 0,
+"total_apy": 5.2
+},
+{
+"identity": "AYFexLW8V2ag99Z99hSRbchEKx2i2ow5Ry3vCnfBjwks",
+"stake_sol": 390240,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.17,
+"mev_apy": 0.03,
+"total_apy": 5.2
+},
+{
+"identity": "FphFJA451qptiGyCeCN3xvrDi8cApGAnyR5vw2KxxQ1q",
+"stake_sol": 110695,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.55,
+"mev_apy": 0.1,
+"total_apy": 4.65
+},
+{
+"identity": "61QB1Evn9E3noQtpJm4auFYyHSXS5FPgqKtPgwJJfEQk",
+"stake_sol": 185680,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.66,
+"mev_apy": 0.01,
+"total_apy": 4.67
+},
+{
+"identity": "MBVyz9s72WSfUmbr1S8fgHjDJQkPs1Q4Wxi6A2Mees9",
+"stake_sol": 170530,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.78,
+"mev_apy": 0.1,
+"total_apy": 4.88
+},
+{
+"identity": "AiDoLWFKzNxSXKeZ4zym2TEPkg6F4kQ3YBA8WhANVPEq",
+"stake_sol": 900378,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.09,
+"mev_apy": 0.17,
+"total_apy": 5.26
+},
+{
+"identity": "juigBT2qetpYpf1iwgjaiWTjryKkY3uUTVAnRFKkqY6",
+"stake_sol": 369980,
+"commission_pct": 5.0,
+"mev_commission_pct": 5.0,
+"staking_apy": 4.75,
+"mev_apy": 0.02,
+"total_apy": 4.77
+},
+{
+"identity": "SLNDCSGTEsA6KHpgR32MBt9UAurZnVSJGUtW2tRpdU2",
+"stake_sol": 244908,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.91,
+"mev_apy": 0.1,
+"total_apy": 5.01
+},
+{
+"identity": "4aRPyjsqqFsf5488a9QAaHJLQJMGwoL5P6wRtLmroe2d",
+"stake_sol": 167491,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.99,
+"mev_apy": 0,
+"total_apy": 4.99
+},
+{
+"identity": "RAuSNo4DRjo83uGhdgg4fPqYBVszi1KsrQGpqcPHK1D",
+"stake_sol": 133882,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.78,
+"mev_apy": 0.12,
+"total_apy": 4.9
+},
+{
+"identity": "nateKhsYkrVc992UuTfAhEEFQqr2zQfpGg9RafNkxdC",
+"stake_sol": 105229,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.87,
+"mev_apy": 0.1,
+"total_apy": 4.97
+},
+{
+"identity": "PRGNnb8DxVcP2WjSHfVRGgc8SkA5u6dbMwoTVV1BGKN",
+"stake_sol": 268323,
+"commission_pct": 5.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.73,
+"mev_apy": 0.11,
+"total_apy": 4.84
+},
+{
+"identity": "Fudp7uPDYNYQRxoq1Q4JiwJnzyxhVz37bGqRki3PBzS",
+"stake_sol": 196145,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.95,
+"mev_apy": 0.03,
+"total_apy": 4.98
+},
+{
+"identity": "radM7PKUpZwJ9bYPAJ7V8FXHeUmH1zim6iaXUKkftP9",
+"stake_sol": 276994,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.9,
+"mev_apy": 0.17,
+"total_apy": 5.07
+},
+{
+"identity": "Lua1fxRRHCnjVAYdfGyv2GbUsRHGM2DN2wgpWuF2WSb",
+"stake_sol": 68910,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.61,
+"mev_apy": 0.08,
+"total_apy": 4.69
+},
+{
+"identity": "43Am3PKFeo9cACpqYL5Sk95rpVdxLw3Mc22PqRqZXEW2",
+"stake_sol": 286979,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.78,
+"mev_apy": 0.02,
+"total_apy": 4.8
+},
+{
+"identity": "sCANXAaS1a7yB8jz3USvGNLfd8DSc9r7TNzNSKKPkfY",
+"stake_sol": 79295,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.74,
+"mev_apy": 0.08,
+"total_apy": 4.82
+},
+{
+"identity": "2Eq6YD8P8QXTeoz9h6JHjgZ55t8RSxNdx4waMDCoPmQU",
+"stake_sol": 98945,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.02,
+"mev_apy": 0.11,
+"total_apy": 5.13
+},
+{
+"identity": "SaGAgdkowooXBrHihpmE8gsjf1dUG7n5SqnyJxYFnXJ",
+"stake_sol": 103237,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.74,
+"mev_apy": 0.09,
+"total_apy": 4.83
+},
+{
+"identity": "dcntruDNP5SEcGV4RxnsqXFURdDZGT3DTQv68Q8H7Vu",
+"stake_sol": 212363,
+"commission_pct": 5.0,
+"mev_commission_pct": 5.0,
+"staking_apy": 4.71,
+"mev_apy": 0.1,
+"total_apy": 4.81
+},
+{
+"identity": "CpNnGGhgVATJAbzHUXdrcGfpPiGuZyPka4QUmH7YgavX",
+"stake_sol": 103023,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.45,
+"mev_apy": 0.08,
+"total_apy": 4.53
+},
+{
+"identity": "EAW9vxqogvdPNapq7QTDpiVTHK6o7begUhPVnf854VTc",
+"stake_sol": 99128,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.67,
+"mev_apy": 0.06,
+"total_apy": 4.73
+},
+{
+"identity": "2AKKnirWVZMhnzuwqpizw9SwfZjGpRFLx2zCCNtPWpbc",
+"stake_sol": 111534,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.76,
+"mev_apy": 0.13,
+"total_apy": 4.89
+},
+{
+"identity": "AdSHK6vpQnwHRSw7jXUwjMEytmhFwnynZSENhvpAxL1y",
+"stake_sol": 64164,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.43,
+"mev_apy": 0.11,
+"total_apy": 4.54
+},
+{
+"identity": "HnrXmm65CyvmSyvwEMjmyHzYjAyhHiHEJ7s1pf6BxTYA",
+"stake_sol": 477191,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.13,
+"mev_apy": 0.05,
+"total_apy": 5.18
+},
+{
+"identity": "NdMV1C3XMCRqSBwBtNmoUNnKctYh95Ug4xb6FSTcAWr",
+"stake_sol": 161004,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.96,
+"mev_apy": 0.02,
+"total_apy": 4.98
+},
+{
+"identity": "HcZvwZ83PfjrQDiq3GLHxisTs17aGURs6bJ2LwtmL4qv",
+"stake_sol": 354092,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.91,
+"mev_apy": 0.02,
+"total_apy": 4.93
+},
+{
+"identity": "ppppoqHcHVzigV6SK4856BAsNxhTAi32hqQQWrziyHE",
+"stake_sol": 87179,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.84,
+"mev_apy": 0.15,
+"total_apy": 4.99
+},
+{
+"identity": "Ste1115xFGdAYK5jaWA3dEFcUc1S5jEbVvD8e327zty",
+"stake_sol": 140163,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.95,
+"mev_apy": 0.19,
+"total_apy": 5.14
+},
+{
+"identity": "PuRposE4utktenW49N8DCtVzdVEwYrmsrroboEUram4",
+"stake_sol": 305710,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.76,
+"mev_apy": 0.18,
+"total_apy": 4.94
+},
+{
+"identity": "8gDfqHXZ5ektqQQrLrCGtSzYRwkWQrm3ANnAvQCt2LoM",
+"stake_sol": 1722174,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.13,
+"mev_apy": 0.03,
+"total_apy": 5.16
+},
+{
+"identity": "PKdLMugp1Mf88Ji1GkdqRDBewaUh2cqg79CBEo6eJoQ",
+"stake_sol": 164908,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.73,
+"mev_apy": 0.01,
+"total_apy": 4.74
+},
+{
+"identity": "vALigXFg9wnnhVHN16vNxHxXtAXiBv5QjAE6udoniBY",
+"stake_sol": 222214,
+"commission_pct": 4.0,
+"mev_commission_pct": 4.0,
+"staking_apy": 5.22,
+"mev_apy": 0.12,
+"total_apy": 5.34
+},
+{
+"identity": "RoYLttggWwa2st3KAGEjnPhsq4NPD5QwaNVyyR8pTz4",
+"stake_sol": 79185,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.71,
+"mev_apy": 0.08,
+"total_apy": 4.79
+},
+{
+"identity": "Lake8NXDThihebhxS3Js7mFnj9fthmus93zEdsFNrsL",
+"stake_sol": 133625,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.75,
+"mev_apy": 0.01,
+"total_apy": 4.76
+},
+{
+"identity": "E99w1XfS4UNM1xUKXWEuDmj8Mduy7u65jm2NCULTspSV",
+"stake_sol": 134328,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.13,
+"mev_apy": 0.19,
+"total_apy": 5.32
+},
+{
+"identity": "BuonuQoAR74GoMwCFhxKWVWWSGGt2wfbNmQ3cizaJ97G",
+"stake_sol": 76999,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.89,
+"mev_apy": 0.1,
+"total_apy": 4.99
+},
+{
+"identity": "G2TBEh2ahNGS9tGnuBNyDduNjyfUtGhMcssgRb8b6KfH",
+"stake_sol": 893647,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.1,
+"mev_apy": 0.27,
+"total_apy": 5.37
+},
+{
+"identity": "chopskqnudaeCTENWzUjfFCBSLcxprqbdMoCAucAwfb",
+"stake_sol": 103852,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.84,
+"mev_apy": 0.1,
+"total_apy": 4.94
+},
+{
+"identity": "THWsLPufeq9LWs2H9vYPbtFwdxAHbQHvSbT6pztG8x1",
+"stake_sol": 126828,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.99,
+"mev_apy": 0.14,
+"total_apy": 5.13
+},
+{
+"identity": "adre1Xia7ekGsEqNgHeFc7MYwkfzTQNeJgQmZ2agAKZ",
+"stake_sol": 86065,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.58,
+"mev_apy": 0.08,
+"total_apy": 4.66
+},
+{
+"identity": "EATpCzQNs8BzZh1mx1hXMAJm3o1MLXakTXr4UEmcsY7f",
+"stake_sol": 95366,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.61,
+"mev_apy": 0.02,
+"total_apy": 4.63
+},
+{
+"identity": "UNrgBLmc8JT6A3dxXY9DWeHvDezt2DZQbhg1KPQfqEL",
+"stake_sol": 229159,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 5.07,
+"mev_apy": 0.09,
+"total_apy": 5.16
+},
+{
+"identity": "huinBRP3muBuqZLMW8ARjdn4mBnEmFFcxiBzrkQz553",
+"stake_sol": 86812,
+"commission_pct": 4.0,
+"mev_commission_pct": 4.0,
+"staking_apy": 5.21,
+"mev_apy": 0.11,
+"total_apy": 5.32
+},
+{
+"identity": "phz1CRbEsCtFCh2Ro5tjyu588VU1WPMwW9BJS9yFNn2",
+"stake_sol": 125201,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.05,
+"mev_apy": 0.11,
+"total_apy": 5.16
+},
+{
+"identity": "axy3tCRL3wmFMVG4c69rYurcf4fXhBo2RcuBj9ADnJ4",
+"stake_sol": 118561,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.64,
+"mev_apy": 0.07,
+"total_apy": 4.71
+},
+{
+"identity": "mastWEbKEMjvBCd1uaUBpNjWcfSPhXMWnH9tTrgzn1g",
+"stake_sol": 97109,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.92,
+"mev_apy": 0.06,
+"total_apy": 4.98
+},
+{
+"identity": "FjYEr2UCeFzNfAKiFrbhG34Zv8LxbmfHYAFhAfc7SLQL",
+"stake_sol": 128809,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.04,
+"mev_apy": 0.12,
+"total_apy": 5.16
+},
+{
+"identity": "D1A4F2yh38JLQExKjDiCi4G2tCMwj93c3sikseSSePKe",
+"stake_sol": 70809,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.91,
+"mev_apy": 0.02,
+"total_apy": 4.93
+},
+{
+"identity": "R2D2imoV8nXk1ngT9v4dEK65We4uLNyUarTBdWbFruq",
+"stake_sol": 70247,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.9,
+"mev_apy": 0.09,
+"total_apy": 4.99
+},
+{
+"identity": "49j9bnkdgVNxLwsZ9h88sPR5MYEmsUyKrrJ6ZW8ijBrb",
+"stake_sol": 28776,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.09,
+"mev_apy": 0.06,
+"total_apy": 4.15
+},
+{
+"identity": "FWYdkG9FeeVWRjfKVi2n65BF74wy5CBo8v3tYqQjakf4",
+"stake_sol": 297517,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.13,
+"mev_apy": 0.15,
+"total_apy": 5.28
+},
+{
+"identity": "G1eAmANVWf6ZeoxG4aMbS1APauyEDHqLxHFytzk5hZqN",
+"stake_sol": 89592,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.96,
+"mev_apy": 0.07,
+"total_apy": 5.03
+},
+{
+"identity": "HMWXfjaeSHhww1wvdBhqhHVP9v96mFB4LJ9xP2MXbDGH",
+"stake_sol": 116279,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.66,
+"mev_apy": 0.08,
+"total_apy": 4.74
+},
+{
+"identity": "Ha1iade1AH3B12K9SccfWoPdFtQKKQsj2ZyWwxcjqJJU",
+"stake_sol": 903448,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.97,
+"mev_apy": 0.03,
+"total_apy": 5
+},
+{
+"identity": "2mMGsb5uy1Q4Dvezr8HK2E8SJoChcb2X7b61tJPaVHHd",
+"stake_sol": 510913,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.84,
+"mev_apy": 0.02,
+"total_apy": 4.86
+},
+{
+"identity": "9ppJrpsbbuGNjiMhhD52Ueco4KXUzVfrtNQ6tAcDab4f",
+"stake_sol": 174137,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.94,
+"mev_apy": 0.22,
+"total_apy": 5.16
+},
+{
+"identity": "1i1yPyh843bTfi5qPgqozTbDcEX65rUNEFcUT2KAs2i",
+"stake_sol": 82929,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.75,
+"mev_apy": 0.13,
+"total_apy": 4.88
+},
+{
+"identity": "bkpk9KVsDRfrArzzmkJ9mPEvbXfQxczzQYR3QMGiR8Z",
+"stake_sol": 671606,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.23,
+"mev_apy": 0.13,
+"total_apy": 5.36
+},
+{
+"identity": "AmhQFcGvH2hjkucP78rn6GMKSbstYwyFpCDVKZUwBGrG",
+"stake_sol": 189669,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 5.03,
+"mev_apy": 0.02,
+"total_apy": 5.05
+},
+{
+"identity": "hnhCMmnrmod4rcyc3QRKkLEC9XnPTvYJ2gBvjgFiV4o",
+"stake_sol": 81568,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.02,
+"mev_apy": 0.09,
+"total_apy": 5.11
+},
+{
+"identity": "avnujiRNoSRe9PcET42DPKznyfYnb2LRaZAsqv6REZo",
+"stake_sol": 113468,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.85,
+"mev_apy": 0.07,
+"total_apy": 4.92
+},
+{
+"identity": "gojir4WnhS7VS1JdbnanJMzaMfr4UD7KeX1ixWAHEmw",
+"stake_sol": 127333,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.72,
+"mev_apy": 0.12,
+"total_apy": 4.84
+},
+{
+"identity": "Fy7RCjDdFLG8wLn7TBKbccaKwYX1FetdSoVDREdUHf5o",
+"stake_sol": 67348,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.07,
+"mev_apy": 0.14,
+"total_apy": 5.21
+},
+{
+"identity": "FwnWx7x99rGwLmipzz8ii15NqcHkKRo2oS1Y7j6LivgZ",
+"stake_sol": 227801,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.86,
+"mev_apy": 0.03,
+"total_apy": 4.89
+},
+{
+"identity": "AoB1wTR7RYHMS6dEDzQ7UvHPNkNoDXbMjBhPBG5Vbu8v",
+"stake_sol": 298143,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.11,
+"mev_apy": 0.13,
+"total_apy": 5.24
+},
+{
+"identity": "CMPSSdrTnRQBiBGTyFpdCc3VMNuLWYWaSkE8Zh5z6gbd",
+"stake_sol": 1487826,
+"commission_pct": 0.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 5.1,
+"mev_apy": 0.03,
+"total_apy": 5.13
+},
+{
+"identity": "777idJ8gG2cZXjc5Wvcq7RBtkvcU1TJ8WoLQSHaU8nN2",
+"stake_sol": 122305,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 5.52,
+"mev_apy": 0.09,
+"total_apy": 5.61
+},
+{
+"identity": "Hj2jzpAp57KyM3SmnYwJbDVrQ8tTWizMon2hhzYzwxet",
+"stake_sol": 184366,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.9,
+"mev_apy": 0.09,
+"total_apy": 4.99
+},
+{
+"identity": "jagBNeXYncnn1hzwSq1JJ16XhWTgQ7DCFVqndSJZ6vT",
+"stake_sol": 180207,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.72,
+"mev_apy": 0.02,
+"total_apy": 4.74
+},
+{
+"identity": "5AsoSeQtLoN8eLsf3wKrR3LwxHME4sTBGR6dpTCP1k3H",
+"stake_sol": 203512,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 5.05,
+"mev_apy": 0.12,
+"total_apy": 5.17
+},
+{
+"identity": "meshRrDTME9cL2FSQ9E56EncfkZ7vL8apwcCFsw3o6Y",
+"stake_sol": 158525,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.07,
+"mev_apy": 0.02,
+"total_apy": 5.09
+},
+{
+"identity": "LiFiDJwJjW98MB8wxcnXpafKYsuz1hwpUkuszkERiX6",
+"stake_sol": 92517,
+"commission_pct": 5.0,
+"mev_commission_pct": 5.0,
+"staking_apy": 4.91,
+"mev_apy": 0.07,
+"total_apy": 4.98
+},
+{
+"identity": "5FbKKGdEaFcxGxxaLKVvBes2JxiKbreh8w2ZpMcSQ2a5",
+"stake_sol": 100559,
+"commission_pct": 5.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.99,
+"mev_apy": 0.13,
+"total_apy": 5.12
+},
+{
+"identity": "7knvB4bbqHCKuNp3ef2hJWdwqoH6WAUi55NQt6LdRfkx",
+"stake_sol": 67191,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.48,
+"mev_apy": 0.15,
+"total_apy": 5.63
+},
+{
+"identity": "hxMhrsuGPDmkLJ4mTxEjyeMST3VGhTiwJvS9XgHwePj",
+"stake_sol": 116064,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.86,
+"mev_apy": 0.13,
+"total_apy": 4.99
+},
+{
+"identity": "2jS8AX38m8F9C5juToW1FmTufEbb1DfDzZJj9HSJcWwo",
+"stake_sol": 89030,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.35,
+"mev_apy": 0.21,
+"total_apy": 5.56
+},
+{
+"identity": "NATsUSZGohWw8xtLdxG4yus21UCkaes4FLfM2eqKbRk",
+"stake_sol": 90938,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.78,
+"mev_apy": 0.14,
+"total_apy": 4.92
+},
+{
+"identity": "5VrW7YNBccVnhnZVmooCePdLFcs2UjfxRT3hoY9mN8Ec",
+"stake_sol": 318006,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.87,
+"mev_apy": 0.09,
+"total_apy": 4.96
+},
+{
+"identity": "9pBHfuE19q7PRbupJf8CZAMwv6RHjasdyMN9U9du7Nx2",
+"stake_sol": 193260,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.9,
+"mev_apy": 0.19,
+"total_apy": 5.09
+},
+{
+"identity": "h3ZXAE168mNxsszYYrUfkMVSCWx6DU2Uvrx97Kb1Nch",
+"stake_sol": 116852,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.89,
+"mev_apy": 0.11,
+"total_apy": 5
+},
+{
+"identity": "eyeYaqg9e2L6xw7YwsSLm27eWJfhLNAm6ETQm8TXNoK",
+"stake_sol": 95887,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.47,
+"mev_apy": 0.11,
+"total_apy": 4.58
+},
+{
+"identity": "3tzpLMWRkWucvTRWU5PjgKzN1iwJuV69yCCjmuuo4gTk",
+"stake_sol": 172105,
+"commission_pct": 4.0,
+"mev_commission_pct": 4.0,
+"staking_apy": 4.9,
+"mev_apy": 0.03,
+"total_apy": 4.93
+},
+{
+"identity": "3cZSHGfNdaULpFAvGbWbxpVwzXB4gHdk8NFucPNR5pgA",
+"stake_sol": 637845,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.92,
+"mev_apy": 0.02,
+"total_apy": 4.94
+},
+{
+"identity": "FCWkGAHDWK41ANjiaoPudkCZRkvTecaEkoZQugezUnpr",
+"stake_sol": 173466,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.79,
+"mev_apy": 0.11,
+"total_apy": 4.9
+},
+{
+"identity": "3DaPk6TdeGnEBwTR8fEyZSLkdayk6vZXrqGZhAgYK8BV",
+"stake_sol": 108190,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.91,
+"mev_apy": 0.03,
+"total_apy": 4.94
+},
+{
+"identity": "puffinQSvKFriPbyE5atyx1ptfnyytovbzxybr1jsyy",
+"stake_sol": 270624,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.82,
+"mev_apy": 0,
+"total_apy": 4.82
+},
+{
+"identity": "DNVZMSqeRH18Xa4MCTrb1MndNf3Npg4MEwqswo23eWkf",
+"stake_sol": 1943839,
+"commission_pct": 1.0,
+"mev_commission_pct": 100.0,
+"staking_apy": 5.02,
+"mev_apy": 0,
+"total_apy": 5.02
+},
+{
+"identity": "1ggyZGbYtEo1WrV1kmXfnvhPeSPxrYAXoDBeApnszLT",
+"stake_sol": 189097,
+"commission_pct": 5.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.8,
+"mev_apy": 0.03,
+"total_apy": 4.83
+},
+{
+"identity": "vtav4QSdUYDbCbFGczVv2YxxKsoJUiTwm5JoJUV5HRi",
+"stake_sol": 87169,
+"commission_pct": 0.0,
+"mev_commission_pct": 5.0,
+"staking_apy": 5.39,
+"mev_apy": 0.09,
+"total_apy": 5.48
+},
+{
+"identity": "MCFmmmXdzTKjBEoMggi8JGFJmd856uYSowuH2sCU5kx",
+"stake_sol": 175898,
+"commission_pct": 4.0,
+"mev_commission_pct": 5.0,
+"staking_apy": 4.87,
+"mev_apy": 0.11,
+"total_apy": 4.98
+},
+{
+"identity": "LandXx5ebB8Bo1hJXNoUJtju3SM25YJKHUoAmYQU6tJ",
+"stake_sol": 48892,
+"commission_pct": 0.0,
+"mev_commission_pct": 5.0,
+"staking_apy": 5.16,
+"mev_apy": 0.11,
+"total_apy": 5.27
+},
+{
+"identity": "rapXHroUoGG3KvZ3qwjvGMdA7siWXwXpiNC1bYarvSC",
+"stake_sol": 86728,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.9,
+"mev_apy": 0.15,
+"total_apy": 5.05
+},
+{
+"identity": "AWZhUiQjrjtxL8MEMWsCFbMausFQKkdTnDsFW2i411hN",
+"stake_sol": 88045,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.77,
+"mev_apy": 0.09,
+"total_apy": 4.86
+},
+{
+"identity": "7Nu9ckgtjobZ3MkbadGFKEvRymYuah9HmcxiUJKMM9NB",
+"stake_sol": 96897,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 5.26,
+"mev_apy": 0.09,
+"total_apy": 5.35
+},
+{
+"identity": "TopjgY7N1fJdnW89S9fX6t7LF61nspgXGL1NpgAKhDG",
+"stake_sol": 76936,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.28,
+"mev_apy": 0.08,
+"total_apy": 5.36
+},
+{
+"identity": "CtzN7ysR5rX69qd168Aosbuc83mPozhi81bEHbG7ecNP",
+"stake_sol": 115929,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.15,
+"mev_apy": 0.08,
+"total_apy": 4.23
+},
+{
+"identity": "icex1C6pnZxznQWiHZZANjGU8nZ8kNquFnjyY7XXrXE",
+"stake_sol": 255050,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.86,
+"mev_apy": 0.04,
+"total_apy": 4.9
+},
+{
+"identity": "7d7x84jiVtqpz9NK88ocLmu4L15uhdnzMEDmo8Py8oVi",
+"stake_sol": 87377,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.8,
+"mev_apy": 0.06,
+"total_apy": 4.86
+},
+{
+"identity": "chdvWr6T14nqGRFD37KY36dsvhkCtDaufW5rpu3AfHe",
+"stake_sol": 81175,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.7,
+"mev_apy": 0.08,
+"total_apy": 4.78
+},
+{
+"identity": "AwcMVMvmT1aCETVYV42WE1cSMCyNp4vZqVjLsvs6dM4o",
+"stake_sol": 200383,
+"commission_pct": 4.0,
+"mev_commission_pct": 4.0,
+"staking_apy": 4.66,
+"mev_apy": 0.06,
+"total_apy": 4.72
+},
+{
+"identity": "7y5VhV4fkz6r4zUmH2UiwPjLwXzPL1PcV28or5NWkWRL",
+"stake_sol": 1336835,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.07,
+"mev_apy": 0.03,
+"total_apy": 5.1
+},
+{
+"identity": "te1ee9rGf369wxYQkuxkvuvMuTJ9cksgZySmNUF8rNY",
+"stake_sol": 80543,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.4,
+"mev_apy": 0.1,
+"total_apy": 5.5
+},
+{
+"identity": "DCKyEmMENQMtLXgbmUoHRmgP9XdJ9HsR5WxrKnSDCzKA",
+"stake_sol": 81219,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.07,
+"mev_apy": 0.14,
+"total_apy": 5.21
+},
+{
+"identity": "EBk678aQvc3cUkfGyoehfw21JQfJXjmWuBeopYc89RSV",
+"stake_sol": 74350,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.56,
+"mev_apy": 0.07,
+"total_apy": 4.63
+},
+{
+"identity": "7HMHSdQkjDwz9Q5zAhEy83uzW3XHJchjdpMYapKXcKt5",
+"stake_sol": 61463,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.8,
+"mev_apy": 0.14,
+"total_apy": 4.94
+},
+{
+"identity": "b1ueZK9bWTywN2587zsScyLTaH18wfRfN5W15XnkiqF",
+"stake_sol": 83456,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.63,
+"mev_apy": 0.09,
+"total_apy": 4.72
+},
+{
+"identity": "YE11a5nVJtUNqsojkphYuWc7StqBzbCeFH6BjhAAUEV",
+"stake_sol": 96253,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.33,
+"mev_apy": 0.09,
+"total_apy": 4.42
+},
+{
+"identity": "AurseT3W3tk1dATBWAXtWR6oubBgECqintfcvP74teU3",
+"stake_sol": 363956,
+"commission_pct": 0.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 5.13,
+"mev_apy": 0.02,
+"total_apy": 5.15
+},
+{
+"identity": "pineXRUnbaLNFMxaM3zBmFfTiKgQMGqT9jYHXZWq2Fw",
+"stake_sol": 64234,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 5.3,
+"mev_apy": 0.09,
+"total_apy": 5.39
+},
+{
+"identity": "8yjHdsCgx3bp2zEwGiWSMgwpFaCSzfYAHT1vk7KJBqhN",
+"stake_sol": 193386,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.01,
+"mev_apy": 0.03,
+"total_apy": 5.04
+},
+{
+"identity": "3YX7PQuESmR2h95FDgjahEQjyCBhmY1Ts2MsrM1Kg9DS",
+"stake_sol": 80658,
+"commission_pct": 2.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 5.12,
+"mev_apy": 0.1,
+"total_apy": 5.22
+},
+{
+"identity": "tapeQbu7YwpMuJNA2oSKBJkfBdic5QJ9bCZt27Q4PVf",
+"stake_sol": 103936,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.03,
+"mev_apy": 0.13,
+"total_apy": 5.16
+},
+{
+"identity": "dmMwc4RazLHkvDZYrWAfbHQ6cViAvNa5szCJKaiun8S",
+"stake_sol": 96454,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.75,
+"mev_apy": 0.09,
+"total_apy": 4.84
+},
+{
+"identity": "GhckNNaomdMgvpjXwXoPeNEma7HdRzqFRqmyAXzfizyR",
+"stake_sol": 892854,
+"commission_pct": 3.0,
+"mev_commission_pct": 3.0,
+"staking_apy": 4.94,
+"mev_apy": 0.03,
+"total_apy": 4.97
+},
+{
+"identity": "dzBhD4wikyy7xqwiJvT49gdrKqWVjfs9M6cTssmRX8Y",
+"stake_sol": 23486,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 3.98,
+"mev_apy": 0,
+"total_apy": 3.98
+},
+{
+"identity": "PUmpKiNnSVAZ3w4KaFX6jKSjXUNHFShGkXbERo54xjb",
+"stake_sol": 1011029,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.09,
+"mev_apy": 0.17,
+"total_apy": 5.26
+},
+{
+"identity": "SFundNVpuWk89g211WKUZGkuu4BsKSp7PbnmRsPZLos",
+"stake_sol": 56131,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.8,
+"mev_apy": 0.07,
+"total_apy": 4.87
+},
+{
+"identity": "kyzzzgRymGpePUsLyr48kQHt53kh5CSfRH1qfvz1xgj",
+"stake_sol": 91132,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.89,
+"mev_apy": 0.15,
+"total_apy": 5.04
+},
+{
+"identity": "7GkMBmtrTZz8QbjSe1sXvAUtz7Pp42SQxfT5ymmJD4We",
+"stake_sol": 345209,
+"commission_pct": 4.0,
+"mev_commission_pct": 4.0,
+"staking_apy": 4.91,
+"mev_apy": 0.16,
+"total_apy": 5.07
+},
+{
+"identity": "FozQxWBfZFwrjbE8VWLxMv1dPw3bsKURTw5ufkZem189",
+"stake_sol": 350524,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.97,
+"mev_apy": 0.15,
+"total_apy": 5.12
+},
+{
+"identity": "vu1sGn2f1Xim6voHNLt4nLn38zNkYdLasU7hEr1TC2D",
+"stake_sol": 674774,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.11,
+"mev_apy": 0.13,
+"total_apy": 5.24
+},
+{
+"identity": "Df16xM2XWzTXEGYxFBXtwXRhCdE6hwBbxS162TyS4r65",
+"stake_sol": 1109786,
+"commission_pct": 5.0,
+"mev_commission_pct": 5.0,
+"staking_apy": 4.67,
+"mev_apy": 0.18,
+"total_apy": 4.85
+},
+{
+"identity": "5pZvwjSpGYCxpJeySwSbSAji7kZe4YntL7rQvXM3YcNT",
+"stake_sol": 207455,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.93,
+"mev_apy": 0.11,
+"total_apy": 5.04
+},
+{
+"identity": "4Kbcyn7JVPAWLRLPsNGTPmcNMvCkLTw51ZLRhqsUC6jP",
+"stake_sol": 175831,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.65,
+"mev_apy": 0.02,
+"total_apy": 4.67
+},
+{
+"identity": "DrifTrN923QaouP89UxkQzFGbumKPCnfkNYQRwmZxatz",
+"stake_sol": 1327006,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.08,
+"mev_apy": 0.02,
+"total_apy": 5.1
+},
+{
+"identity": "DP9iBgK9c7tJYb83KhxQMFNc1LXYu7nE7EhWpEzQnjmg",
+"stake_sol": 109373,
+"commission_pct": 5.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 5.06,
+"mev_apy": 0.12,
+"total_apy": 5.18
+},
+{
+"identity": "ExCHWgfeJyKRzpfryiQn4W6aYaWhbSAEnsoUnBGNqjWD",
+"stake_sol": 86875,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.46,
+"mev_apy": 0.09,
+"total_apy": 4.55
+},
+{
+"identity": "vnd1Ps8w3fsi54qUMJxBhUWARES34Qw7JQXDZxvbysd",
+"stake_sol": 99642,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.52,
+"mev_apy": 0.05,
+"total_apy": 4.57
+},
+{
+"identity": "jntr1vkzvSujfckGR6ANmFmirVoPBMNr5XJGKP5uDQA",
+"stake_sol": 81312,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.73,
+"mev_apy": 0.08,
+"total_apy": 4.81
+},
+{
+"identity": "5HYjArGt81naevDdwMaEx8yeGNw9jYBSDJa8YavT9Mp4",
+"stake_sol": 128190,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.99,
+"mev_apy": 0.27,
+"total_apy": 5.26
+},
+{
+"identity": "bay3wXfJsu9ds1zQBoQQ4DUwFGs3NP6q4gca9WM5G1z",
+"stake_sol": 97466,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.1,
+"mev_apy": 0.14,
+"total_apy": 5.24
+},
+{
+"identity": "BR1aTt4ZZUCwWJDkSYf1hqkYJjo7Mb7Ar8iVTkeSwUB8",
+"stake_sol": 76304,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.95,
+"mev_apy": 0.09,
+"total_apy": 5.04
+},
+{
+"identity": "mythxvB89eT3C1TKwwhsvdHfYq2aoCt2es8vLoDFYyk",
+"stake_sol": 66831,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.76,
+"mev_apy": 0.07,
+"total_apy": 4.83
+},
+{
+"identity": "E9hD3ikumJx1GVswDjnpCt6Uu4WG5mz1PDWCqdE5uhmo",
+"stake_sol": 110594,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.73,
+"mev_apy": 0.1,
+"total_apy": 4.83
+},
+{
+"identity": "1KXvrkPXwkGF6NK1zyzVuJqbXfpenPVPP6hoiK9bsK3",
+"stake_sol": 170934,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.85,
+"mev_apy": 0.16,
+"total_apy": 5.01
+},
+{
+"identity": "HrpWeJSYnQVtZe3BKxFCBrAEr8GRCmYUbQev4hoGDBs6",
+"stake_sol": 195732,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.89,
+"mev_apy": 0.02,
+"total_apy": 4.91
+},
+{
+"identity": "9xcXe4WRAfbVoVgQmFD5xgFHioL9dD7c74pQZ7PeczT",
+"stake_sol": 418080,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.24,
+"mev_apy": 0.02,
+"total_apy": 5.26
+},
+{
+"identity": "suoHAQF4NJQd97mpot3A9cLDnHQ52r3wJEtjCXTsu5U",
+"stake_sol": 32582,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.26,
+"mev_apy": 0.15,
+"total_apy": 5.41
+},
+{
+"identity": "dst2u7mXMyDvb14cSErRNA1mxH1d5VXbSXgZ3DKE9xH",
+"stake_sol": 80281,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.87,
+"mev_apy": 0.1,
+"total_apy": 4.97
+},
+{
+"identity": "87CcUxpyR72ZyfaZirj86mqkbk5uuU2EfnwTegVMLJL5",
+"stake_sol": 3783822,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.12,
+"mev_apy": 0.03,
+"total_apy": 5.15
+},
+{
+"identity": "Xoir1BnQX9TbEvon9HRbD8tkjcD9dorsxmNjZAV64Re",
+"stake_sol": 12445,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.65,
+"mev_apy": 0.01,
+"total_apy": 5.66
+},
+{
+"identity": "9hQqNe3DQTiwhspatewA8EXhz12e6sq5UJVJ2qNRwnTf",
+"stake_sol": 125268,
+"commission_pct": 7.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.81,
+"mev_apy": 0,
+"total_apy": 4.81
+},
+{
+"identity": "TREEir31FswHK7JZBS5oFQteS72dobi6inpmQha88dA",
+"stake_sol": 220147,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.97,
+"mev_apy": 0.02,
+"total_apy": 4.99
+},
+{
+"identity": "8hAYbagNt7CMBooFfqVJhBgLqLffpjXTWJMk8yybjJsN",
+"stake_sol": 176287,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.02,
+"mev_apy": 0.22,
+"total_apy": 5.24
+},
+{
+"identity": "4vcmYPfLztUckU3c3FvXDwSq8aDNDqwEpvEiqAv97LGJ",
+"stake_sol": 358537,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 5.09,
+"mev_apy": 0.17,
+"total_apy": 5.26
+},
+{
+"identity": "simpRo1FrQYGa1moicfgnPDp6KyE38d4gYrZzhjXYJb",
+"stake_sol": 190158,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.95,
+"mev_apy": 0.14,
+"total_apy": 5.09
+},
+{
+"identity": "By8MseMKtZQQaQjMHJiyetmc5AC8RZZv8C2ss33ktrHt",
+"stake_sol": 73829,
+"commission_pct": 4.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.1,
+"mev_apy": 0.14,
+"total_apy": 5.24
+},
+{
+"identity": "SWiz7QwnYPm61pWWUUkMhj4r5pZLP1SvYibdHcB2cov",
+"stake_sol": 84264,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.88,
+"mev_apy": 0.23,
+"total_apy": 5.11
+},
+{
+"identity": "BSGMRbK97DcgLe4u4kfNQnmTVZGVnwdtKQBJqWRBTZxU",
+"stake_sol": 86177,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.75,
+"mev_apy": 0.08,
+"total_apy": 4.83
+},
+{
+"identity": "CLsFr1KZVbAyz16iFpwg2e4hiekR1unpwyxfNdjBMaoE",
+"stake_sol": 123805,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.03,
+"mev_apy": 0.09,
+"total_apy": 5.12
+},
+{
+"identity": "capyS1jerxhFp1RehdWRG6kbWi8bnWF3fkEG2RGLsQf",
+"stake_sol": 196920,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.62,
+"mev_apy": 0.01,
+"total_apy": 4.63
+},
+{
+"identity": "odcvDWH5wHVKz9XtmGGxTj5ZsmawTjCCty3nyBKDGzS",
+"stake_sol": 83142,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.94,
+"mev_apy": 0.08,
+"total_apy": 5.02
+},
+{
+"identity": "ReFiqMfGnc7tW8WQtFFcJRPZSDAWDBnAsdoFYF2QnfR",
+"stake_sol": 159539,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 5.08,
+"mev_apy": 0.12,
+"total_apy": 5.2
+},
+{
+"identity": "6yFGGAgYpBxgYPuHW4rv7hJmhKrUiXKyHkpVGaYtKrwE",
+"stake_sol": 1248487,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.93,
+"mev_apy": 0.02,
+"total_apy": 4.95
+},
+{
+"identity": "BhNnboEZb3mKkVADMH11cYGWCqefAfmhzx5rU4eRTKGY",
+"stake_sol": 71281,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.88,
+"mev_apy": 0.08,
+"total_apy": 4.96
+},
+{
+"identity": "Gv9gguvrAkgQtB5g5a3Un7trcHCxLYsk8vSojLmQMsWV",
+"stake_sol": 504375,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.83,
+"mev_apy": 0.04,
+"total_apy": 4.87
+},
+{
+"identity": "D8xKNftHzFcCekENuTEcFC1eoL9y8wNHEg4Q5z57KK4e",
+"stake_sol": 80776,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.84,
+"mev_apy": 0.1,
+"total_apy": 4.94
+},
+{
+"identity": "2UBhtRuyr9nvWsUnrbWrvJiYWEU8TVBD4PLYQJKiRa9H",
+"stake_sol": 94585,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.9,
+"mev_apy": 0.19,
+"total_apy": 5.09
+},
+{
+"identity": "c3rtoMCHSbFrLRTAdw4iRowKSn4BrDtvSPbuyJwkHwx",
+"stake_sol": 156443,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.92,
+"mev_apy": 0.01,
+"total_apy": 4.93
+},
+{
+"identity": "3YVoK8UN62dyiPZnGBzBTkGdwsVmmK1MpRoLcxNRs9BE",
+"stake_sol": 317153,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.75,
+"mev_apy": 0.02,
+"total_apy": 4.77
+},
+{
+"identity": "RBFiUqjYuy4mupzZaU96ctXJBy23sRBRsL3KivDAsFM",
+"stake_sol": 309184,
+"commission_pct": 6.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.82,
+"mev_apy": 0.13,
+"total_apy": 4.95
+},
+{
+"identity": "3XcUM13nesV2d9vq9C4ih2hR5qnbykFBLjifPcQwdf9z",
+"stake_sol": 222869,
+"commission_pct": 5.0,
+"mev_commission_pct": 25.0,
+"staking_apy": 4.79,
+"mev_apy": 0.07,
+"total_apy": 4.86
+},
+{
+"identity": "1VzU1dXmHELomwMYLeVEebGKTRwgj6FimENMUdjEZSn",
+"stake_sol": 250376,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.77,
+"mev_apy": 0.02,
+"total_apy": 4.79
+},
+{
+"identity": "5essVpBYvocZkQnkrWsMDfRPwtp4BeihJRaweKLR4dRn",
+"stake_sol": 1038921,
+"commission_pct": 5.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.74,
+"mev_apy": 0.16,
+"total_apy": 4.9
+},
+{
+"identity": "7zAHbRxEQaNjKnQMjFm7j8LebHSGfzsQDdm2ZpUNPa7G",
+"stake_sol": 11904,
+"commission_pct": 5.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 3.98,
+"mev_apy": 0.01,
+"total_apy": 3.99
+},
+{
+"identity": "FGiEdzde7Fco2WLpNQMat299hUVoykJdaA5hxdmCzHiS",
+"stake_sol": 129465,
+"commission_pct": 5.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.67,
+"mev_apy": 0.16,
+"total_apy": 4.83
+},
+{
+"identity": "7XT2jS633NDq2WDX7bPi8cewhArJmramkPHRG4cYG5jU",
+"stake_sol": 850831,
+"commission_pct": 2.0,
+"mev_commission_pct": 2.0,
+"staking_apy": 5.04,
+"mev_apy": 0.03,
+"total_apy": 5.07
+},
+{
+"identity": "GHQsq6bAdgooi998uKhwdzFubsJ7R3SuhTE9gJ83gctU",
+"stake_sol": 169177,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 5.11,
+"mev_apy": 0.02,
+"total_apy": 5.13
+},
+{
+"identity": "8T8AJfUCXwPFwEMmjca8gCRSktPrqbUBVa6ggNyhLhFJ",
+"stake_sol": 435382,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.75,
+"mev_apy": 0.16,
+"total_apy": 4.91
+},
+{
+"identity": "NLMSHTjmSiRxGJPs3uaqtsFBC2dTGYwK41U18Nmw5kH",
+"stake_sol": 120142,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.81,
+"mev_apy": 0.14,
+"total_apy": 4.95
+},
+{
+"identity": "DnQBmTJyLbBMgJYQLJDqJz25AJModNkyexL5LdVRGnG4",
+"stake_sol": 193783,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.5,
+"mev_apy": 0.02,
+"total_apy": 4.52
+},
+{
+"identity": "nebu15XQKGpxzhhckADBX9PgvGN5qk9RRJCFLKc118w",
+"stake_sol": 96838,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.04,
+"mev_apy": 0.12,
+"total_apy": 5.16
+},
+{
+"identity": "GiYSnFRrXrmkJMC54A1j3K4xT6ZMfx1NSThEe5X2WpDe",
+"stake_sol": 160321,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.76,
+"mev_apy": 0.03,
+"total_apy": 4.79
+},
+{
+"identity": "KAW1LjxH73tRBd1XsaqsRsgeERFkg4WpdXUSqR4QjkW",
+"stake_sol": 63028,
+"commission_pct": 5.0,
+"mev_commission_pct": 5.0,
+"staking_apy": 4.5,
+"mev_apy": 0.07,
+"total_apy": 4.57
+},
+{
+"identity": "73hojLdq1vZDSxeVQEqVFJ4iwLngdvEJPEpEHkSdv6BZ",
+"stake_sol": 217128,
+"commission_pct": 5.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.83,
+"mev_apy": 0.02,
+"total_apy": 4.85
+},
+{
+"identity": "DP9SwUE9Wi4NijWxgKDmmVsqGtQ597AKKmDBwzpt8GgZ",
+"stake_sol": 269458,
+"commission_pct": 3.0,
+"mev_commission_pct": 3.0,
+"staking_apy": 4.86,
+"mev_apy": 0.07,
+"total_apy": 4.93
+},
+{
+"identity": "3tm92VTxwyZ5MDhGoYR4tVTkwWYkzfam6hwBjauUACCk",
+"stake_sol": 65072,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.85,
+"mev_apy": 0.1,
+"total_apy": 4.95
+},
+{
+"identity": "DHbQA53X3GeSjLHthnEvCe4iVRDSBhjdnnjzazRevrSR",
+"stake_sol": 300504,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.26,
+"mev_apy": 0.18,
+"total_apy": 5.44
+},
+{
+"identity": "5zm9g3zgAPWzX3wmUB2JtTkcwCqe74NWsTmt5wLFwCKK",
+"stake_sol": 282528,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.83,
+"mev_apy": 0.03,
+"total_apy": 4.86
+},
+{
+"identity": "KAoSp3EudGqUBXv46tQoDwbZxSm3iXa9wM2aF4ySbJJ",
+"stake_sol": 63716,
+"commission_pct": 5.0,
+"mev_commission_pct": 5.0,
+"staking_apy": 5.2,
+"mev_apy": 0.12,
+"total_apy": 5.32
+},
+{
+"identity": "G8kUFxhR7eSmSyAtVYEAyhvkBKdR49n7d8BKqpBo55kJ",
+"stake_sol": 138664,
+"commission_pct": 5.0,
+"mev_commission_pct": 5.0,
+"staking_apy": 4.67,
+"mev_apy": 0.05,
+"total_apy": 4.72
+},
+{
+"identity": "8iDeNH2Lu23N6gcUdCsyw5TzNctNj1sq9bY2wUo17Wmb",
+"stake_sol": 427816,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.88,
+"mev_apy": 0.02,
+"total_apy": 4.9
+},
+{
+"identity": "sTEVErNNwF2qPnV6DuNPkWpEyCt4UU6k2Y3Hyn7WUFu",
+"stake_sol": 77558,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.37,
+"mev_apy": 0.12,
+"total_apy": 4.49
+},
+{
+"identity": "11AMA4mnNbsrPQeuoNN7uiZVJZtqEzQHrTfa5vnbcjk",
+"stake_sol": 194431,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.86,
+"mev_apy": 0.12,
+"total_apy": 4.98
+},
+{
+"identity": "EUDis6LJeJzDHTEBgfHGQyjHp63XZkGkx4E69xunC2Ej",
+"stake_sol": 406314,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.79,
+"mev_apy": 0.02,
+"total_apy": 4.81
+},
+{
+"identity": "9gMjDS6WPahWXBboJVoZA5DUVU4qTUdQY6acHbpQ38t6",
+"stake_sol": 252318,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.69,
+"mev_apy": 0.02,
+"total_apy": 4.71
+},
+{
+"identity": "toshB4tPQTFfyd3VFz2tC3nmEFHVmiBMUpcxwWiexn2",
+"stake_sol": 78,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 2.45,
+"mev_apy": 0,
+"total_apy": 2.45
+},
+{
+"identity": "mD1afZhSisoXfJLT8nYwSFANqjr1KPoDUEpYTEfFX1e",
+"stake_sol": 236496,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.92,
+"mev_apy": 0.14,
+"total_apy": 5.06
+},
+{
+"identity": "BPKAfGkkzF5u1QRjjB1nWYYbPMUCMPJe1xZPmwEMNMCT",
+"stake_sol": 163656,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.69,
+"mev_apy": 0.11,
+"total_apy": 4.8
+},
+{
+"identity": "ABC1U4cf9DZMwqy8ktEr4WJj8VHmVBQibbC57gEJthwY",
+"stake_sol": 253417,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.82,
+"mev_apy": 0.02,
+"total_apy": 4.84
+},
+{
+"identity": "Cogent51kHgGLHr7zpkpRjGYFXM57LgjHjDdqXd4ypdA",
+"stake_sol": 448215,
+"commission_pct": 3.0,
+"mev_commission_pct": 3.0,
+"staking_apy": 4.89,
+"mev_apy": 0.02,
+"total_apy": 4.91
+},
+{
+"identity": "BTGPbq4KuFENn4CKuaKGqkaDd3TJD3TEgtMjSrsZnMLb",
+"stake_sol": 208289,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.88,
+"mev_apy": 0.09,
+"total_apy": 4.97
+},
+{
+"identity": "74MzXStH8pLPZjbNxZKdtDGJehur2JgjZNeTPqSn37nE",
+"stake_sol": 375626,
+"commission_pct": 5.0,
+"mev_commission_pct": 5.0,
+"staking_apy": 4.87,
+"mev_apy": 0.07,
+"total_apy": 4.94
+},
+{
+"identity": "GvfaiJUhNCRZGVGumsEF1eHDb8JpAeFAyHSrTifyhrbt",
+"stake_sol": 125907,
+"commission_pct": 5.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.82,
+"mev_apy": 0.07,
+"total_apy": 4.89
+},
+{
+"identity": "7VZM7YHcX73TpGoXDeBu61g4QKC86GwAEnew8dA7Y2xn",
+"stake_sol": 242836,
+"commission_pct": 5.0,
+"mev_commission_pct": 5.0,
+"staking_apy": 4.77,
+"mev_apy": 0.22,
+"total_apy": 4.99
+},
+{
+"identity": "DupN8puwoPdFo9EYm8AXemEn9cMsore1QmZzfPaxyUG4",
+"stake_sol": 61908,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.5,
+"mev_apy": 0.08,
+"total_apy": 4.58
+},
+{
+"identity": "HSDTBsK77Ad1kPYAVbo6thcZqre5RzqoCFwQY7yEzDwF",
+"stake_sol": 1738933,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.85,
+"mev_apy": 0.15,
+"total_apy": 5
+},
+{
+"identity": "8vk6QpG93JSaQCSgnycBsv5qmfQBk4qC9FjNA35E5JhU",
+"stake_sol": 69150,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.67,
+"mev_apy": 0.01,
+"total_apy": 4.68
+},
+{
+"identity": "Stakex4B2tpDHPWGvV1dninfiaYCGdakgTknpzPitLh",
+"stake_sol": 194990,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.92,
+"mev_apy": 0.03,
+"total_apy": 4.95
+},
+{
+"identity": "23SUe5fzmLws1M58AnGnvnUBRUKJmzCpnFQwv4M4b9Er",
+"stake_sol": 270681,
+"commission_pct": 5.0,
+"mev_commission_pct": 5.0,
+"staking_apy": 5.08,
+"mev_apy": 0.15,
+"total_apy": 5.23
+},
+{
+"identity": "8o8wWCYNwPRSCAasp8rYvWuo3Ku1R1i6SEo9j9B6fe5i",
+"stake_sol": 680392,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.67,
+"mev_apy": 0.17,
+"total_apy": 4.84
+},
+{
+"identity": "fdzip81euDS8jEZHx5H1mn27zGVMLzkgpQuzYRBfBYG",
+"stake_sol": 195285,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.72,
+"mev_apy": 0.02,
+"total_apy": 4.74
+},
+{
+"identity": "AX1PTWsdzFiPcJoXGs4G2bvbWBidKqv5xzGvCPV9xjg9",
+"stake_sol": 778925,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.12,
+"mev_apy": 0.19,
+"total_apy": 5.31
+},
+{
+"identity": "GBQ2GvTzmjXMu97dr7WUnLKYTNim1aoZsYS53KYXAAAA",
+"stake_sol": 3299958,
+"commission_pct": 5.0,
+"mev_commission_pct": 5.0,
+"staking_apy": 4.92,
+"mev_apy": 0.2,
+"total_apy": 5.12
+},
+{
+"identity": "9ueKvL3WiLM4mNUZrfWqPTYY2Np5YwzFTYvAiPibx1Zq",
+"stake_sol": 84061,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.1,
+"mev_apy": 0.15,
+"total_apy": 5.25
+},
+{
+"identity": "DidkDYa64DEMx97P4iahDwsWtgUTnLiEhHSMUbQGihi5",
+"stake_sol": 466572,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.94,
+"mev_apy": 0.2,
+"total_apy": 5.14
+},
+{
+"identity": "Va1idLRtYEtVFJFsvz8vtt1uCJgea4Q1zi2Rh3eraJh",
+"stake_sol": 610484,
+"commission_pct": 5.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.77,
+"mev_apy": 0.14,
+"total_apy": 4.91
+},
+{
+"identity": "MFLKSo4XDfrBf4FByx76zYM2dXSWcigag7ec2bCHTR4",
+"stake_sol": 72574,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.18,
+"mev_apy": 0.01,
+"total_apy": 4.19
+},
+{
+"identity": "mint13XHZSSxtgHuTSM9qPDEJSbWktpmpM4CZxeLB8f",
+"stake_sol": 334931,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.93,
+"mev_apy": 0.03,
+"total_apy": 4.96
+},
+{
+"identity": "7CR6whiYULVf1Knj4J5PxUS37opdk8UAx2WnDzBQKiVe",
+"stake_sol": 81754,
+"commission_pct": 3.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.81,
+"mev_apy": 0.09,
+"total_apy": 4.9
+},
+{
+"identity": "8uPW9msN75rfaKiwy8y8NxEX5zSk2WejtVv5YhZr3jCo",
+"stake_sol": 122335,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.78,
+"mev_apy": 0.12,
+"total_apy": 4.9
+},
+{
+"identity": "9D3o3EYeknhTrRvXS1PnD2euGXnMFa3HwpYBq5gPZJDA",
+"stake_sol": 37339,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.2,
+"mev_apy": 0,
+"total_apy": 5.2
+},
+{
+"identity": "1Link6hB1NpkCwJt3ZtpQKZszKauhEcKgiWjaU8PRDG",
+"stake_sol": 62086,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.55,
+"mev_apy": 0.1,
+"total_apy": 4.65
+},
+{
+"identity": "H5MN3k7xbkzBmN5JikaRqpDRq92Cp9zLbbH2hqvWwhSq",
+"stake_sol": 896,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 1.97,
+"mev_apy": 0,
+"total_apy": 1.97
+},
+{
+"identity": "AmjX7CerZbHrU814UeBp2gJC7gANNG3KrP4c3RyD7TSD",
+"stake_sol": 86087,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.7,
+"mev_apy": 0.1,
+"total_apy": 4.8
+},
+{
+"identity": "5XKJwdKB2Hs7pkEXzifAysjSk6q7Rt6k5KfHwmAMPtoQ",
+"stake_sol": 174093,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.85,
+"mev_apy": 0.22,
+"total_apy": 5.07
+},
+{
+"identity": "2Mob8FJkb8chZY5pTBMpKfLwgZAQHE5i9jAC5zbASitD",
+"stake_sol": 345048,
+"commission_pct": 5.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.73,
+"mev_apy": 0.13,
+"total_apy": 4.86
+},
+{
+"identity": "87sUDhZS1vjSaU4HGDG1UJF3KMqHf6fRgSmYxKdjrRKd",
+"stake_sol": 250399,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 5.03,
+"mev_apy": 0.02,
+"total_apy": 5.05
+},
+{
+"identity": "N43JWBg42ZoUFMkHsRUVbP7wGVdxaHKanqaF9BBNiFC",
+"stake_sol": 76313,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.09,
+"mev_apy": 0.13,
+"total_apy": 5.22
+},
+{
+"identity": "2ZcfnRpKTT4EyBMtST4J8pCxVTHd7mwKqxv4dmoCGrVV",
+"stake_sol": 250205,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.76,
+"mev_apy": 0.01,
+"total_apy": 4.77
+},
+{
+"identity": "8W8v28d1fBZE1fkaaHbowJM4hGZGnVHWNK1NyhUsob6Z",
+"stake_sol": 206423,
+"commission_pct": 5.0,
+"mev_commission_pct": 5.0,
+"staking_apy": 4.77,
+"mev_apy": 0.15,
+"total_apy": 4.92
+},
+{
+"identity": "LeDbQ99QT342j9S5YdyXLrsq2Gu3T3dMGajExdAuE3V",
+"stake_sol": 662357,
+"commission_pct": 7.0,
+"mev_commission_pct": 7.0,
+"staking_apy": 4.75,
+"mev_apy": 0.2,
+"total_apy": 4.95
+},
+{
+"identity": "DDnAqxJVFo2GVTujibHt5cjevHMSE9bo8HJaydHoshdp",
+"stake_sol": 131282,
+"commission_pct": 2.0,
+"mev_commission_pct": 2.0,
+"staking_apy": 4.73,
+"mev_apy": 0.01,
+"total_apy": 4.74
+},
+{
+"identity": "soLStAcK2tMK5suqDUabbHTHrUCK1U7Ngm2Mzh7NV6T",
+"stake_sol": 376204,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.11,
+"mev_apy": 0,
+"total_apy": 5.11
+},
+{
+"identity": "SA1LFXr4os2P4VKGUyRv84uFfuUYgcQkFh2uA4SmRcr",
+"stake_sol": 63595,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 5.25,
+"mev_apy": 0.01,
+"total_apy": 5.26
+},
+{
+"identity": "6bBw4LYVzXQoNs1TH4yVavtpCu5cdwYGvmuXVcZmNeKy",
+"stake_sol": 15514,
+"commission_pct": 0.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 5.08,
+"mev_apy": 0.01,
+"total_apy": 5.09
+},
+{
+"identity": "STbRrRdXD7yLQpko8SgGy9RY9n8i8AkhVn7dmHgDRnT",
+"stake_sol": 127499,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 5.05,
+"mev_apy": 0.01,
+"total_apy": 5.06
+},
+{
+"identity": "GWJyUxzcVwRRtpLuLiu1mpiUQsZ4onYFAYfCjQnuLmz5",
+"stake_sol": 401232,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.57,
+"mev_apy": 0.02,
+"total_apy": 4.59
+},
+{
+"identity": "2N7v8pDKDYhtBUJBQUgxvysUjgM9s4ULPCmeEiPWTf6Z",
+"stake_sol": 442112,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.35,
+"mev_apy": 0.02,
+"total_apy": 4.37
+},
+{
+"identity": "SSmBEooM7RkmyuXxuKgAhTvhQZ36Z3G2WsmLGJKoQLY",
+"stake_sol": 46230,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 5.58,
+"mev_apy": 0.17,
+"total_apy": 5.75
+},
+{
+"identity": "vau1tt35joNg4WcuxxUfnojMg35kBmaLdiq5fcbfCZK",
+"stake_sol": 70090,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.93,
+"mev_apy": 0.02,
+"total_apy": 4.95
+},
+{
+"identity": "Certusm1sa411sMpV9FPqU5dXAYhmmhygvxJ23S6hJ24",
+"stake_sol": 375097,
+"commission_pct": 5.0,
+"mev_commission_pct": 30.0,
+"staking_apy": 4.81,
+"mev_apy": 0.02,
+"total_apy": 4.83
+},
+{
+"identity": "bxrAptB5ZpZBhoLedJpoGWY5hBjjt3zvVBr2323Rrq6",
+"stake_sol": 133041,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.05,
+"staking_apy": 4.75,
+"mev_apy": 0.02,
+"total_apy": 4.77
+},
+{
+"identity": "AMukCLCr52XxsEjXoDxKKxjNg4FpnsReXNaQx8aR6DJF",
+"stake_sol": 1093534,
+"commission_pct": 1.0,
+"mev_commission_pct": 1.0,
+"staking_apy": 5.02,
+"mev_apy": 0.02,
+"total_apy": 5.04
+},
+{
+"identity": "DiFeTctQSaNczJNmZ5121kYqLaBe9wDpM9sjCzTELJLE",
+"stake_sol": 47202,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.69,
+"mev_apy": 0,
+"total_apy": 4.69
+},
+{
+"identity": "RNXnAJV1DeBt6Lytjz4wYzvS3d6bhsfidS5Np4ovwZz",
+"stake_sol": 630429,
+"commission_pct": 5.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.88,
+"mev_apy": 0.02,
+"total_apy": 4.9
+},
+{
+"identity": "D3htsc6iRQJLqCNWcC2xcZgUuvcd1JT8zoYNqraNcTQz",
+"stake_sol": 88417,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.55,
+"mev_apy": 0.12,
+"total_apy": 4.67
+},
+{
+"identity": "vxida39xd7rX96zC4deP9gBteuRXhp9BbioHCrqC8gp",
+"stake_sol": 91598,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.94,
+"mev_apy": 0.18,
+"total_apy": 5.12
+},
+{
+"identity": "EdfKqTQBwHH4fnLQx2ewkkH2mGJR8tiYbjBd2GufKeWg",
+"stake_sol": 765,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 2.53,
+"mev_apy": 0.13,
+"total_apy": 2.66
+},
+{
+"identity": "ANC1u9sY36q3mi2MyVhtz71un8yLgTsFBUuyLcSPzKsk",
+"stake_sol": 1071689,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5,
+"mev_apy": 0.15,
+"total_apy": 5.15
+},
+{
+"identity": "FoXyHJXdQGK2eHoTjSAzHq4hzxWdJvpGgyzrtPS9eAk",
+"stake_sol": 76161,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.81,
+"mev_apy": 0.01,
+"total_apy": 4.82
+},
+{
+"identity": "4VRs6A9zBRXz6MLcmQGsBiSoWE2JjHrmw7LintC3T4Nv",
+"stake_sol": 458262,
+"commission_pct": 5.0,
+"mev_commission_pct": 5.0,
+"staking_apy": 4.8,
+"mev_apy": 0.08,
+"total_apy": 4.88
+},
+{
+"identity": "LA1NEzryoih6CQW3gwQqJQffK2mKgnXcjSQZSRpM3wc",
+"stake_sol": 401817,
+"commission_pct": 5.0,
+"mev_commission_pct": 5.0,
+"staking_apy": 4.83,
+"mev_apy": 0.14,
+"total_apy": 4.97
+},
+{
+"identity": "FWD1aVC1U1zVYpLde4buhGkcNzFTVZPikPFYizMc4RGh",
+"stake_sol": 10148,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 6.42,
+"mev_apy": 0.18,
+"total_apy": 6.6
+},
+{
+"identity": "4MKi9PLRv4x6Ey2Sc7KmuPGNhGmLW4NCcDVZd1PBdNSR",
+"stake_sol": 61491,
+"commission_pct": 7.0,
+"mev_commission_pct": 7.0,
+"staking_apy": 4.16,
+"mev_apy": 0.12,
+"total_apy": 4.28
+},
+{
+"identity": "BJvrWSfonXnS2Km8iA9KLY6D6vS3GcsaUwUNPFBumTca",
+"stake_sol": 79847,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.58,
+"mev_apy": 0.08,
+"total_apy": 4.66
+},
+{
+"identity": "mrgn2vUPsPynMcNh7cTbfrX8VAdgxEYwS7ZDHNYA9Ry",
+"stake_sol": 95474,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.26,
+"mev_apy": 0.02,
+"total_apy": 5.28
+},
+{
+"identity": "ACvL73V4GNnxPVfZ7K89jCrYurLyzpEuE9qirjvh2Xmi",
+"stake_sol": 1331572,
+"commission_pct": 7.0,
+"mev_commission_pct": 7.0,
+"staking_apy": 4.7,
+"mev_apy": 0.08,
+"total_apy": 4.78
+},
+{
+"identity": "forb5u56XgvzxiKfRt4FVNFQKJrd2LWAfNCsCqL6P7q",
+"stake_sol": 85624,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.58,
+"mev_apy": 0.03,
+"total_apy": 4.61
+},
+{
+"identity": "3x9nibnhgBHWKMRiGnsXJELRBjviQpKyigfrXtKW27KJ",
+"stake_sol": 84235,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 5.11,
+"mev_apy": 0.03,
+"total_apy": 5.14
+},
+{
+"identity": "3psxMyr7rQzywVp1MXKd1XFmFz33NjydzCoJx9t2sMQW",
+"stake_sol": 2631222,
+"commission_pct": 5.0,
+"mev_commission_pct": 30.0,
+"staking_apy": 4.87,
+"mev_apy": 0.02,
+"total_apy": 4.89
+},
+{
+"identity": "vahMVcSS3v6uwyFormV7FDAUbQSHwmy6vUedp1P7L42",
+"stake_sol": 107545,
+"commission_pct": 5.0,
+"mev_commission_pct": 5.0,
+"staking_apy": 5.2,
+"mev_apy": 0.02,
+"total_apy": 5.22
+},
+{
+"identity": "sTEAKPk59EtPPbixCweyv6oRLNCDEE8pnnef6gUfbiW",
+"stake_sol": 198480,
+"commission_pct": 5.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 5.01,
+"mev_apy": 0.02,
+"total_apy": 5.03
+},
+{
+"identity": "71F3mXrwguQ7euZkJAuSZ8o8N4EDAVnTsjMpffXEhaPy",
+"stake_sol": 41454,
+"commission_pct": 3.0,
+"mev_commission_pct": 5.0,
+"staking_apy": 5.2,
+"mev_apy": 0.13,
+"total_apy": 5.33
+},
+{
+"identity": "LwXL9d7Ug3fYPABPLGqw2irN2HJtKVXuVz4zi7DXxTs",
+"stake_sol": 865839,
+"commission_pct": 5.0,
+"mev_commission_pct": 100.0,
+"staking_apy": 4.93,
+"mev_apy": 0,
+"total_apy": 4.93
+},
+{
+"identity": "Pid2fD3fJB1Dns54pHYzttSZAmfBG9xKFh28b3jkVUo",
+"stake_sol": 202238,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.58,
+"mev_apy": 0.01,
+"total_apy": 4.59
+},
+{
+"identity": "E3mDbFMr8yZcCAZx5wPUFCRmLX31u8Nnj4jPoPc54h3F",
+"stake_sol": 1595044,
+"commission_pct": 5.0,
+"mev_commission_pct": 5.0,
+"staking_apy": 4.95,
+"mev_apy": 0.04,
+"total_apy": 4.99
+},
+{
+"identity": "89wdkznqDwA8AK624HYNMe1rKigAAgDjVma9aKHf4Lcz",
+"stake_sol": 871223,
+"commission_pct": 2.0,
+"mev_commission_pct": 2.0,
+"staking_apy": 5.13,
+"mev_apy": 0.19,
+"total_apy": 5.32
+},
+{
+"identity": "9iFPQbP1jGkj67sXg6YLLGRUBVEDMcapdS6jmCZSnz8R",
+"stake_sol": 420608,
+"commission_pct": 5.0,
+"mev_commission_pct": 5.0,
+"staking_apy": 4.88,
+"mev_apy": 0.02,
+"total_apy": 4.9
+},
+{
+"identity": "2Gfd4mkMqDVNFXxT6xvCSYUVdFPbuJLT6bhVsezdaRwe",
+"stake_sol": 124154,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.85,
+"mev_apy": 0.02,
+"total_apy": 4.87
+},
+{
+"identity": "8nbE53mcKhy74HLiGZ1q5HRocwiCvgh49csSaHSdtukr",
+"stake_sol": 103900,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.33,
+"mev_apy": 0.02,
+"total_apy": 5.35
+},
+{
+"identity": "AG1PsJMQcutNUX64RD3bAhW7NpxWeFkqkgGizBznYFKW",
+"stake_sol": 85155,
+"commission_pct": 4.0,
+"mev_commission_pct": 4.0,
+"staking_apy": 4.88,
+"mev_apy": 0.02,
+"total_apy": 4.9
+},
+{
+"identity": "DcTPJqPNrTLv3te1c9ctA9H194x6DsaPA4ChuSEv7KPZ",
+"stake_sol": 1248926,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.03,
+"mev_apy": 0.03,
+"total_apy": 5.06
+},
+{
+"identity": "EpPqhLVA8qqL6tJum1Vd4PVqfik7v3kHwPb51Ae9iLEV",
+"stake_sol": 308591,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 1.53,
+"mev_apy": 0,
+"total_apy": 1.53
+},
+{
+"identity": "5fSQdv4zsAJNx6RKpGho6sL6rY6a8nziaqcmwaRJB9NE",
+"stake_sol": 72600,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.85,
+"mev_apy": 0.1,
+"total_apy": 4.95
+},
+{
+"identity": "7qGNnXKW1e3DsqEaSxwxMdBTFsrK73XtWTmkGitRyMQc",
+"stake_sol": 2400958,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.15,
+"mev_apy": 0.17,
+"total_apy": 5.32
+},
+{
+"identity": "FyLVPAKkgdAy8Gn9jnFYN5yjC1ubQWRkw2EHt2UnC8uA",
+"stake_sol": 66075,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.1,
+"mev_apy": 0.09,
+"total_apy": 5.19
+},
+{
+"identity": "3Pfubj3ytkRxFAGwFb5vtacuZJUxko5Du39xie9MBXuC",
+"stake_sol": 79215,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.67,
+"mev_apy": 0.09,
+"total_apy": 4.76
+},
+{
+"identity": "DRpbCBMxVnDK7maPM5tGv6MvB3v1sRMC86PZ8okm21hy",
+"stake_sol": 11112926,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.09,
+"mev_apy": 0.24,
+"total_apy": 5.33
+},
+{
+"identity": "HnwMGBAw5PxaX56eSYc969MorEy2NzEMPLkmBkdnJmeq",
+"stake_sol": 158347,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.11,
+"mev_apy": 0,
+"total_apy": 5.11
+},
+{
+"identity": "5XEhpN9o2nGHx8zUmp5XoAmiyKAErhqK8sYerhidsnTZ",
+"stake_sol": 1401888,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.09,
+"mev_apy": 0.23,
+"total_apy": 5.32
+},
+{
+"identity": "6nDYXxGje2Qshswje25BQV95m5bC3qyxPBxfadEcYHmn",
+"stake_sol": 83982,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.7,
+"mev_apy": 0.01,
+"total_apy": 4.71
+},
+{
+"identity": "32ke3uf1qL3xLqbwzU76T2sbG2XaJrGuSCNdUnien3zm",
+"stake_sol": 6326,
+"commission_pct": 7.0,
+"mev_commission_pct": 7.0,
+"staking_apy": 4.54,
+"mev_apy": 0.03,
+"total_apy": 4.57
+},
+{
+"identity": "Awes4Tr6TX8JDzEhCZY2QVNimT6iD1zWHzf1vNyGvpLM",
+"stake_sol": 6950743,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.04,
+"mev_apy": 0.03,
+"total_apy": 5.07
+},
+{
+"identity": "Bi9vzmxLRWRNMsVh4ECBnitNZapUmQu3W8FZdJtfSZ8f",
+"stake_sol": 355479,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.98,
+"mev_apy": 0.02,
+"total_apy": 5
+},
+{
+"identity": "6aZKWEQ4SQtTAHqk9Sms8qUC2XV8QYhgstjxhteX6Ygc",
+"stake_sol": 165556,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.64,
+"mev_apy": 0.02,
+"total_apy": 4.66
+},
+{
+"identity": "9fa5wcqnAQqHyn58U1vHHLuZW5GXLcoho7hKT17jGJfZ",
+"stake_sol": 12029,
+"commission_pct": 6.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 3.91,
+"mev_apy": 0,
+"total_apy": 3.91
+},
+{
+"identity": "Ey3DkEVbfBxfWmkTsG7Hqj7jshYf5Zx9H8462Zjjkykf",
+"stake_sol": 141175,
+"commission_pct": 4.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 5.02,
+"mev_apy": 0.16,
+"total_apy": 5.18
+},
+{
+"identity": "BVSKp2GfzkNaBGtpspsfxr4eYYSGCtSC8j9x1NsX16qG",
+"stake_sol": 38791,
+"commission_pct": 4.0,
+"mev_commission_pct": 4.0,
+"staking_apy": 4.57,
+"mev_apy": 0.07,
+"total_apy": 4.64
+},
+{
+"identity": "mLoWNNbbErLUcx9QFxZBWCBAPJM57d8F3NxwjB8NRfW",
+"stake_sol": 67608,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.98,
+"mev_apy": 0.02,
+"total_apy": 5
+},
+{
+"identity": "SLAY6uN1zZpXBTfbuDDCesNmM5D288xrz8uYvfS3n41",
+"stake_sol": 126126,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.43,
+"mev_apy": 0.07,
+"total_apy": 4.5
+},
+{
+"identity": "CRNyGD7xNPThLjNviGdxoAiHpQXZKx3UeyCfrxnmTi8r",
+"stake_sol": 12362,
+"commission_pct": 2.0,
+"mev_commission_pct": 2.0,
+"staking_apy": 4.83,
+"mev_apy": 0.03,
+"total_apy": 4.86
+},
+{
+"identity": "3BeharBd3j4sKQp7Qze27JLQLd9AEEwGTX9TC7dXYSNw",
+"stake_sol": 109623,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.55,
+"mev_apy": 0.1,
+"total_apy": 4.65
+},
+{
+"identity": "8BwBBt23a6v8HgNsFybpLFiBKLV8vWko2Vft3D2DxGvR",
+"stake_sol": 247787,
+"commission_pct": 3.0,
+"mev_commission_pct": 7.0,
+"staking_apy": 4.91,
+"mev_apy": 0.02,
+"total_apy": 4.93
+},
+{
+"identity": "74Xkp2iLXm315h69sFRiCFjmKnaWkMV8W2LgJwPRSgN5",
+"stake_sol": 163196,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.71,
+"mev_apy": 0.1,
+"total_apy": 4.81
+},
+{
+"identity": "CQdLgwkmmHF8DE6t4sguXMTXWDxq3oLh3xfekDTmow12",
+"stake_sol": 2604770,
+"commission_pct": 0.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 5.08,
+"mev_apy": 0.04,
+"total_apy": 5.12
+},
+{
+"identity": "Hu7pi2Xg5Kav8vSAUUr5CCZaEmMCzT6FgCTpueu3oBtW",
+"stake_sol": 86454,
+"commission_pct": 5.0,
+"mev_commission_pct": 5.0,
+"staking_apy": 4.8,
+"mev_apy": 0.02,
+"total_apy": 4.82
+},
+{
+"identity": "Tri1F8B6YtjkBztGCwBNSLEZib1EAqMUEUM7dTT7ZG3",
+"stake_sol": 262595,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.1,
+"mev_apy": 0.1,
+"total_apy": 5.2
+},
+{
+"identity": "CjmXSapt1ouz3CZzgkRJckBEwMSo5fVdVrizLeRscwYD",
+"stake_sol": 45790,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.96,
+"mev_apy": 0.11,
+"total_apy": 5.07
+},
+{
+"identity": "c1oako4gCfNHKiFuczENrWafJ6GbKFYSswjZDFdCPQE",
+"stake_sol": 82015,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.82,
+"mev_apy": 0.02,
+"total_apy": 4.84
+},
+{
+"identity": "5t4shVsKnUqgjmhK3fFNsvyju2E6Rd7cc4S5pmqqEVEW",
+"stake_sol": 73932,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.7,
+"mev_apy": 0.05,
+"total_apy": 4.75
+},
+{
+"identity": "9eGrDohdNTAo61DRHyfMuqKWXqYnA3i254Wiszxe8FoY",
+"stake_sol": 5518689,
+"commission_pct": 5.0,
+"mev_commission_pct": 25.0,
+"staking_apy": 4.86,
+"mev_apy": 0.03,
+"total_apy": 4.89
+},
+{
+"identity": "6xWLi1TDSh65fWsSqE1zdvANTSuVDRMx4ghsGJwgunS8",
+"stake_sol": 1513474,
+"commission_pct": 5.0,
+"mev_commission_pct": 100.0,
+"staking_apy": 4.89,
+"mev_apy": 0,
+"total_apy": 4.89
+},
+{
+"identity": "Fc6NNdS2j3EmrWbU6Uqt6wsKB5ef72NjaWfNxKYbULGD",
+"stake_sol": 4695702,
+"commission_pct": 5.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.87,
+"mev_apy": 0.16,
+"total_apy": 5.03
+},
+{
+"identity": "2icWF7TvxyycF7d1NHpMZYuJJqiRy2h7wmjFSbqUij1B",
+"stake_sol": 58833,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.92,
+"mev_apy": 0.02,
+"total_apy": 4.94
+},
+{
+"identity": "2Le6TjeEescF87qDA8Ftdz6U8Kq6SNVwoLJLhzBCHUr5",
+"stake_sol": 20651,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.91,
+"mev_apy": 0.03,
+"total_apy": 4.94
+},
+{
+"identity": "A9mvukTd77EbRoBX4ydSCFQHdu5bsRFkNXTTRstA8FAC",
+"stake_sol": 1441817,
+"commission_pct": 5.0,
+"mev_commission_pct": 5.0,
+"staking_apy": 4.86,
+"mev_apy": 0.02,
+"total_apy": 4.88
+},
+{
+"identity": "4JahMMrVRS1gimWoXpD5H6KwKc2MrsoTDFMaStMttL1E",
+"stake_sol": 91057,
+"commission_pct": 4.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.82,
+"mev_apy": 0.19,
+"total_apy": 5.01
+},
+{
+"identity": "4CnqctKKrnn28Cq3nhakZHQvS4Lj1rPGtJrTPN4DbPTj",
+"stake_sol": 53118,
+"commission_pct": 6.0,
+"mev_commission_pct": 6.0,
+"staking_apy": 5.03,
+"mev_apy": 0.11,
+"total_apy": 5.14
+},
+{
+"identity": "rsbp8zMHbGCpLoRktmsjspYv77VcjxAzH1KxPCD9BiU",
+"stake_sol": 290244,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.89,
+"mev_apy": 0,
+"total_apy": 4.89
+},
+{
+"identity": "D2RV1q6FgePVVjrMa7AMzVbvvAeg5oS7TAV7qdNKSDsX",
+"stake_sol": 308619,
+"commission_pct": 5.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.73,
+"mev_apy": 0.08,
+"total_apy": 4.81
+},
+{
+"identity": "AbRexuio5vSaVJTz9uNAvDwnCBwMy1LeEpizCyHKTxYV",
+"stake_sol": 29824,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.97,
+"mev_apy": 0.02,
+"total_apy": 4.99
+},
+{
+"identity": "Ex1AxFCipXGfSxgvXPPT3nPQUARddCduHwKR6jHiXAaT",
+"stake_sol": 9271,
+"commission_pct": 2.0,
+"mev_commission_pct": 2.0,
+"staking_apy": 4.6,
+"mev_apy": 0.02,
+"total_apy": 4.62
+},
+{
+"identity": "5RvfTSowms7BTYaBj8SxVjj7ELAAKdQadKsuNpmBAwCs",
+"stake_sol": 812054,
+"commission_pct": 3.0,
+"mev_commission_pct": 3.0,
+"staking_apy": 5.03,
+"mev_apy": 0.02,
+"total_apy": 5.05
+},
+{
+"identity": "9WzPWqKSqbE5PT9hMsmCDFjzpurAXEYCE9qrpVWp28KR",
+"stake_sol": 355526,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.97,
+"mev_apy": 0.13,
+"total_apy": 5.1
+},
+{
+"identity": "5marvipGzf98hxnoJFXsZbGHSXcEQ3yRGJ4ps7D3V4ou",
+"stake_sol": 30807,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 6.43,
+"mev_apy": 0.19,
+"total_apy": 6.62
+},
+{
+"identity": "7PdKhpKz7T39vZHFL1UfcYNDsLvay6hp4KPQq1aUckFf",
+"stake_sol": 775731,
+"commission_pct": 5.0,
+"mev_commission_pct": 100.0,
+"staking_apy": 4.96,
+"mev_apy": 0,
+"total_apy": 4.96
+},
+{
+"identity": "9UM8wQ8F5oMiRcP5YdqD6Lr4krpBWCD8LtgQYoisJd9i",
+"stake_sol": 2994992,
+"commission_pct": 2.0,
+"mev_commission_pct": 2.0,
+"staking_apy": 5.03,
+"mev_apy": 0.03,
+"total_apy": 5.06
+},
+{
+"identity": "5MAGJ3zShtXMMVXjZRoFqtFF7XhP8iLSyZrxdL7KpjcB",
+"stake_sol": 77878,
+"commission_pct": 3.0,
+"mev_commission_pct": 3.0,
+"staking_apy": 4.92,
+"mev_apy": 0.02,
+"total_apy": 4.94
+},
+{
+"identity": "DSRVdh9PQaqAcFtMCbJhyD4yMD5H2EeHNzdbqWctRY4E",
+"stake_sol": 756,
+"commission_pct": 3.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 2.44,
+"mev_apy": 0.13,
+"total_apy": 2.57
+},
+{
+"identity": "5429ouKuzSkH8TV5GULMLtqkEGnJ7H6RsfhDLyscqXoB",
+"stake_sol": 9789,
+"commission_pct": 3.0,
+"mev_commission_pct": 3.0,
+"staking_apy": 4.44,
+"mev_apy": 0.01,
+"total_apy": 4.45
+},
+{
+"identity": "AgasPtDaFpC1b9Zuj2xG5CzppnnySEE6F59Yk9KszXzZ",
+"stake_sol": 17203129,
+"commission_pct": 7.0,
+"mev_commission_pct": 7.0,
+"staking_apy": 4.69,
+"mev_apy": 0.04,
+"total_apy": 4.73
+},
+{
+"identity": "SyndicAgdEphcy5xhAKZAomTYhcF8xhC7za2UD9xeug",
+"stake_sol": 30150,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.18,
+"mev_apy": 0,
+"total_apy": 5.18
+},
+{
+"identity": "DF1owXYZ1fk5vWyHJ8s1cJeAozgkqsi1JUVqvktqrpwd",
+"stake_sol": 392995,
+"commission_pct": 5.0,
+"mev_commission_pct": 100.0,
+"staking_apy": 4.8,
+"mev_apy": 0,
+"total_apy": 4.8
+},
+{
+"identity": "5pPRHniefFjkiaArbGX3Y8NUysJmQ9tMZg3FrFGwHzSm",
+"stake_sol": 6587477,
+"commission_pct": 5.0,
+"mev_commission_pct": 100.0,
+"staking_apy": 4.88,
+"mev_apy": 0,
+"total_apy": 4.88
+},
+{
+"identity": "FBbqKvwLfKGZrKrfSbPJz4ymQ7zMarhRyZtu1RBkSe89",
+"stake_sol": 1933723,
+"commission_pct": 1.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.04,
+"mev_apy": 0,
+"total_apy": 5.04
+},
+{
+"identity": "pSo1KZXgG1EGHch6pPmscfYhv3buXyaj2dR8WkVnkfc",
+"stake_sol": 1655012,
+"commission_pct": 4.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.85,
+"mev_apy": 0.02,
+"total_apy": 4.87
+},
+{
+"identity": "JUPiTERkf97eKN222JwY7bkpWuJnwqKtT44fsbJfhkr",
+"stake_sol": 8931338,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.86,
+"mev_apy": 0.02,
+"total_apy": 4.88
+},
+{
+"identity": "A4hyMd3FyvUJSRafDUSwtLLaQcxRP4r1BRC9w2AJ1to2",
+"stake_sol": 344379,
+"commission_pct": 4.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 5.02,
+"mev_apy": 0.05,
+"total_apy": 5.07
+},
+{
+"identity": "GnC339vkyXRm1jRX69dt9mapPPu2LbzXfSDoxc91qta6",
+"stake_sol": 4225946,
+"commission_pct": 7.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.7,
+"mev_apy": 0.09,
+"total_apy": 4.79
+},
+{
+"identity": "HEL1USMZKAL2odpNBj2oCjffnFGaYwmbGmyewGv1e2TU",
+"stake_sol": 16288387,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.1,
+"mev_apy": 0.05,
+"total_apy": 5.15
+},
+{
+"identity": "E1r4Psq84tHfQ6aPTvvDka4U3u8zPVD7gEUrH25RdxHL",
+"stake_sol": 9881856,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.12,
+"mev_apy": 0.05,
+"total_apy": 5.17
+},
+{
+"identity": "84i2Uci9V7xNRMmxW9dJrPveNT9QsXLHiTarcoT2z3d3",
+"stake_sol": 2186,
+"commission_pct": 7.0,
+"mev_commission_pct": 7.0,
+"staking_apy": 6.58,
+"mev_apy": 0.02,
+"total_apy": 6.6
+},
+{
+"identity": "E8fRwe9kbkZLYVMq218BAD5fuTqQQe2ukr97cDSwbNTE",
+"stake_sol": 9248954,
+"commission_pct": 7.0,
+"mev_commission_pct": 7.0,
+"staking_apy": 4.74,
+"mev_apy": 0.04,
+"total_apy": 4.78
+},
+{
+"identity": "BULKzVM41WAyQZfL34vxqdsYwEYH9mJAJyzRS4xraf8b",
+"stake_sol": 5370,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.41,
+"mev_apy": 0.02,
+"total_apy": 4.43
+},
+{
+"identity": "9Wmaz9VPpEnH67ZqrvYd9bcH66DtsGaEKcSQE1ac5wkf",
+"stake_sol": 2506,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 2.39,
+"mev_apy": 0.13,
+"total_apy": 2.52
+},
+{
+"identity": "EvnRmnMrd69kFdbLMxWkTn1icZ7DCceRhvmb2SJXqDo4",
+"stake_sol": 8139604,
+"commission_pct": 7.0,
+"mev_commission_pct": 100.0,
+"staking_apy": 4.76,
+"mev_apy": 0,
+"total_apy": 4.76
+},
+{
+"identity": "7VpmyT17QtkPXAKwxjZVmqnuQbUQLdwDC7wpZrjEKse8",
+"stake_sol": 103110,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.78,
+"mev_apy": 0,
+"total_apy": 4.78
+},
+{
+"identity": "8HSsaJvp9eBQSrCPdW7wXyuFLPr3mBz4xExGAgioXZBr",
+"stake_sol": 32,
+"commission_pct": 0.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 2.32,
+"mev_apy": 0.13,
+"total_apy": 2.45
+},
+{
+"identity": "YieD69sfAEwVoBgyseAGVzVGUWXenSouEQPwPeSwjRv",
+"stake_sol": 40181,
+"commission_pct": 5.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.9,
+"mev_apy": 0.02,
+"total_apy": 4.92
+},
+{
+"identity": "2bpfa8JbFfZUGUsedDsemu6vQUxbhcEM8ALSH3PgXd2d",
+"stake_sol": 30163,
+"commission_pct": 8.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.45,
+"mev_apy": 0.12,
+"total_apy": 4.57
+},
+{
+"identity": "2T9NfUEDBcFUGGX3GgguMboJaGTe9eZMGemptqXMnvzR",
+"stake_sol": 26,
+"commission_pct": 90.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.3,
+"mev_apy": 0.02,
+"total_apy": 5.32
+},
+{
+"identity": "3TJsiKUAmotqSU7QgtLn3P9qQbZfpdtJpsWmhQbudJXS",
+"stake_sol": 3621790,
+"commission_pct": 10.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.52,
+"mev_apy": 0.17,
+"total_apy": 4.69
+},
+{
+"identity": "5Cchr1XGEg7dbBXByV5NY2ad8jfxAM7HA3x8D56rq9Ux",
+"stake_sol": 6288772,
+"commission_pct": 10.0,
+"mev_commission_pct": 100.0,
+"staking_apy": 4.54,
+"mev_apy": 0,
+"total_apy": 4.54
+},
+{
+"identity": "5DYpYgKgHV5aswMXBLp3UfJnbbzzFnGiJPpcxVAm56bG",
+"stake_sol": 1151435,
+"commission_pct": 100.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 0,
+"mev_apy": 0.14,
+"total_apy": 0.14
+},
+{
+"identity": "6aDs9tUm2gErcPn2c1TZnp5cu2bQV9BzyuwW4baWQYd4",
+"stake_sol": 1660020,
+"commission_pct": 8.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.64,
+"mev_apy": 0.14,
+"total_apy": 4.78
+},
+{
+"identity": "6WgdYhhGE53WrZ7ywJA15hBVkw7CRbQ8yDBBTwmBtAHN",
+"stake_sol": 2219942,
+"commission_pct": 10.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.55,
+"mev_apy": 0.17,
+"total_apy": 4.72
+},
+{
+"identity": "7jtWrBuj9k2E5RnoHGWSBosBwqwjZMvEnhe9qGLJdhT4",
+"stake_sol": 10463897,
+"commission_pct": 10.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.53,
+"mev_apy": 0.03,
+"total_apy": 4.56
+},
+{
+"identity": "7RtC1QgiNVLANGRTEKxASz4bRiMYyf2hUVLs1XGuJ6Gr",
+"stake_sol": 293475,
+"commission_pct": 8.0,
+"mev_commission_pct": 80.0,
+"staking_apy": 4.61,
+"mev_apy": 0,
+"total_apy": 4.61
+},
+{
+"identity": "7y3eNFCm4sf6Qp2fpFTxkr6ygWhtJ8LZjCKqThgdaUww",
+"stake_sol": 235578,
+"commission_pct": 8.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.85,
+"mev_apy": 0.02,
+"total_apy": 4.87
+},
+{
+"identity": "7Zm1pE4FubFYZDyAQ5Labh3A4cxDcvve1s3WCRgEAZ84",
+"stake_sol": 172134,
+"commission_pct": 8.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.55,
+"mev_apy": 0.06,
+"total_apy": 4.61
+},
+{
+"identity": "8tjFeSApQ85ThoQXT28acfF2KUfQr3TvTdirSkzNnYC7",
+"stake_sol": 1035978,
+"commission_pct": 40.0,
+"mev_commission_pct": 40.0,
+"staking_apy": 3.1,
+"mev_apy": 0.05,
+"total_apy": 3.15
+},
+{
+"identity": "99rG5AhkVagxJ7y8NpMAmy1h1u9GhT3h1Cimu2X3cwaJ",
+"stake_sol": 138022,
+"commission_pct": 8.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.51,
+"mev_apy": 0.02,
+"total_apy": 4.53
+},
+{
+"identity": "9rkJMARqK6VBkcxGfKBAwnA44gPAfGxPbPsfsggFNDSQ",
+"stake_sol": 4369989,
+"commission_pct": 8.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.64,
+"mev_apy": 0.16,
+"total_apy": 4.8
+},
+{
+"identity": "9W3QTgBhkU4Bwg6cwnDJo6eGZ9BtZafSdu1Lo9JmWws7",
+"stake_sol": 1407019,
+"commission_pct": 8.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.64,
+"mev_apy": 0.03,
+"total_apy": 4.67
+},
+{
+"identity": "AHNX2YiD8Sb36yLA7bjx1bNs4jqCdDt3KKrwMZJMVedb",
+"stake_sol": 199537,
+"commission_pct": 8.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.62,
+"mev_apy": 0.04,
+"total_apy": 4.66
+},
+{
+"identity": "BeaCHioStqCEFDFxKwAEzyrUPYxqnBPhJ98gDKeEiTPb",
+"stake_sol": 749937,
+"commission_pct": 8.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.61,
+"mev_apy": 0.02,
+"total_apy": 4.63
+},
+{
+"identity": "BkoS26vBuaXnSowACdChi4WKid8UwmuPNhEJWa8KsLHd",
+"stake_sol": 740159,
+"commission_pct": 8.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.69,
+"mev_apy": 0.15,
+"total_apy": 4.84
+},
+{
+"identity": "BLUE2Kp8gexWu6MPSBYuZepSx43gLMkAG5XCFdCiXR98",
+"stake_sol": 48428,
+"commission_pct": 90.0,
+"mev_commission_pct": 100.0,
+"staking_apy": 0.46,
+"mev_apy": 0,
+"total_apy": 0.46
+},
+{
+"identity": "BVHwHvRNwt8eM1x7cmfrEdhrbZAdWiFe9FnEFGhGuUTR",
+"stake_sol": 7,
+"commission_pct": 90.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.86,
+"mev_apy": 0.03,
+"total_apy": 4.89
+},
+{
+"identity": "CW9C7HBwAMgqNdXkNgFg9Ujr3edR2Ab9ymEuQnVacd1A",
+"stake_sol": 1310699,
+"commission_pct": 8.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.63,
+"mev_apy": 0.02,
+"total_apy": 4.65
+},
+{
+"identity": "DBkAJzmQRtifUiqQUtQiYyz4BXXUX8LkHGibv5Vr7jCp",
+"stake_sol": 4101,
+"commission_pct": 100.0,
+"mev_commission_pct": 5.0,
+"staking_apy": 0,
+"mev_apy": 0.13,
+"total_apy": 0.13
+},
+{
+"identity": "EfPYQ4BUMiKa6736qqrtnCBGkUSRDGSr1WvtyUgWHuyp",
+"stake_sol": 225625,
+"commission_pct": 8.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.76,
+"mev_apy": 0.16,
+"total_apy": 4.92
+},
+{
+"identity": "Ey2p1waEg4fm4tCzDPiqaUQ3U4bTU8kqtihqhpYTFK3g",
+"stake_sol": 47,
+"commission_pct": 10.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 2.22,
+"mev_apy": 0,
+"total_apy": 2.22
+},
+{
+"identity": "F2bVcy3dStjnfWtWhHS9EnvNqNsrzNKAT7eZfPK99z2h",
+"stake_sol": 1577644,
+"commission_pct": 8.0,
+"mev_commission_pct": 50.0,
+"staking_apy": 4.7,
+"mev_apy": 0.08,
+"total_apy": 4.78
+},
+{
+"identity": "F6kVwubXEfZZo6e4Kozrtg7WoWk5wTRmrC8pwoxSLa7S",
+"stake_sol": 128160,
+"commission_pct": 10.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.51,
+"mev_apy": 0.02,
+"total_apy": 4.53
+},
+{
+"identity": "FNKgX9dYUhYQFRTM9bkeKoRpsyEtZGNMxbdQLDzfqB8a",
+"stake_sol": 3232477,
+"commission_pct": 8.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.64,
+"mev_apy": 0.02,
+"total_apy": 4.66
+},
+{
+"identity": "GEM1N1UE3C8BB8EaaEPrcFvT3iLMVrurknjW5AYjUReR",
+"stake_sol": 818350,
+"commission_pct": 10.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.64,
+"mev_apy": 0.15,
+"total_apy": 4.79
+},
+{
+"identity": "GkFT5nmcFVmJiLwuE98PjdF3LReMeq4WbejFHfwrnsgw",
+"stake_sol": 79055,
+"commission_pct": 25.0,
+"mev_commission_pct": 20.0,
+"staking_apy": 3.66,
+"mev_apy": 0.05,
+"total_apy": 3.71
+},
+{
+"identity": "GoeW4aFK4dGoekJySgUynWDxBZiQJqm8GDAF4H53tDK9",
+"stake_sol": 2598135,
+"commission_pct": 10.0,
+"mev_commission_pct": 10.0,
+"staking_apy": 4.61,
+"mev_apy": 0.03,
+"total_apy": 4.64
+},
+{
+"identity": "H4te9uzz1c74QeqfhyKeENoTvSseEPm4A3oFXBvqpF8Q",
+"stake_sol": 14,
+"commission_pct": 95.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.06,
+"mev_apy": 0.02,
+"total_apy": 5.08
+},
+{
+"identity": "HE2REn7YRhFEghuctv3y1dUEK9aWhw8QQSUpRiHd819r",
+"stake_sol": 11058,
+"commission_pct": 8.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.8,
+"mev_apy": 0.01,
+"total_apy": 4.81
+},
+{
+"identity": "HH5dA42XF1HxNk1TRpG6LuKfLViMYNdAz5iWrFM4hWFi",
+"stake_sol": 623883,
+"commission_pct": 10.0,
+"mev_commission_pct": 20.0,
+"staking_apy": 4.72,
+"mev_apy": 0.05,
+"total_apy": 4.77
+},
+{
+"identity": "HTeRsa3gm3CGrizMoCrtWj4uBZ1NKYcGqh8jfBu2u3Jo",
+"stake_sol": 259355,
+"commission_pct": 10.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.46,
+"mev_apy": 0.03,
+"total_apy": 4.49
+},
+{
+"identity": "HYGHcNw8ShsQKENtmFggFD1SNJDUQf9S9pJx6spBxEup",
+"stake_sol": 43,
+"commission_pct": 10.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 2.14,
+"mev_apy": 0,
+"total_apy": 2.14
+},
+{
+"identity": "Je6ckvDiPr7zKz49JVXFuhXRFLS3W57WnksbS2G8tbP",
+"stake_sol": 11,
+"commission_pct": 95.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 5.08,
+"mev_apy": 0.03,
+"total_apy": 5.11
+},
+{
+"identity": "mds1WWedpezW3qvgML4WgP341jZksYAy5SbMLwjP5KC",
+"stake_sol": 58241,
+"commission_pct": 10.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.74,
+"mev_apy": 0,
+"total_apy": 4.74
+},
+{
+"identity": "mds2fZEpJP688PqJHvfLxGyf2VFrcNkvjuUxNYCwjrq",
+"stake_sol": 58332,
+"commission_pct": 10.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.11,
+"mev_apy": 0,
+"total_apy": 4.11
+},
+{
+"identity": "mds3Df1ieBonG2qS8ZoKTqshq5MgTUNfZgc78cjiCdq",
+"stake_sol": 57237,
+"commission_pct": 10.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.75,
+"mev_apy": 0,
+"total_apy": 4.75
+},
+{
+"identity": "mds4GEuiSgQRqveGyktWpETBFCb4AS2wDnhqwLHcT6Z",
+"stake_sol": 344720,
+"commission_pct": 10.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.55,
+"mev_apy": 0,
+"total_apy": 4.55
+},
+{
+"identity": "QTTyCVxoNycfxjREkE1xFa5xbek2Eh6ri63X6H5Cud6",
+"stake_sol": 23206,
+"commission_pct": 80.0,
+"mev_commission_pct": 100.0,
+"staking_apy": 1.07,
+"mev_apy": 0,
+"total_apy": 1.07
+},
+{
+"identity": "revtecFsGSRCdF29atQvchSXrjwBesA9vSisD4fyH5K",
+"stake_sol": 133662,
+"commission_pct": 10.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.31,
+"mev_apy": 0.01,
+"total_apy": 4.32
+},
+{
+"identity": "scb1Z7du8NVSaHFXsafSjRdXr6xBjWR3iugikL739Y1",
+"stake_sol": 59436,
+"commission_pct": 10.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.52,
+"mev_apy": 0,
+"total_apy": 4.52
+},
+{
+"identity": "scb2TYPmwHgKxXJaJNq6gHKwYkVyLKx58hz9RbCKZZR",
+"stake_sol": 59356,
+"commission_pct": 10.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.95,
+"mev_apy": 0,
+"total_apy": 4.95
+},
+{
+"identity": "sce1oTWYVXv7a7Hy2skxREozs5nwkQ4wDT8XJSi5tgE",
+"stake_sol": 59426,
+"commission_pct": 10.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.82,
+"mev_apy": 0,
+"total_apy": 4.82
+},
+{
+"identity": "sce2zXNjLpPMcSCATTrLiQhAAvHNNMKypTFVtg2H37U",
+"stake_sol": 59482,
+"commission_pct": 10.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.97,
+"mev_apy": 0,
+"total_apy": 4.97
+},
+{
+"identity": "sce3TfT81rxYYcdbP1kBFMcTK3ZBc8hvHVeXD6WLSzE",
+"stake_sol": 59092,
+"commission_pct": 10.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.85,
+"mev_apy": 0,
+"total_apy": 4.85
+},
+{
+"identity": "scs1NCSTafrUX6RBx113B9YDCepo1QdEzU8WwEkf25i",
+"stake_sol": 59198,
+"commission_pct": 10.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.36,
+"mev_apy": 0,
+"total_apy": 4.36
+},
+{
+"identity": "scs2Ra91pMbvqFAP7uitrN5U25SoyBTqZgBbhpVMJko",
+"stake_sol": 59350,
+"commission_pct": 10.0,
+"mev_commission_pct": 0.0,
+"staking_apy": 4.53,
+"mev_apy": 0,
+"total_apy": 4.53
+},
+{
+"identity": "UZBmptMjMSQEPKm4WyUkJeAuvZSqTuNK3cQCKFqJcXT",
+"stake_sol": 24697,
+"commission_pct": 99.0,
+"mev_commission_pct": 99.0,
+"staking_apy": 0.05,
+"mev_apy": 0,
+"total_apy": 0.05
+},
+{
+"identity": "XkCriyrNwS3G4rzAXtG5B1nnvb5Ka1JtCku93VqeKAr",
+"stake_sol": 619762,
+"commission_pct": 8.0,
+"mev_commission_pct": 8.0,
+"staking_apy": 4.66,
+"mev_apy": 0.03,
+"total_apy": 4.69
+}
+]
+}

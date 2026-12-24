@@ -1,0 +1,135 @@
+{
+ "example": "examples/research/pre_create_buys/one_launch.sql",
+ "sha256": "21afdd8457f3fd41e6361944d1a7cd3ba87c9faf773338af22959ebd4763753a",
+ "ran_at": "2026-12-24 21:07 UTC",
+ "columns": [
+  "tx_idx",
+  "wallet",
+  "what",
+  "failed",
+  "sol",
+  "priority_fee_sol"
+ ],
+ "rows": [
+  [
+   643,
+   "6Kj5ChEZnyNjgATjjSvp8AveJRa9Nerjir2c4Nh2RVRp",
+   "buy BEFORE create",
+   1,
+   0.0,
+   0.0001
+  ],
+  [
+   650,
+   "6Kj5ChEZnyNjgATjjSvp8AveJRa9Nerjir2c4Nh2RVRp",
+   "buy BEFORE create",
+   1,
+   0.0,
+   0.0001
+  ],
+  [
+   653,
+   "6Kj5ChEZnyNjgATjjSvp8AveJRa9Nerjir2c4Nh2RVRp",
+   "buy BEFORE create",
+   1,
+   0.0,
+   0.0001
+  ],
+  [
+   658,
+   "6Kj5ChEZnyNjgATjjSvp8AveJRa9Nerjir2c4Nh2RVRp",
+   "buy BEFORE create",
+   1,
+   0.0,
+   0.0001
+  ],
+  [
+   660,
+   "6Z91Dgiz9E44bMW11rQuMBjt1NwwPoQGXFNZieGfVtAb",
+   "buy BEFORE create",
+   1,
+   0.0,
+   2e-05
+  ],
+  [
+   662,
+   "6Z91Dgiz9E44bMW11rQuMBjt1NwwPoQGXFNZieGfVtAb",
+   "buy BEFORE create",
+   1,
+   0.0,
+   2e-05
+  ],
+  [
+   669,
+   "6Z91Dgiz9E44bMW11rQuMBjt1NwwPoQGXFNZieGfVtAb",
+   "buy BEFORE create",
+   1,
+   0.0,
+   2e-05
+  ],
+  [
+   677,
+   "3fKF8cbyWKU56fpFkrQ1E6zJoAh4mqArdsPoUE6ycTKL",
+   "create + buy",
+   0,
+   3.0,
+   0.0001
+  ],
+  [
+   678,
+   "6zPxLVLUf3Yj6d7m9nA6ewEJ4YZFyGwXeCjoQjBE42Ek",
+   "buy",
+   0,
+   0.7,
+   0.0001
+  ],
+  [
+   678,
+   "3kqFyRnDL2LgjbTGD4HqdNxZSNNDad3icps3iGv5QCaF",
+   "buy",
+   0,
+   0.75,
+   0.0001
+  ],
+  [
+   679,
+   "88J4C25CoCY8CbpKMNUPpCCS9EQpiSHZiB2P8JeFgRvU",
+   "buy",
+   0,
+   0.65,
+   0.0001
+  ],
+  [
+   679,
+   "AESwXGAo8eUfyJzbSVNAddo4PykdQrrLaDGcCdzWrLj3",
+   "buy",
+   0,
+   0.65,
+   0.0001
+  ],
+  [
+   680,
+   "BYXHpWj3TygooNjtxe1AcbAhjDkk7PZG3dboYx9zj19j",
+   "buy",
+   0,
+   0.8,
+   0.0001
+  ],
+  [
+   680,
+   "CpHd775jk8VV3hf32i2GPGhse3YsxRqrc7uhmZce5YLE",
+   "buy",
+   0,
+   0.8,
+   0.0001
+  ],
+  [
+   682,
+   "6Z91Dgiz9E44bMW11rQuMBjt1NwwPoQGXFNZieGfVtAb",
+   "buy",
+   0,
+   2.934,
+   2e-05
+  ]
+ ]
+}

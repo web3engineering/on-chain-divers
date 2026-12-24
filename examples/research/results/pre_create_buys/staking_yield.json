@@ -1,0 +1,57 @@
+{
+ "example": "examples/research/pre_create_buys/staking_yield.py",
+ "sha256": "826735d5293203b86091c3e7a862f337050c3a4ec50bea0e09586f9f140efe0d",
+ "ran_at": "2026-12-24 23:04 UTC",
+ "columns": [
+  "validator",
+  "stake_sol",
+  "commission_pct",
+  "mev_commission_pct",
+  "staking_apy",
+  "mev_apy",
+  "total_apy",
+  "stake_earning_less_pct"
+ ],
+ "rows": [
+  [
+   "Figment",
+   17203129,
+   7.0,
+   7.0,
+   4.69,
+   0.04,
+   4.73,
+   14
+  ],
+  [
+   "Ledger by Figment",
+   9248954,
+   7.0,
+   7.0,
+   4.74,
+   0.04,
+   4.78,
+   23
+  ],
+  [
+   "Hello Moon",
+   512167,
+   0.0,
+   0.0,
+   5.02,
+   0.13,
+   5.15,
+   67
+  ],
+  [
+   "All 574 validators, by stake",
+   318199085,
+   4.25,
+   13.4,
+   4.88,
+   0.08,
+   4.95,
+   50
+  ]
+ ]
+}

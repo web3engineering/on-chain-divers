@@ -327,6 +327,8 @@ interface HeatmapProps {
   xLabel?: string;
   yLabel?: string;
   unit?: string;
+  /** `no` hides the sum of all cells, for values that do not add up (rates, shares). */
+  total?: string;
 }
 
 function axis(data: Row[], key: string, order?: string): string[] {
@@ -338,7 +340,7 @@ function axis(data: Row[], key: string, order?: string): string[] {
   return [...seen.entries()].sort((a, b) => a[1] - b[1]).map(([label]) => label);
 }
 
-export function Heatmap({ data, x, y, value, xOrder, yOrder, xLabel, yLabel, unit = '' }: HeatmapProps) {
+export function Heatmap({ data, x, y, value, xOrder, yOrder, xLabel, yLabel, unit = '', total: showTotal }: HeatmapProps) {
   const xs = axis(data, x, xOrder);
   const ys = axis(data, y, yOrder).reverse();
   const cells = new Map(data.map((row) => [`${row[x]}|${row[y]}`, Number(row[value])]));
@@ -377,7 +379,7 @@ export function Heatmap({ data, x, y, value, xOrder, yOrder, xLabel, yLabel, uni
       <div className="oa-heat__foot">
         {xLabel && <span className="oa-heat__xlabel">{xLabel} →</span>}
         <span className="oa-heat__scale">
-          0 <i /> {max} {unit} per cell · {total} in total
+          0 <i /> {max} {unit} per cell{showTotal === 'no' ? '' : ` · ${total} in total`}
         </span>
       </div>
     </div>

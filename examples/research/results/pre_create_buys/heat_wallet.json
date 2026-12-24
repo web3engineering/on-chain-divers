@@ -1,0 +1,367 @@
+{
+ "example": "examples/research/pre_create_buys/heat_wallet.py",
+ "sha256": "ddbf0d488f532d3fb8cd7f460a510f511407e42f32bc584d02a6839d07245f23",
+ "ran_at": "2026-12-24 23:04 UTC",
+ "columns": [
+  "validator",
+  "creator_tipped",
+  "launches",
+  "bought_at_create",
+  "per_1000",
+  "row",
+  "column"
+ ],
+ "rows": [
+  [
+   "All validators",
+   "Hello Moon",
+   41848,
+   338,
+   8.1,
+   0,
+   0
+  ],
+  [
+   "All validators",
+   "other tip services",
+   159751,
+   71,
+   0.4,
+   0,
+   1
+  ],
+  [
+   "All validators",
+   "no tip",
+   170827,
+   138,
+   0.8,
+   0,
+   2
+  ],
+  [
+   "Figment",
+   "Hello Moon",
+   2006,
+   52,
+   25.9,
+   -1,
+   0
+  ],
+  [
+   "Figment",
+   "other tip services",
+   7445,
+   2,
+   0.3,
+   -1,
+   1
+  ],
+  [
+   "Figment",
+   "no tip",
+   8328,
+   21,
+   2.5,
+   -1,
+   2
+  ],
+  [
+   "Helius",
+   "Hello Moon",
+   1497,
+   12,
+   8.0,
+   -2,
+   0
+  ],
+  [
+   "Helius",
+   "other tip services",
+   5985,
+   4,
+   0.7,
+   -2,
+   1
+  ],
+  [
+   "Helius",
+   "no tip",
+   5901,
+   3,
+   0.5,
+   -2,
+   2
+  ],
+  [
+   "binance staking",
+   "Hello Moon",
+   1135,
+   7,
+   6.2,
+   -3,
+   0
+  ],
+  [
+   "binance staking",
+   "other tip services",
+   4295,
+   2,
+   0.5,
+   -3,
+   1
+  ],
+  [
+   "binance staking",
+   "no tip",
+   4751,
+   2,
+   0.4,
+   -3,
+   2
+  ],
+  [
+   "Ledger by Figment",
+   "Hello Moon",
+   1178,
+   32,
+   27.2,
+   -4,
+   0
+  ],
+  [
+   "Ledger by Figment",
+   "other tip services",
+   4028,
+   5,
+   1.2,
+   -4,
+   1
+  ],
+  [
+   "Ledger by Figment",
+   "no tip",
+   4662,
+   13,
+   2.8,
+   -4,
+   2
+  ],
+  [
+   "Kraken 2",
+   "Hello Moon",
+   1018,
+   7,
+   6.9,
+   -5,
+   0
+  ],
+  [
+   "Kraken 2",
+   "other tip services",
+   3786,
+   1,
+   0.3,
+   -5,
+   1
+  ],
+  [
+   "Kraken 2",
+   "no tip",
+   4289,
+   2,
+   0.5,
+   -5,
+   2
+  ],
+  [
+   "Bitwise Onchain Solutions",
+   "Hello Moon",
+   953,
+   6,
+   6.3,
+   -6,
+   0
+  ],
+  [
+   "Bitwise Onchain Solutions",
+   "other tip services",
+   3648,
+   1,
+   0.3,
+   -6,
+   1
+  ],
+  [
+   "Bitwise Onchain Solutions",
+   "no tip",
+   3577,
+   3,
+   0.8,
+   -6,
+   2
+  ],
+  [
+   "Catz\u2026Diqb",
+   "Hello Moon",
+   864,
+   7,
+   8.1,
+   -7,
+   0
+  ],
+  [
+   "Catz\u2026Diqb",
+   "other tip services",
+   3286,
+   0,
+   0.0,
+   -7,
+   1
+  ],
+  [
+   "Catz\u2026Diqb",
+   "no tip",
+   3605,
+   4,
+   1.1,
+   -7,
+   2
+  ],
+  [
+   "Everstake",
+   "Hello Moon",
+   902,
+   1,
+   1.1,
+   -8,
+   0
+  ],
+  [
+   "Everstake",
+   "other tip services",
+   3211,
+   6,
+   1.9,
+   -8,
+   1
+  ],
+  [
+   "Everstake",
+   "no tip",
+   3465,
+   2,
+   0.6,
+   -8,
+   2
+  ],
+  [
+   "Kiln1",
+   "Hello Moon",
+   867,
+   4,
+   4.6,
+   -9,
+   0
+  ],
+  [
+   "Kiln1",
+   "other tip services",
+   2965,
+   0,
+   0.0,
+   -9,
+   1
+  ],
+  [
+   "Kiln1",
+   "no tip",
+   2908,
+   1,
+   0.3,
+   -9,
+   2
+  ],
+  [
+   "2FL6\u2026Ypef",
+   "Hello Moon",
+   776,
+   10,
+   12.9,
+   -10,
+   0
+  ],
+  [
+   "2FL6\u2026Ypef",
+   "other tip services",
+   2719,
+   4,
+   1.5,
+   -10,
+   1
+  ],
+  [
+   "2FL6\u2026Ypef",
+   "no tip",
+   2673,
+   0,
+   0.0,
+   -10,
+   2
+  ],
+  [
+   "Staking Facilities",
+   "Hello Moon",
+   699,
+   3,
+   4.3,
+   -11,
+   0
+  ],
+  [
+   "Staking Facilities",
+   "other tip services",
+   2428,
+   0,
+   0.0,
+   -11,
+   1
+  ],
+  [
+   "Staking Facilities",
+   "no tip",
+   2768,
+   0,
+   0.0,
+   -11,
+   2
+  ],
+  [
+   "Upbit Staking",
+   "Hello Moon",
+   580,
+   3,
+   5.2,
+   -12,
+   0
+  ],
+  [
+   "Upbit Staking",
+   "other tip services",
+   2366,
+   1,
+   0.4,
+   -12,
+   1
+  ],
+  [
+   "Upbit Staking",
+   "no tip",
+   2483,
+   2,
+   0.8,
+   -12,
+   2
+  ]
+ ]
+}

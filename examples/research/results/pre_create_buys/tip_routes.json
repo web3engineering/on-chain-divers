@@ -1,0 +1,79 @@
+{
+ "example": "examples/research/pre_create_buys/tip_routes.sql",
+ "sha256": "577f2b101de8aa86d71354de91608fe75e9b99ff2a620f7221a685e8d1510118",
+ "ran_at": "2026-12-24 22:18 UTC",
+ "columns": [
+  "wallet",
+  "tipped",
+  "buys",
+  "median_tip_sol",
+  "pct_failed",
+  "pct_on_figment"
+ ],
+ "rows": [
+  [
+   "6Z91\u2026",
+   "Helius",
+   4835,
+   0.004,
+   95.0,
+   36.0
+  ],
+  [
+   "6Z91\u2026",
+   "LandX",
+   4829,
+   0.004,
+   98.0,
+   30.0
+  ],
+  [
+   "6Z91\u2026",
+   "TEMPaMeCRFAS9EKF53Jd6KpHxgL47uWLcpFArU1Fanq",
+   4140,
+   0.004,
+   99.0,
+   30.0
+  ],
+  [
+   "6Z91\u2026",
+   "J4cL8c22KNLHwheuWxK1SCYBWASWPGhEi6xvcGyf6o3S",
+   3951,
+   0.004,
+   99.0,
+   32.0
+  ],
+  [
+   "6Z91\u2026",
+   "Jito",
+   289,
+   0.0715,
+   0.0,
+   1.0
+  ],
+  [
+   "6Z91\u2026",
+   "b1ooMngj7WbNPMZpWpnYRjxQ96RcDZ9ZFpRfjw1g7tg",
+   268,
+   0.004,
+   56.0,
+   21.0
+  ],
+  [
+   "6Z91\u2026",
+   "Bifr\u2026 (8 accounts)",
+   117,
+   0.0051,
+   0.0,
+   89.0
+  ],
+  [
+   "HiDa\u2026",
+   "GBXk5XcvYHUqa9EDYpUiGpfzccdtVnxUgNkWwmpKHpkX",
+   513,
+   0.0055,
+   0.0,
+   87.0
+  ]
+ ]
+}

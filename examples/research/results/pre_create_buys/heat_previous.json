@@ -1,0 +1,367 @@
+{
+ "example": "examples/research/pre_create_buys/heat_previous.py",
+ "sha256": "29e8cae895e8297d77e4b0ea469e970d47f1a4d5ac90eba62bbc2dd24d43ce2c",
+ "ran_at": "2026-12-24 21:57 UTC",
+ "columns": [
+  "validator",
+  "creator_tipped",
+  "launches",
+  "bought_before_create",
+  "per_1000",
+  "row",
+  "column"
+ ],
+ "rows": [
+  [
+   "All validators",
+   "Hello Moon",
+   41848,
+   654,
+   15.6,
+   0,
+   0
+  ],
+  [
+   "All validators",
+   "no tip",
+   170827,
+   172,
+   1.0,
+   0,
+   1
+  ],
+  [
+   "All validators",
+   "Helius",
+   144100,
+   27,
+   0.2,
+   0,
+   2
+  ],
+  [
+   "Helius",
+   "Hello Moon",
+   1637,
+   25,
+   15.3,
+   -1,
+   0
+  ],
+  [
+   "Helius",
+   "no tip",
+   6992,
+   5,
+   0.7,
+   -1,
+   1
+  ],
+  [
+   "Helius",
+   "Helius",
+   5484,
+   0,
+   0.0,
+   -1,
+   2
+  ],
+  [
+   "Figment",
+   "Hello Moon",
+   1675,
+   26,
+   15.5,
+   -2,
+   0
+  ],
+  [
+   "Figment",
+   "no tip",
+   6618,
+   6,
+   0.9,
+   -2,
+   1
+  ],
+  [
+   "Figment",
+   "Helius",
+   5661,
+   2,
+   0.4,
+   -2,
+   2
+  ],
+  [
+   "binance staking",
+   "Hello Moon",
+   1123,
+   18,
+   16.0,
+   -3,
+   0
+  ],
+  [
+   "binance staking",
+   "no tip",
+   4314,
+   5,
+   1.2,
+   -3,
+   1
+  ],
+  [
+   "binance staking",
+   "Helius",
+   3828,
+   0,
+   0.0,
+   -3,
+   2
+  ],
+  [
+   "Kraken 2",
+   "Hello Moon",
+   973,
+   10,
+   10.3,
+   -4,
+   0
+  ],
+  [
+   "Kraken 2",
+   "no tip",
+   4137,
+   6,
+   1.5,
+   -4,
+   1
+  ],
+  [
+   "Kraken 2",
+   "Helius",
+   3542,
+   0,
+   0.0,
+   -4,
+   2
+  ],
+  [
+   "Bitwise Onchain Solutions",
+   "Hello Moon",
+   974,
+   19,
+   19.5,
+   -5,
+   0
+  ],
+  [
+   "Bitwise Onchain Solutions",
+   "no tip",
+   4249,
+   4,
+   0.9,
+   -5,
+   1
+  ],
+  [
+   "Bitwise Onchain Solutions",
+   "Helius",
+   3439,
+   0,
+   0.0,
+   -5,
+   2
+  ],
+  [
+   "Catz\u2026Diqb",
+   "Hello Moon",
+   859,
+   9,
+   10.5,
+   -6,
+   0
+  ],
+  [
+   "Catz\u2026Diqb",
+   "no tip",
+   3722,
+   4,
+   1.1,
+   -6,
+   1
+  ],
+  [
+   "Catz\u2026Diqb",
+   "Helius",
+   3144,
+   1,
+   0.3,
+   -6,
+   2
+  ],
+  [
+   "Ledger by Figment",
+   "Hello Moon",
+   847,
+   12,
+   14.2,
+   -7,
+   0
+  ],
+  [
+   "Ledger by Figment",
+   "no tip",
+   3599,
+   6,
+   1.7,
+   -7,
+   1
+  ],
+  [
+   "Ledger by Figment",
+   "Helius",
+   3098,
+   1,
+   0.3,
+   -7,
+   2
+  ],
+  [
+   "Everstake",
+   "Hello Moon",
+   815,
+   12,
+   14.7,
+   -8,
+   0
+  ],
+  [
+   "Everstake",
+   "no tip",
+   3406,
+   7,
+   2.1,
+   -8,
+   1
+  ],
+  [
+   "Everstake",
+   "Helius",
+   2884,
+   0,
+   0.0,
+   -8,
+   2
+  ],
+  [
+   "2FL6\u2026Ypef",
+   "Hello Moon",
+   669,
+   12,
+   17.9,
+   -9,
+   0
+  ],
+  [
+   "2FL6\u2026Ypef",
+   "no tip",
+   2944,
+   3,
+   1.0,
+   -9,
+   1
+  ],
+  [
+   "2FL6\u2026Ypef",
+   "Helius",
+   2472,
+   0,
+   0.0,
+   -9,
+   2
+  ],
+  [
+   "Staking Facilities",
+   "Hello Moon",
+   688,
+   11,
+   16.0,
+   -10,
+   0
+  ],
+  [
+   "Staking Facilities",
+   "no tip",
+   2962,
+   2,
+   0.7,
+   -10,
+   1
+  ],
+  [
+   "Staking Facilities",
+   "Helius",
+   2395,
+   0,
+   0.0,
+   -10,
+   2
+  ],
+  [
+   "Kiln1",
+   "Hello Moon",
+   653,
+   9,
+   13.8,
+   -11,
+   0
+  ],
+  [
+   "Kiln1",
+   "no tip",
+   3078,
+   1,
+   0.3,
+   -11,
+   1
+  ],
+  [
+   "Kiln1",
+   "Helius",
+   2353,
+   0,
+   0.0,
+   -11,
+   2
+  ],
+  [
+   "Upbit Staking",
+   "Hello Moon",
+   633,
+   12,
+   19.0,
+   -12,
+   0
+  ],
+  [
+   "Upbit Staking",
+   "no tip",
+   2495,
+   2,
+   0.8,
+   -12,
+   1
+  ],
+  [
+   "Upbit Staking",
+   "Helius",
+   2213,
+   1,
+   0.5,
+   -12,
+   2
+  ]
+ ]
+}
