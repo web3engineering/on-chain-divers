@@ -177,6 +177,11 @@ TABLE_EXCLUSIONS: Dict[str, Set[str]] = {
         "indexer3_token_twitter_dist",
         "indexer3_twitter_accounts",
         "indexer3_twitter_accounts_dist",
+        # Appeared on 2026-12-25; not reviewed for publication yet.
+        "indexer3_jito_tips_long",
+        "indexer3_round_markers",
+        "solana_validators",
+        "solana_validators_current",
     },
     "polymarket": {
         "polymarket_order_filled",
@@ -1126,13 +1131,8 @@ def main():
             "accessor_class": PolymarketAccessor,
             "use_slot_optimization": False,
         },
-        {
-            "name": "hyperliquid",
-            "display_name": "HyperLiquid Tables",
-            "description": "HyperLiquid tables and views covering raw fills, aggregated orders, wallet state, perpetual DEX metadata and outcome market metadata.",
-            "accessor_class": HyperLiquidAccessor,
-            "use_slot_optimization": False,
-        },
+        # docs/pages/hyperliquid/tables.mdx is written by hand since 2026-12-25: it documents the hl.* and
+        # binance.* databases of the Hyperliquid research server, which this generator does not read.
         {
             "name": "robinhood",
             "display_name": "Robinhood Chain Tables",
