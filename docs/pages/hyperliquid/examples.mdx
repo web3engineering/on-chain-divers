@@ -50,7 +50,7 @@ LIMIT 20;
 
 Inspect individual resting bid orders in a BTC snapshot, starting with the highest prices.
 
-Use a snapshot height and UTC date within the available 7-day L4 window. The height and date shown below are historical example values; replace them as the window rolls forward.
+Use a snapshot height and UTC date within the 30 days that snapshots are kept. The height and date shown below are historical example values; replace them as the window rolls forward.
 
 ```sql
 SELECT
@@ -74,7 +74,7 @@ Equal-priced orders are not sorted by queue priority in this example. Change the
 
 ## 4. L2 Order Book and Spread
 
-Retrieve the best bid, best ask, their aggregated sizes and the bid-ask spread from verified L2 order book data.
+Retrieve the best bid, best ask, their aggregated sizes and the bid-ask spread from verified L2 order book data. A row is written only when the top 20 levels of the market change, so some blocks have no row.
 
 ```sql
 SELECT

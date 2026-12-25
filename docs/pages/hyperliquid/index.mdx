@@ -10,7 +10,7 @@ Our datasets combine trade fills, L4 and L2 order book data, order lifecycle eve
 |---|---|
 | Trade Fills | Individual trade executions with block-level context, prices, sizes, fees, wallet addresses, order IDs, and realized PnL |
 | L4 Order Book | Individual order snapshots and incremental order book updates |
-| L2 Order Book | Aggregated order book data with up to 20 price levels per side |
+| L2 Order Book | Aggregated order book data with up to 20 price levels per side, one row each time a market's top 20 changes |
 | Order Statuses | Order lifecycle events |
 | TWAP | TWAP-linked trade executions and TWAP status events |
 | Funding Payments | Funding payment data |
@@ -21,15 +21,26 @@ Our datasets combine trade fills, L4 and L2 order book data, order lifecycle eve
 ## Historical Coverage
 
 - **Trade fills:** from July 27, 2025.
-- **L4 Order Book:** rolling 7-day historical window.
-- **L2 Order Book:** 60-day rolling retention.
-- **Order statuses:** 21-day rolling retention.
-- **TWAP statuses and funding payments:** from December 16, 2026.
+- **L4 Order Book:** from December 16, 2026. Incremental changes are kept for 21 days, snapshots for 30 days.
+- **L2 Order Book:** from December 16, 2026, with 60-day rolling retention.
+- **Order statuses:** from December 16, 2026, with 21-day rolling retention.
+- **Wallet-level fills, TWAP statuses and funding payments:** from December 16, 2026.
 - **Binance market data:** from December 17, 2026, with 180-day rolling retention.
 
 ## Market Coverage
 
 Hyperliquid data covers native perpetual futures, spot markets, HIP-3 builder-deployed perpetual markets and outcome markets. Coverage varies by dataset and market.
+
+The `coin` column names the market the way the node does:
+
+| Market | Example |
+|---|---|
+| Native perpetual | `BTC` |
+| HIP-3 perpetual | `xyz:SOXL` (the prefix is the DEX) |
+| Spot | `@123`, `PURR/USDC` |
+| Outcome | `#735001` |
+
+`hl.seed_markets` lists every market with its family and DEX.
 
 ## Verified L2 Order Book
 
@@ -44,7 +55,7 @@ Learn more in the [L4 Order Book](/hyperliquid/order-book) section.
 The Indexer also includes Binance Spot and USD-M Futures market data for instruments traded on Hyperliquid:
 
 - **Best bid and ask:** updates on every best bid/ask change.
-- **Order book depth:** 20 price levels per side, updated every 100 ms.
+- **Order book depth:** 20 price levels per side, updated every 100 ms. USD-M Futures only.
 - **Aggregated trades.**
 - **Instrument mapping:** Hyperliquid-to-Binance market mapping and multipliers.
 

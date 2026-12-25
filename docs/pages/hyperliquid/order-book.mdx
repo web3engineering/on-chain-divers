@@ -2,7 +2,7 @@
 
 The Hyperliquid Indexer provides order-level snapshots and incremental order book updates, together with aggregated and verified L2 order books.
 
-**L4 historical coverage:** rolling 7-day historical window.
+**L4 historical coverage:** from December 16, 2026. Incremental changes are kept for 21 days, snapshots for 30 days.
 
 ## Available Datasets
 
@@ -33,7 +33,9 @@ L2 data is reconstructed from the order-level snapshots and incremental changes.
 
 The `hl.l2_top20_verified` view filters the stored L2 dataset using the latest recorded validation result for each interval. Markets with recorded mismatches, and intervals without a matching validation record, are excluded.
 
-**L2 historical coverage:** 60-day rolling retention.
+The L2 dataset does not have a row for every block. A market gets a row at each snapshot height and at every block where its top 20 levels changed. The book of a market at block B is its last row with `block_number <= B`; a block without a row means the top 20 did not change.
+
+**L2 historical coverage:** from December 16, 2026, with 60-day rolling retention.
 
 ## Querying Order Book Data
 

@@ -5,10 +5,10 @@ Reference for the Hyperliquid Indexer. The ClickHouse connection provides access
 ## TL;DR
 
 - **Historical trade fills:** since July 27, 2025.
-- **L4 order book:** rolling 7-day historical window.
-- **L2 order book:** 60-day rolling retention.
-- **Order statuses:** 21-day rolling retention.
-- **TWAP statuses and funding payments:** since December 16, 2026.
+- **L4 order book:** since December 16, 2026. Incremental changes are kept for 21 days, snapshots for 30 days.
+- **L2 order book:** since December 16, 2026, with 60-day rolling retention.
+- **Order statuses:** since December 16, 2026, with 21-day rolling retention.
+- **Wallet-level fills, TWAP statuses and funding payments:** since December 16, 2026.
 - **Binance Spot & USD-M Futures:** 180-day rolling retention (data collection began December 17, 2026).
 
 All datasets are available directly through ClickHouse.
@@ -42,7 +42,7 @@ All datasets are available directly through ClickHouse.
 | Table | Purpose | Size |
 |---|---|---:|
 | `hl.funding_deltas` | Funding payments and rates | 1.45 GiB |
-| `hl.fill_fees` | Supplemental historical fee fields | 1.05 GiB |
+| `hl.fill_fees` | Builder, deployer and priority fee fields per fill | 1.05 GiB |
 
 ### Blocks and Events
 
@@ -72,7 +72,7 @@ All datasets are available directly through ClickHouse.
 |---|---|---:|
 | `binance.agg_trades` | Aggregated Binance trades | 5.16 GiB |
 | `binance.book_ticker` | Best bid and ask updates | 55.83 GiB |
-| `binance.depth20` | 20 price levels per side, 100 ms updates | 41.61 GiB |
+| `binance.depth20` | 20 price levels per side, 100 ms updates, USD-M Futures only | 41.61 GiB |
 | `binance.universe` | Hyperliquid-to-Binance market mapping | 178.45 KiB |
 | `binance.capture_stats` | Binance ingestion statistics | 600.68 KiB |
 
@@ -86,7 +86,7 @@ All datasets are available directly through ClickHouse.
 
 Order-level snapshots containing individual resting orders, wallet addresses, prices, sizes and timestamps.
 
-**Historical coverage:** L4 rolling 7-day historical window.
+**Historical coverage:** since December 16, 2026, with 30-day rolling retention.
 
 | Statistic | Value |
 |---|---|
@@ -120,7 +120,7 @@ Order-level snapshots containing individual resting orders, wallet addresses, pr
 
 Incremental order book changes at individual order level. Event types are new, update and remove.
 
-**Historical coverage:** L4 rolling 7-day historical window.
+**Historical coverage:** since December 16, 2026, with 21-day rolling retention.
 
 | Statistic | Value |
 |---|---|
@@ -145,10 +145,10 @@ Incremental order book changes at individual order level. Event types are new, u
 | `coin` | `LowCardinality(String)` | Market/instrument identifier. |
 | `side` | `Enum8('B' = 1, 'A' = 2)` | B = bid/buy; A = ask/sell. |
 | `px` | `Decimal(38, 10)` | Price. |
-| `kind` | `Enum8('new' = 1, 'update' = 2, 'remove' = 3)` | Event type enum: new, update, remove. New and remove observed. |
-| `new_sz` | `Nullable(Decimal(38, 10))` | New size field, nullable. |
-| `orig_sz` | `Nullable(Decimal(38, 10))` | Original size field. |
-| `insert_before` | `Nullable(UInt64)` | Nullable insertion reference. |
+| `kind` | `Enum8('new' = 1, 'update' = 2, 'remove' = 3)` | Event type: new, update or remove. Updates are about 0.5% of rows. |
+| `new_sz` | `Nullable(Decimal(38, 10))` | Size after the event: the size of a new order, or the remaining size after an update. Empty for remove. |
+| `orig_sz` | `Nullable(Decimal(38, 10))` | Size before an update. Empty for new and remove. |
+| `insert_before` | `Nullable(UInt64)` | Queue position hint on a new order: the order ID it was placed in front of. |
 
 ---
 
@@ -156,7 +156,9 @@ Incremental order book changes at individual order level. Event types are new, u
 
 Recommended L2 view for research. The reconstructed order book is checked against the next snapshot. The view joins l2_top20 to the latest validation result per seed_from and excludes markets listed in coins_mismatched, as well as intervals with no matching validation record.
 
-**Historical coverage:** 60-day rolling retention.
+A market gets a row at each snapshot height and at every block where its top 20 levels changed, not at every block. The book at block B is the last row with `block_number <= B`.
+
+**Historical coverage:** since December 16, 2026, with 60-day rolling retention.
 
 **Columns:**
 
@@ -192,17 +194,17 @@ Block-level trade fills available since July 27, 2025. Includes wallet address, 
 |---|---|---|
 | `utc_fill_dttm` | `DateTime64(3, 'UTC')` | UTC datetime of the fill (millisecond precision) |
 | `utc_fill_dt` | `Date` | UTC date of the fill (for partitioning) |
-| `fill_id` | `Int64` | Unique fill identifier |
+| `fill_id` | `Int64` | Trade identifier. The two sides of a trade share it, so it is not unique per row |
 | `fill_hash` | `String` | Hash of the fill |
-| `fill_type` | `String` | Type of fill (trade, liquidation, etc.) |
+| `fill_type` | `String` | Direction label: `Open Long`, `Close Long`, `Open Short`, `Close Short`, `Long > Short`, `Short > Long`, `Buy` and `Sell` (spot), `Settlement` and others |
 | `utc_block_dttm` | `DateTime64(9, 'UTC')` | UTC datetime of the block (nanosecond precision) |
 | `block_id` | `Int64` | HyperLiquid block number |
-| `block_tx_idx` | `UInt16` | Transaction index within the block |
+| `block_tx_idx` | `UInt16` | Sequence number of the fill within the block |
 | `wallet_address` | `String` | Wallet address of the trader |
-| `coin` | `String` | Trading pair symbol (e.g., BTC, ETH) |
+| `coin` | `String` | Market identifier (e.g., `BTC`, `xyz:SOXL`, `@123`) |
 | `price` | `Float64` | Execution price |
-| `size` | `Float64` | Fill size (in contracts) |
-| `side` | `String` | Trade side (Buy/Sell) |
+| `size` | `Float64` | Fill size, in units of the coin |
+| `side` | `String` | `B` = buy, `A` = sell |
 | `start_position` | `Float64` | Position size before fill |
 | `closed_pnl` | `Float64` | Realized PnL from this fill |
 | `order_id` | `Int64` | Order identifier |
@@ -216,9 +218,9 @@ Block-level trade fills available since July 27, 2025. Includes wallet address, 
 | `liquidation_mark_px` | `Nullable(Float64)` | Mark price at liquidation |
 | `liquidation_method` | `Nullable(String)` | Liquidation method used |
 | `twap_id` | `Nullable(Int64)` | TWAP order identifier |
-| `deployer_fee` | `Nullable(Float64)` | Deployer fee for spot tokens |
+| `deployer_fee` | `Nullable(Float64)` | Deployer fee, charged on HIP-3 builder-deployed markets |
 | `priority_gas` | `Nullable(Float64)` | Priority gas fee paid for inclusion (in USDC) |
-| `sub_builders` | `String` | Default: `''` |
+| `sub_builders` | `String` | Sub-builder list as raw JSON; empty when the fill has none |
 
 ---
 
@@ -253,19 +255,19 @@ Trade fills with separate records for each side, wallet, pre-fill position, real
 | `side` | `Enum8('B' = 1, 'A' = 2)` | B = bid/buy; A = ask/sell. |
 | `time_ms` | `UInt64` | Fill event timestamp in milliseconds. |
 | `start_position` | `Decimal(38, 10)` | Position before the trade. |
-| `dir` | `LowCardinality(String)` | Direction label. |
+| `dir` | `LowCardinality(String)` | Direction label: `Open Long`, `Close Long`, `Open Short`, `Close Short`, `Long > Short`, `Short > Long`; `Buy` and `Sell` on spot. |
 | `closed_pnl` | `Decimal(38, 10)` | Realized PnL. |
 | `hash` | `String` | Hash. |
 | `oid` | `UInt64` | Order identifier. |
 | `crossed` | `Bool` | Whether the fill was on the taker side. |
 | `fee` | `Decimal(38, 10)` | Trading fee. |
 | `fee_token` | `LowCardinality(String)` | Fee token. |
-| `tid` | `UInt64` | Trade identifier. |
+| `tid` | `UInt64` | Trade identifier, shared by the two sides of a trade. |
 | `cloid` | `Nullable(String)` | Client order identifier, nullable. |
 | `twap_id` | `Nullable(UInt64)` | TWAP identifier. |
 | `priority_gas` | `Nullable(Decimal(38, 10))` | Priority gas field. |
 | `builder_fee` | `Nullable(Decimal(38, 10))` | Builder fee. |
-| `deployer_fee` | `Nullable(Decimal(38, 10))` | Deployer fee. |
+| `deployer_fee` | `Nullable(Decimal(38, 10))` | Deployer fee, charged on HIP-3 builder-deployed markets. Filled since December 19, 2026; for earlier fills see `hl.fill_fees`. |
 | `builder` | `Nullable(String)` | Builder identifier. |
 
 ---
@@ -274,7 +276,7 @@ Trade fills with separate records for each side, wallet, pre-fill position, real
 
 Order status events and attributes.
 
-**Historical coverage:** 21-day rolling retention.
+**Historical coverage:** since December 16, 2026, with 21-day rolling retention.
 
 | Statistic | Value |
 |---|---|
@@ -291,29 +293,29 @@ Order status events and attributes.
 |---|---|---|
 | `block_number` | `UInt64` | Hyperliquid block number. |
 | `block_time` | `DateTime64(9, 'UTC')` | Block timestamp, UTC. |
-| `local_time` | `DateTime64(9, 'UTC')` | Local event timestamp. |
+| `local_time` | `DateTime64(9, 'UTC')` | Node wall-clock time when the event was written. |
 | `event_time` | `DateTime64(9, 'UTC')` | Event timestamp. |
 | `src_file` | `LowCardinality(String)` | Source file identifier. |
 | `src_line` | `UInt64` | Source line number. |
 | `ev_idx` | `UInt16` | Event index. |
 | `user` | `String` | Wallet address. |
-| `status` | `LowCardinality(String)` | Status label; supported values and meanings depend on table. |
+| `status` | `LowCardinality(String)` | Order status as the node reports it: `open`, `filled`, `canceled`, `reduceOnlyCanceled`, `selfTradeCanceled`, `triggered`, and rejections such as `badAloPxRejected`, `iocCancelRejected`, `perpMarginRejected`, `minTradeNtlRejected`. |
 | `coin` | `LowCardinality(String)` | Market/instrument identifier. |
 | `side` | `Enum8('B' = 1, 'A' = 2)` | B = bid/buy; A = ask/sell. |
 | `limit_px` | `Decimal(38, 10)` | Limit price. |
-| `sz` | `Decimal(38, 10)` | Order or fill size, depending on table. |
+| `sz` | `Decimal(38, 10)` | Remaining order size at this event. |
 | `orig_sz` | `Decimal(38, 10)` | Original order size field. |
 | `oid` | `UInt64` | Order identifier. |
 | `cloid` | `Nullable(String)` | Client order identifier, nullable. |
 | `order_ts_ms` | `UInt64` | Order timestamp in milliseconds. |
-| `tif` | `LowCardinality(Nullable(String))` | Time-in-force value. |
+| `tif` | `LowCardinality(Nullable(String))` | Time in force: `Alo` (post-only), `Gtc`, `Ioc`, `FrontendMarket`. |
 | `order_type` | `LowCardinality(String)` | Order type label. |
 | `reduce_only` | `Bool` | Reduce-only flag. |
 | `is_trigger` | `Bool` | Trigger order flag. |
 | `trigger_px` | `Decimal(38, 10)` | Trigger price. |
 | `trigger_condition` | `LowCardinality(String)` | Trigger condition label. |
 | `is_position_tpsl` | `Bool` | Position TP/SL flag. |
-| `children` | `String` | Serialized child data. |
+| `children` | `String` | Child orders (TP/SL) as raw JSON, usually `[]`. |
 | `hash` | `Nullable(String)` | Hash. |
 | `builder` | `Nullable(String)` | Builder identifier. |
 
@@ -344,12 +346,12 @@ TWAP status and execution progress fields.
 | `src_line` | `UInt64` | Source line number. |
 | `ev_idx` | `UInt16` | Event index. |
 | `twap_id` | `UInt64` | TWAP identifier. |
-| `status` | `LowCardinality(String)` | Status label; supported values and meanings depend on table. |
+| `status` | `LowCardinality(String)` | `activated`, `finished`, `terminated`, `waitingForTrigger` or `error`. |
 | `error` | `Nullable(String)` | Error field, nullable. |
 | `user` | `String` | Wallet address. |
 | `coin` | `LowCardinality(String)` | Market/instrument identifier. |
 | `side` | `Enum8('B' = 1, 'A' = 2)` | B = bid/buy; A = ask/sell. |
-| `sz` | `Decimal(38, 10)` | Order or fill size, depending on table. |
+| `sz` | `Decimal(38, 10)` | Total TWAP order size. |
 | `executed_sz` | `Decimal(38, 10)` | Executed size. |
 | `executed_ntl` | `Decimal(38, 10)` | Executed notional. |
 | `minutes` | `UInt32` | TWAP duration in minutes. |
@@ -396,7 +398,7 @@ Wallet-level funding payments and associated rates and position fields.
 
 ### hl.fill_fees
 
-Supplemental fee fields for fills before December 19, 2026, when those fee fields were added to hl.fills.
+Builder, deployer and priority fee fields for every fill since December 16, 2026. `hl.fills` carries the same fields only from December 19, 2026, so use this table for the first days.
 
 | Statistic | Value |
 |---|---|
@@ -476,7 +478,7 @@ Additional event categories and serialized payload.
 | `src_file` | `LowCardinality(String)` | Source file identifier. |
 | `src_line` | `UInt64` | Source line number. |
 | `ev_idx` | `UInt16` | Event index. |
-| `kind` | `LowCardinality(String)` | Event category; meanings depend on table. |
+| `kind` | `LowCardinality(String)` | Event category: `LedgerUpdate`, `Funding`, `Delegation`, `CDeposit`, `CWithdrawal`, `ValidatorRewards`, `DelegatorRewards`, `CreateSubAccount` and others. |
 | `hash` | `String` | Hash. |
 | `payload` | `String` | Serialized payload. |
 
@@ -528,7 +530,7 @@ Recorded validation results between consecutive order book snapshots. The recons
 |---|---|---|
 | `seed_from` | `UInt64` | Starting seed reference. |
 | `seed_to` | `UInt64` | Ending seed reference. |
-| `status` | `LowCardinality(String)` | Status label; supported values and meanings depend on table. |
+| `status` | `LowCardinality(String)` | Validation result; `ok` when the reconstructed book equals the next snapshot. |
 | `orders_checked` | `UInt64` | Count of orders checked during validation. |
 | `orders_matched` | `UInt64` | Count of matched orders. |
 | `orders_mismatched` | `UInt64` | Count of mismatched orders. |
@@ -551,7 +553,7 @@ Recorded validation results between consecutive order book snapshots. The recons
 
 ### hl.ingest_coverage
 
-Ingestion log with source offsets and block ranges; lost_tail records identify missing segments. This log can be used to investigate coverage gaps.
+Ingestion log with source offsets and block ranges; Every loaded segment has status `ok`; a `lost_tail` record would mark a missing segment. This log can be used to investigate coverage gaps.
 
 | Statistic | Value |
 |---|---|
@@ -574,7 +576,7 @@ Ingestion log with source offsets and block ranges; lost_tail records identify m
 | `line_to` | `UInt64` | End source line. |
 | `block_from` | `UInt64` | Starting block. |
 | `block_to` | `UInt64` | Ending block. |
-| `status` | `LowCardinality(String)` | Status label; supported values and meanings depend on table. |
+| `status` | `LowCardinality(String)` | `ok` for a loaded segment, `lost_tail` for a missing one. |
 | `loaded_at` | `DateTime64(3, 'UTC')` | Timestamp when ingestion coverage was recorded. |
 
 ---
@@ -583,7 +585,9 @@ Ingestion log with source offsets and block ranges; lost_tail records identify m
 
 Stored top-20 price-level order book data underlying hl.l2_top20_verified. For research requiring the recorded validation filter, query hl.l2_top20_verified instead.
 
-**Historical coverage:** 60-day rolling retention.
+A market gets a row at each snapshot height and at every block where its top 20 levels changed, not at every block. The book at block B is the last row with `block_number <= B`.
+
+**Historical coverage:** since December 16, 2026, with 60-day rolling retention.
 
 | Statistic | Value |
 |---|---|
@@ -697,7 +701,7 @@ Best bid and ask updates on each change, including price, quantity, exchange tim
 
 ### binance.depth20
 
-Binance order book depth with 20 price levels per side, updated every 100 ms.
+Binance USD-M Futures order book depth with 20 price levels per side, updated every 100 ms. Spot depth is not collected.
 
 | Statistic | Value |
 |---|---|
