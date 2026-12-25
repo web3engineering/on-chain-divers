@@ -19,8 +19,8 @@ All datasets are available directly through ClickHouse.
 
 | Table | Purpose | Size |
 |---|---|---:|
-| `hl.book_seeds` | Order-level snapshots | 10.66 GiB |
-| `hl.book_diffs` | Incremental order book changes | 113.86 GiB |
+| `hl.book_seeds` | Order-level snapshots | 13.69 GiB |
+| `hl.book_diffs` | Incremental order book changes | 138.06 GiB |
 
 ### L2 Order Book
 
@@ -32,48 +32,48 @@ All datasets are available directly through ClickHouse.
 
 | Table | Purpose | Size |
 |---|---|---:|
-| `hl.raw_node_fills_by_block` | Historical block-level trade fills | 331.58 GiB |
-| `hl.fills` | Wallet-level trade executions | 4.82 GiB |
-| `hl.order_statuses` | Order lifecycle events | 366.58 GiB |
-| `hl.twap_statuses` | TWAP status and execution progress | 6.14 MiB |
+| `hl.raw_node_fills_by_block` | Historical block-level trade fills | 332.89 GiB |
+| `hl.fills` | Wallet-level trade executions | 5.98 GiB |
+| `hl.order_statuses` | Order lifecycle events | 446.28 GiB |
+| `hl.twap_statuses` | TWAP status and execution progress | 7.61 MiB |
 
 ### Funding and Fees
 
 | Table | Purpose | Size |
 |---|---|---:|
-| `hl.funding_deltas` | Funding payments and rates | 1.45 GiB |
-| `hl.fill_fees` | Builder, deployer and priority fee fields per fill | 1.05 GiB |
+| `hl.funding_deltas` | Funding payments and rates | 1.86 GiB |
+| `hl.fill_fees` | Builder, deployer and priority fee fields per fill | 1.29 GiB |
 
 ### Blocks and Events
 
 | Table | Purpose | Size |
 |---|---|---:|
-| `hl.blocks` | Block metadata and node-side timing | 245.13 MiB |
-| `hl.misc_events` | Additional node event payloads | 103.96 MiB |
+| `hl.blocks` | Block metadata and node-side timing | 304.89 MiB |
+| `hl.misc_events` | Additional node event payloads | 130.40 MiB |
 
 ### Market Metadata and Data Quality
 
 | Table | Purpose | Size |
 |---|---|---:|
-| `hl.seed_markets` | Snapshot market metadata | 3.42 MiB |
-| `hl.l2_intervals` | Reconstruction validation results | 46.97 KiB |
+| `hl.seed_markets` | Snapshot market metadata | 4.29 MiB |
+| `hl.l2_intervals` | Reconstruction validation results | 55.41 KiB |
 
 ### Supporting Tables
 
 | Table | Purpose | Size |
 |---|---|---:|
-| `hl.l2_top20` | Stored L2 data underlying the verified view | 58.63 GiB |
+| `hl.l2_top20` | Stored L2 data underlying the verified view | 71.74 GiB |
 
 ### Binance Market Data
 
 | Table | Purpose | Size |
 |---|---|---:|
-| `binance.agg_trades` | Aggregated Binance trades | 5.16 GiB |
-| `binance.book_ticker` | Best bid and ask updates | 55.83 GiB |
-| `binance.depth20` | 20 price levels per side, 100 ms updates, USD-M Futures only | 41.61 GiB |
-| `binance.universe` | Hyperliquid-to-Binance market mapping | 178.45 KiB |
+| `binance.agg_trades` | Aggregated Binance trades | 6.34 GiB |
+| `binance.book_ticker` | Best bid and ask updates | 71.06 GiB |
+| `binance.depth20` | 20 price levels per side, 100 ms updates, USD-M Futures only | 52.85 GiB |
+| `binance.universe` | Hyperliquid-to-Binance market mapping | 219.38 KiB |
 
-*Storage sizes reflect the December 24, 2026 metadata snapshot and change over time.*
+*Row counts and sizes are read from the database at each site build; last updated 2026-12-25 21:48 UTC.*
 
 ## Table reference
 
@@ -88,8 +88,8 @@ Order-level snapshots containing individual resting orders, wallet addresses, pr
 | Statistic | Value |
 |---|---|
 | Engine | MergeTree |
-| Rows | 414,800,041 |
-| Size | 10.66 GiB |
+| Rows | 533,008,253 |
+| Size | 13.69 GiB |
 | Partition Key | `toDate(seed_time)` |
 | Sorting Key | `seed_height, coin, side, px, oid` |
 | Primary Key | `seed_height, coin, side, px, oid` |
@@ -122,8 +122,8 @@ Incremental order book changes at individual order level. Event types are new, u
 | Statistic | Value |
 |---|---|
 | Engine | MergeTree |
-| Rows | 6,723,944,741 |
-| Size | 113.86 GiB |
+| Rows | 8,134,302,215 |
+| Size | 138.06 GiB |
 | Partition Key | `toDate(block_time)` |
 | Sorting Key | `coin, block_number, src_file, src_line, ev_idx` |
 | Primary Key | `coin, block_number, src_file, src_line, ev_idx` |
@@ -179,8 +179,8 @@ Block-level trade fills available since July 27, 2025. Includes wallet address, 
 | Statistic | Value |
 |---|---|
 | Engine | ReplacingMergeTree |
-| Rows | 4,486,222,802 |
-| Size | 331.58 GiB |
+| Rows | 4,502,816,611 |
+| Size | 332.89 GiB |
 | Partition Key | `utc_fill_dt` |
 | Sorting Key | `block_id, block_tx_idx` |
 | Primary Key | `block_id, block_tx_idx` |
@@ -230,8 +230,8 @@ Trade fills with separate records for each side, wallet, pre-fill position, real
 | Statistic | Value |
 |---|---|
 | Engine | MergeTree |
-| Rows | 69,631,047 |
-| Size | 4.82 GiB |
+| Rows | 86,224,856 |
+| Size | 5.98 GiB |
 | Partition Key | `toDate(block_time)` |
 | Sorting Key | `coin, user, block_number, src_line, ev_idx` |
 | Primary Key | `coin, user, block_number, src_line, ev_idx` |
@@ -278,8 +278,8 @@ Order status events and attributes.
 | Statistic | Value |
 |---|---|
 | Engine | MergeTree |
-| Rows | 8,384,286,774 |
-| Size | 366.58 GiB |
+| Rows | 10,224,367,253 |
+| Size | 446.28 GiB |
 | Partition Key | `toDate(block_time)` |
 | Sorting Key | `user, block_number, src_line, ev_idx` |
 | Primary Key | `user, block_number, src_line, ev_idx` |
@@ -327,8 +327,8 @@ TWAP status and execution progress fields.
 | Statistic | Value |
 |---|---|
 | Engine | MergeTree |
-| Rows | 213,557 |
-| Size | 6.14 MiB |
+| Rows | 267,194 |
+| Size | 7.61 MiB |
 | Partition Key | `toYYYYMM(block_time)` |
 | Sorting Key | `twap_id, block_number, src_line, ev_idx` |
 | Primary Key | `twap_id, block_number, src_line, ev_idx` |
@@ -369,8 +369,8 @@ Wallet-level funding payments and associated rates and position fields.
 | Statistic | Value |
 |---|---|
 | Engine | MergeTree |
-| Rows | 65,671,723 |
-| Size | 1.45 GiB |
+| Rows | 84,189,490 |
+| Size | 1.86 GiB |
 | Partition Key | `toYYYYMM(block_time)` |
 | Sorting Key | `coin, block_number, user, delta_idx` |
 | Primary Key | `coin, block_number, user, delta_idx` |
@@ -400,8 +400,8 @@ Builder, deployer and priority fee fields for every fill since December 16, 2026
 | Statistic | Value |
 |---|---|
 | Engine | MergeTree |
-| Rows | 38,748,228 |
-| Size | 1.05 GiB |
+| Rows | 47,781,406 |
+| Size | 1.29 GiB |
 | Partition Key | `toDate(block_time)` |
 | Sorting Key | `coin, user, block_number, src_line, ev_idx` |
 | Primary Key | `coin, user, block_number, src_line, ev_idx` |
@@ -434,8 +434,8 @@ Block metadata and node-side timing.
 | Statistic | Value |
 |---|---|
 | Engine | ReplacingMergeTree |
-| Rows | 9,646,368 |
-| Size | 245.13 MiB |
+| Rows | 12,000,784 |
+| Size | 304.89 MiB |
 | Partition Key | `toYYYYMM(block_time)` |
 | Sorting Key | `block_number` |
 | Primary Key | `block_number` |
@@ -460,8 +460,8 @@ Additional event categories and serialized payload.
 | Statistic | Value |
 |---|---|
 | Engine | MergeTree |
-| Rows | 958,289 |
-| Size | 103.96 MiB |
+| Rows | 1,192,201 |
+| Size | 130.40 MiB |
 | Partition Key | `toYYYYMM(block_time)` |
 | Sorting Key | `kind, block_number, src_line, ev_idx` |
 | Primary Key | `kind, block_number, src_line, ev_idx` |
@@ -488,8 +488,8 @@ Market metadata associated with seed heights: price and size precision, market f
 | Statistic | Value |
 |---|---|
 | Engine | MergeTree |
-| Rows | 1,542,318 |
-| Size | 3.42 MiB |
+| Rows | 1,989,754 |
+| Size | 4.29 MiB |
 | Sorting Key | `coin, seed_height` |
 | Primary Key | `coin, seed_height` |
 
@@ -516,8 +516,8 @@ Recorded validation results between consecutive order book snapshots. The recons
 | Statistic | Value |
 |---|---|
 | Engine | ReplacingMergeTree |
-| Rows | 848 |
-| Size | 46.97 KiB |
+| Rows | 1,083 |
+| Size | 55.41 KiB |
 | Sorting Key | `seed_from, seed_to` |
 | Primary Key | `seed_from, seed_to` |
 
@@ -559,8 +559,8 @@ A market gets a row at each snapshot height and at every block where its top 20 
 | Statistic | Value |
 |---|---|
 | Engine | ReplacingMergeTree |
-| Rows | 731,601,940 |
-| Size | 58.63 GiB |
+| Rows | 905,203,499 |
+| Size | 71.74 GiB |
 | Partition Key | `toDate(block_time)` |
 | Sorting Key | `coin, block_number` |
 | Primary Key | `coin, block_number` |
@@ -585,8 +585,8 @@ Aggregated trade executions for Binance Spot and USD-M futures instruments match
 | Statistic | Value |
 |---|---|
 | Engine | MergeTree |
-| Rows | 196,300,339 |
-| Size | 5.16 GiB |
+| Rows | 240,188,427 |
+| Size | 6.34 GiB |
 | Partition Key | `toDate(recv_time)` |
 | Sorting Key | `market, symbol, trade_time, agg_id` |
 | Primary Key | `market, symbol, trade_time, agg_id` |
@@ -617,8 +617,8 @@ Best bid and ask updates on each change, including price, quantity, exchange tim
 | Statistic | Value |
 |---|---|
 | Engine | MergeTree |
-| Rows | 3,342,876,254 |
-| Size | 55.83 GiB |
+| Rows | 4,262,149,825 |
+| Size | 71.06 GiB |
 | Partition Key | `toDate(recv_time)` |
 | Sorting Key | `market, symbol, recv_time, update_id` |
 | Primary Key | `market, symbol, recv_time, update_id` |
@@ -648,8 +648,8 @@ Binance USD-M Futures order book depth with 20 price levels per side, updated ev
 | Statistic | Value |
 |---|---|
 | Engine | MergeTree |
-| Rows | 538,838,830 |
-| Size | 41.61 GiB |
+| Rows | 693,585,842 |
+| Size | 52.85 GiB |
 | Partition Key | `toDate(recv_time)` |
 | Sorting Key | `market, symbol, recv_time` |
 | Primary Key | `market, symbol, recv_time` |
@@ -679,8 +679,8 @@ Mapping between Hyperliquid coins and Binance symbols, including instrument mult
 | Statistic | Value |
 |---|---|
 | Engine | MergeTree |
-| Rows | 12,365 |
-| Size | 178.45 KiB |
+| Rows | 16,161 |
+| Size | 219.38 KiB |
 | Sorting Key | `market, symbol, discovered_at` |
 | Primary Key | `market, symbol, discovered_at` |
 

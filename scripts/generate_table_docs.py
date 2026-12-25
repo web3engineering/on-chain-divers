@@ -32,6 +32,8 @@ from typing import Any, Dict, List, Optional, Set
 import yaml
 from dotenv import dotenv_values
 
+import refresh_hyperliquid_tables
+
 from clickhouse_accessors import (
     ClickHouseAccessor,
     HyperLiquidAccessor,
@@ -107,6 +109,10 @@ SOLANA_TABLES_WHITELIST: Set[str] = {
     "orca_whirlpool_pools",
     "orca_whirlpool_swaps",
     "pumpswap_failed_swaps",
+    "indexer3_jito_tips_long",
+    "indexer3_round_markers",
+    "solana_validators",
+    "solana_validators_current",
 }
 
 POLYMARKET_TABLES_WHITELIST: Set[str] = {
@@ -177,11 +183,6 @@ TABLE_EXCLUSIONS: Dict[str, Set[str]] = {
         "indexer3_token_twitter_dist",
         "indexer3_twitter_accounts",
         "indexer3_twitter_accounts_dist",
-        # Appeared on 2026-12-25; not reviewed for publication yet.
-        "indexer3_jito_tips_long",
-        "indexer3_round_markers",
-        "solana_validators",
-        "solana_validators_current",
     },
     "polymarket": {
         "polymarket_order_filled",
@@ -1131,8 +1132,8 @@ def main():
             "accessor_class": PolymarketAccessor,
             "use_slot_optimization": False,
         },
-        # docs/pages/hyperliquid/tables.mdx is written by hand since 2026-12-25: it documents the hl.* and
-        # binance.* databases of the Hyperliquid research server, which this generator does not read.
+        # docs/pages/hyperliquid/tables.mdx is written by hand (hl.* and binance.* on the Hyperliquid
+        # research server); refresh_hyperliquid_tables.py below updates its numbers and checks coverage.
         {
             "name": "robinhood",
             "display_name": "Robinhood Chain Tables",
@@ -1201,6 +1202,18 @@ def main():
         finally:
             if accessor:
                 accessor.disconnect()
+
+    print("\nProcessing Hyperliquid Tables...")
+    try:
+        refresh_hyperliquid_tables.refresh(env_path=ENV_PATH)
+        print(f"  Refreshed: {refresh_hyperliquid_tables.PAGE}")
+    except Exception as e:
+        # Outside strict mode the committed page stays as it is.
+        generation_errors.append("hyperliquid")
+        print(f"  Error refreshing hyperliquid: {exception_label(e)}")
+        if isinstance(e, refresh_hyperliquid_tables.HyperliquidPageError):
+            for line in str(e).split("\n"):
+                print(f"    {line}")
 
     if generation_errors and strict_generation:
         print("\nERROR: Documentation generation failed for:")

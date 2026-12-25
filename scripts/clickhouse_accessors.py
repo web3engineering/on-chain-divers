@@ -148,6 +148,15 @@ class HyperLiquidAccessor(ClickHouseAccessor):
         self.client = None
 
 
+class HyperliquidResearchAccessor(ClickHouseAccessor):
+    """Access the Hyperliquid research server (hl and binance databases)."""
+
+    host_key = "HL_L4_CLICKHOUSE_HOST"
+    port_key = "HL_L4_CLICKHOUSE_PORT"
+    username_key = "HL_L4_CLICKHOUSE_USER"
+    password_key = "HL_L4_CLICKHOUSE_PASSWORD"
+
+
 class PolymarketAccessor(ClickHouseAccessor):
     """Access Polymarket data using its dedicated credentials."""
 
