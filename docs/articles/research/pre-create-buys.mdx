@@ -1,6 +1,6 @@
 ---
 title: Buying a token before it exists. Who knows a Pump.fun create in advance
-description: A sniper wallet that turns over about $4 million a month on Pump.fun sends buys for tokens that have not been created yet. Failed transactions are in our index, so those buys can be counted. We take every launch that somebody tried to buy before its create and split it by the three places a create can leak from, the landing service, the validator that built the block and the validator before it. Every query on the page is run on each build.
+description: A sniper wallet that turns over about $4 million a month on Pump.fun sends buys for tokens that have not been created yet. Failed transactions are in our index, so those buys can be counted. We take every launch that somebody tried to buy before its create and split it by the places a create can leak from, the launch tool, the landing service and the validator that built the block. Every query on the page is run on each build.
 ---
 
 import { Article, Kicker, Dek, Meta, Note, Example, ExampleResult, Takeaways, NextReads, ArticleCTA } from '../../components/article/Article'
@@ -81,8 +81,7 @@ A create passes through four kinds of hands before it is in a block:
   the creator has even signed. Some of them can leak too.
 - **The RPC provider** the launch tool sends it to.
 - **The landing service** that forwards it to the leader for a small tip.
-- **The validator.** The leader that builds the block, and often the leader before it, because a transaction sent
-  near the end of one leader's slots is forwarded to the next one.
+- **The validator** that builds the block.
 
 The first two leave no trace on chain. The other two do: the tip in the create names the landing service, and the
 block names the validator. A launch tool usually sends through one landing service, so the tip is also the best
@@ -117,13 +116,7 @@ These wallets hunt serial launchers, creators that make 50 to 200 tokens a week,
 tools that tip Hello Moon. So the column may belong to the service or to the tools that use it; the next section
 separates the two. Our wallet never tips Hello Moon itself.
 
-A create sent near the end of one leader's slots also reaches the next leader. So the same grid again, where the row
-is the validator that led the four slots just before the block with the create:
-
-{python example: examples/research/pre_create_buys/heat_previous.py | pinned | fold | view=heatmap | x=creator_tipped | xOrder=column | y=validator | yOrder=row | value=per_1000 | xLabel="Landing service tipped in the create" | yLabel="Validator" | unit="per 1,000 launches" | total=no}
-
-The same picture: one column, 10 to 20 per thousand on every validator, and no row. Failed buys before the create
-point at how the create was sent. They do not point at any validator, as leader or as the leader before.
+Failed buys before the create point at how the create was sent. They do not point at any validator.
 
 ## The tool or the service?
 
@@ -340,9 +333,8 @@ So the stakers are not told, and they are not paid. If we missed a page, tell us
       Every other kind is bought early several times more often when it goes through Hello Moon.
     </>,
     <>
-      <strong>The landing service shows, the previous leader does not.</strong> Creates that tip Hello Moon are 11%
-      of launches and 72% of those bought before the create. No validator stands out, as leader or as the leader
-      before.
+      <strong>The landing service shows, the validator does not.</strong> Creates that tip Hello Moon are 11% of
+      launches and 72% of those bought before the create. No validator stands out.
     </>,
     <>
       <strong>Two wallets are early on two validators.</strong> Buys that land right behind the create are several

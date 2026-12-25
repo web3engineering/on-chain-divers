@@ -1,7 +1,7 @@
 {
  "example": "examples/research/pre_create_buys/heat_leader.py",
- "sha256": "93a2ef81d2fa661f2c6091b1195302e5228c5b3c10a5088036f9d1713e537158",
- "ran_at": "2026-12-24 23:03 UTC",
+ "sha256": "67947f242f83a7fc527a9a988a028602ffafd165a7fab4b26670939e1d50d48d",
+ "ran_at": "2026-12-25 01:22 UTC",
  "columns": [
   "validator",
   "creator_tipped",

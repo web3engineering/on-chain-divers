@@ -3,11 +3,8 @@ service the creator tipped. 17 Dec to 24 Dec 2026 UTC.
 
 A launch counts when some wallet has a buy of the token in a block before the create, or
 earlier in the same block. The creator and wallets seen on fewer than three creators are
-left out. Each cell is: of the launches this validator handled whose create tipped this
+left out. Each cell is: of the launches in blocks built by this validator whose create tipped this
 service, how many per thousand were bought before the create.
-
-`heat("leader")` takes the validator that built the block with the create.
-`heat("previous")` takes the validator that led the four slots just before that block.
 
 The validator is the one that received the block reward (`solana_blocks.validator`); names
 come from the on-chain validator info, saved on 24 Dec 2026. The twelve validators with the
@@ -23,10 +20,9 @@ NAMES = json.loads((ocd.ROOT / "examples/research/pre_create_buys/validator_name
 SERVICES = ["Hello Moon", "other tip services", "no tip"]
 
 
-def heat(role: str) -> list[dict]:
-    slot = "l.cslot" if role == "leader" else "toUInt32(l.cslot - l.cslot % 4 - 1)"
+def heat() -> list[dict]:
     found = ocd.query(
-        f"""
+        """
         WITH
             toDateTime('2026-12-17 00:00:00', 'UTC') AS t_from,
             toDateTime('2026-12-24 00:00:00', 'UTC') AS t_to,
@@ -61,7 +57,7 @@ def heat(role: str) -> list[dict]:
         SELECT k.v AS validator, l.service AS service, count() AS launches,
             countIf(l.mint IN (SELECT mint FROM hit)) AS bought_before_create
         FROM launches AS l
-        LEFT JOIN blocks AS k ON k.slot = {slot}
+        LEFT JOIN blocks AS k ON k.slot = l.cslot
         GROUP BY validator, service
         """
     )
@@ -87,4 +83,4 @@ def heat(role: str) -> list[dict]:
 
 
 if __name__ == "__main__":
-    ocd.show(heat("leader"))
+    ocd.show(heat())
