@@ -1,0 +1,44 @@
+# L4 Order Book
+
+The Hyperliquid Indexer provides order-level snapshots and incremental order book updates, together with aggregated and verified L2 order books.
+
+**L4 historical coverage:** rolling 7-day historical window.
+
+## Available Datasets
+
+| Table | Description |
+|---|---|
+| `hl.book_seeds` | Order-level snapshots, including individual order IDs, wallet addresses, sides, prices and sizes |
+| `hl.book_diffs` | Incremental order-level changes: new, update and remove events |
+| `hl.order_statuses` | Order lifecycle events and order attributes |
+| `hl.seed_markets` | Market metadata associated with snapshots, including market types, DEX identifiers and precision |
+| `hl.l2_top20_verified` | Verified L2 price-level order book data |
+| `hl.l2_intervals` | Reconstruction validation results between snapshots |
+
+## L4 vs. L2
+
+L4 data describes individual orders in the order book. Multiple orders can occupy the same price level and can be studied separately by order identifier.
+
+L2 data groups orders by price level. The L2 dataset includes up to 20 bid and 20 ask levels, with the price, aggregated size and order count at each level.
+
+## Snapshots and Incremental Changes
+
+A snapshot represents the recorded order book at a specific block height. Incremental changes describe individual order book events associated with subsequent blocks.
+
+Snapshots and incremental changes provide the source data for reconstructing order book state over time. Reconstruction must preserve order identity and apply changes in the correct sequence. For a directly queryable book, use the verified L2 view.
+
+## Verified L2 Order Book
+
+L2 data is reconstructed from the order-level snapshots and incremental changes. The reconstructed order book is compared with the next snapshot, and markets with detected mismatches are recorded in `hl.l2_intervals`.
+
+The `hl.l2_top20_verified` view filters the stored L2 dataset using the latest recorded validation result for each interval. Markets with recorded mismatches, and intervals without a matching validation record, are excluded.
+
+**L2 historical coverage:** 60-day rolling retention.
+
+## Querying Order Book Data
+
+Use `hl.seed_markets` to identify a recent snapshot for your market, then query `hl.book_seeds` by snapshot height and UTC date. Use the verified L2 view to inspect aggregated order book levels and calculate bid-ask spreads.
+
+See the [L4 snapshot and L2 spread examples](/hyperliquid/examples) for SQL queries, and the [Table Reference](/hyperliquid/tables) for column definitions.
+
+For an applied research example, see [Anatomy of the ZEC Breakout](/research/zec-breakout).

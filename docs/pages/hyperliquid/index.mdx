@@ -1,46 +1,82 @@
-# HyperLiquid indexer
+# Hyperliquid Indexer
 
-The HyperLiquid database exposes raw block fills together with derived order and
-wallet views.
+OnChain Divers provides historical and order-level Hyperliquid market data directly through ClickHouse. Historical trade fills date back to July 2025.
 
-| Table | Purpose |
-| --- | --- |
-| `raw_node_fills_by_block` | Fill time, wallet, coin, price, size, side, PnL, fee, TWAP, builder and liquidation context |
-| `agg_fulfilled_order` | Fill-level activity aggregated by fulfilled order |
-| `view_perpetual_wallet` | Current perpetual wallet state |
-| `view_wallet_position` | Current wallet positions |
-| `perp_dex_meta` | Perpetual DEX namespaces, deployers, collateral token and asset counts |
-| `outcome_meta` | Outcome markets, side templates, attributes, quote assets and question links |
-| `outcome_coin_meta` | Query-time mapping from outcome fill coin identifiers to resolved side names and metadata |
-| `outcome_question_meta` | Questions with named, settled and fallback outcome identifiers |
-| `outcome_deployer_meta` | Outcome deployer and venue metadata |
+Our datasets combine trade fills, L4 and L2 order book data, order lifecycle events, TWAP statuses, funding payments, and Binance market data for cross-exchange research.
 
-## Outcome and DEX metadata
+## Available Data
 
-Join `raw_node_fills_by_block.coin` to `outcome_coin_meta.coin` to label outcome
-fills. The view expands each outcome into its sides, starting at side index
-zero, and formats the coin as `'#' + toString(outcome * 10 + side)`. It resolves
-side-name templates using the outcome's attributes and reads the latest
-`outcome_meta` records with `FINAL`.
+| Dataset | Description |
+|---|---|
+| Trade Fills | Individual trade executions with block-level context, prices, sizes, fees, wallet addresses, order IDs, and realized PnL |
+| L4 Order Book | Individual order snapshots and incremental order book updates |
+| L2 Order Book | Aggregated order book data with up to 20 price levels per side |
+| Order Statuses | Order lifecycle events |
+| TWAP | TWAP-linked trade executions and TWAP status events |
+| Funding Payments | Funding payment data |
+| Wallet & Position Data | Wallet-level trade executions, pre-trade positions, realized PnL, fees, and order identifiers for custom wallet and position analysis |
+| Blocks & Events | Block metadata and additional node events |
+| Market Metadata | Market types, DEX identifiers, and price and size precision |
 
-The outcome, question, deployer and perpetual DEX metadata tables use
-`ReplacingMergeTree`. Query them with `FINAL`, or select the latest `updated_at`
-for each documented sorting key, when you need their current state.
+## Historical Coverage
 
-## Historical order books
+- **Trade fills:** from July 27, 2025.
+- **L4 Order Book:** rolling 7-day historical window.
+- **L2 Order Book:** 60-day rolling retention.
+- **Order statuses:** 21-day rolling retention.
+- **TWAP statuses and funding payments:** from December 16, 2026.
+- **Binance market data:** from December 17, 2026, with 180-day rolling retention.
 
-The raw recovery format begins with an order-level `book_snapshot` and continues
-with `book_diff` records. Replaying by order ID is important: a remove or partial
-update cannot be reconstructed reliably from aggregate price levels alone.
+## Market Coverage
 
-OnchainDivers provides access to high-precision HyperLiquid order books through
-raw MessagePack checkpoints and compressed order-level diff streams. This makes
-it possible to reconstruct the historical BTC perpetual book—including best
-bid, best ask, spread, live order count, and depth near the midpoint—at precise
-times rather than relying on coarse candles or aggregated trades.
+Hyperliquid data covers native perpetual futures, spot markets, HIP-3 builder-deployed perpetual markets and outcome markets. Coverage varies by dataset and market.
 
-Credentials and optional archive locations are supplied through `.env`; no
-deployment address is included in this site.
+## Verified L2 Order Book
 
-- [Verified examples and order-book replay](/hyperliquid/examples)
-- [Live table reference](/hyperliquid/tables)
+L2 order book data is reconstructed from L4 order book snapshots and incremental updates.
+
+The reconstructed order book is checked against the next snapshot. Markets that fail this verification are excluded from the corresponding intervals in the `hl.l2_top20_verified` view.
+
+Learn more in the [L4 Order Book](/hyperliquid/order-book) section.
+
+## Cross-Exchange Market Data
+
+The Indexer also includes Binance Spot and USD-M Futures market data for instruments traded on Hyperliquid:
+
+- **Best bid and ask:** updates on every best bid/ask change.
+- **Order book depth:** 20 price levels per side, updated every 100 ms.
+- **Aggregated trades.**
+- **Instrument mapping:** Hyperliquid-to-Binance market mapping and multipliers.
+
+Binance data includes exchange timestamps and local receive timestamps with microsecond resolution. Data is collected in Tokyo alongside our Hyperliquid node.
+
+Both datasets can be queried within the same ClickHouse environment, enabling cross-exchange market research without downloading and managing separate datasets.
+
+## Direct ClickHouse Access
+
+All data is stored in our hosted ClickHouse database. You get direct, read-only SQL access to the datasets.
+
+There is no need to download large Parquet files, set up your own database, or maintain a local data pipeline before starting your research.
+
+Run queries, filter and aggregate data on the server, and export only the results you need.
+
+Connect your favorite AI agent (Claude Code, Codex, etc.) to ClickHouse and start exploring data, running queries, and testing hypotheses.
+
+## Use Cases
+
+- Market microstructure research
+- Trading strategy backtesting
+- Order book and liquidity analysis
+- Order lifecycle analysis
+- Wallet and trader behavior analysis
+- Position and PnL analysis
+- Cross-exchange lead-lag analysis
+- Price discovery research
+- Quantitative and machine learning research
+
+## Explore the Indexer
+
+- [Getting Started](/hyperliquid/getting-started)
+- [L4 Order Book](/hyperliquid/order-book)
+- [Query Examples](/hyperliquid/examples)
+- [Table Reference](/hyperliquid/tables)
