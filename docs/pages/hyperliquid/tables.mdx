@@ -13,7 +13,7 @@ Reference for the Hyperliquid Indexer. The ClickHouse connection provides access
 
 All datasets are available directly through ClickHouse.
 
-## Tables and views (21)
+## Tables and views (18)
 
 ### L4 Order Book
 
@@ -57,14 +57,12 @@ All datasets are available directly through ClickHouse.
 |---|---|---:|
 | `hl.seed_markets` | Snapshot market metadata | 3.42 MiB |
 | `hl.l2_intervals` | Reconstruction validation results | 46.97 KiB |
-| `hl.ingest_coverage` | Ingestion coverage and gaps | 22.12 MiB |
 
 ### Supporting Tables
 
 | Table | Purpose | Size |
 |---|---|---:|
 | `hl.l2_top20` | Stored L2 data underlying the verified view | 58.63 GiB |
-| `hl.fill_fees_mv` | Internal fee materialized view | — |
 
 ### Binance Market Data
 
@@ -74,7 +72,6 @@ All datasets are available directly through ClickHouse.
 | `binance.book_ticker` | Best bid and ask updates | 55.83 GiB |
 | `binance.depth20` | 20 price levels per side, 100 ms updates, USD-M Futures only | 41.61 GiB |
 | `binance.universe` | Hyperliquid-to-Binance market mapping | 178.45 KiB |
-| `binance.capture_stats` | Binance ingestion statistics | 600.68 KiB |
 
 *Storage sizes reflect the December 24, 2026 metadata snapshot and change over time.*
 
@@ -551,36 +548,6 @@ Recorded validation results between consecutive order book snapshots. The recons
 
 ---
 
-### hl.ingest_coverage
-
-Ingestion log with source offsets and block ranges; Every loaded segment has status `ok`; a `lost_tail` record would mark a missing segment. This log can be used to investigate coverage gaps.
-
-| Statistic | Value |
-|---|---|
-| Engine | MergeTree |
-| Rows | 689,179 |
-| Size | 22.12 MiB |
-| Partition Key | `toYYYYMM(loaded_at)` |
-| Sorting Key | `feed, src_file, off_from` |
-| Primary Key | `feed, src_file, off_from` |
-
-**Columns:**
-
-| Column | Type | Description |
-|---|---|---|
-| `feed` | `LowCardinality(String)` | Source feed label. |
-| `src_file` | `String` | Source file identifier. |
-| `off_from` | `UInt64` | Start source offset. |
-| `off_to` | `UInt64` | End source offset. |
-| `line_from` | `UInt64` | Start source line. |
-| `line_to` | `UInt64` | End source line. |
-| `block_from` | `UInt64` | Starting block. |
-| `block_to` | `UInt64` | Ending block. |
-| `status` | `LowCardinality(String)` | `ok` for a loaded segment, `lost_tail` for a missing one. |
-| `loaded_at` | `DateTime64(3, 'UTC')` | Timestamp when ingestion coverage was recorded. |
-
----
-
 ### hl.l2_top20
 
 Stored top-20 price-level order book data underlying hl.l2_top20_verified. For research requiring the recorded validation filter, query hl.l2_top20_verified instead.
@@ -608,31 +575,6 @@ A market gets a row at each snapshot height and at every block where its top 20 
 | `interval_from` | `UInt64` | Reference to the interval start; joins to l2_intervals.seed_from. |
 | `bids` | `Array(Tuple(px Decimal(38, 10), sz Decimal(38, 10), n UInt32))` | Bid levels, each containing price (px), aggregated size (sz) and order count (n). |
 | `asks` | `Array(Tuple(px Decimal(38, 10), sz Decimal(38, 10), n UInt32))` | Ask levels, each containing price (px), aggregated size (sz) and order count (n). |
-
----
-
-### hl.fill_fees_mv
-
-Materialized view supporting hl.fill_fees.
-
-**Columns:**
-
-| Column | Type | Description |
-|---|---|---|
-| `block_number` | `UInt64` | Hyperliquid block number. |
-| `block_time` | `DateTime64(9, 'UTC')` | Block timestamp, UTC. |
-| `src_file` | `LowCardinality(String)` | Source file identifier. |
-| `src_line` | `UInt64` | Source line number. |
-| `ev_idx` | `UInt16` | Event index. |
-| `user` | `String` | Wallet address. |
-| `coin` | `LowCardinality(String)` | Market/instrument identifier. |
-| `tid` | `UInt64` | Trade identifier. |
-| `oid` | `UInt64` | Order identifier. |
-| `crossed` | `Bool` | Whether the fill was on the taker side. |
-| `priority_gas` | `Nullable(Decimal(38, 10))` | Priority gas field. |
-| `builder_fee` | `Nullable(Decimal(38, 10))` | Builder fee. |
-| `deployer_fee` | `Nullable(Decimal(38, 10))` | Deployer fee. |
-| `builder` | `Nullable(String)` | Builder identifier. |
 
 ---
 
@@ -757,39 +699,3 @@ Mapping between Hyperliquid coins and Binance symbols, including instrument mult
 | `hl_mid` | `Float64` | Hyperliquid mid-price field. |
 | `binance_px` | `Float64` | Binance price field. |
 | `reason` | `LowCardinality(String)` | Mapping reason label. |
-
----
-
-### binance.capture_stats
-
-Capture and ingestion diagnostics for Binance feeds, including message counts, errors, dropped rows and lag.
-
-| Statistic | Value |
-|---|---|
-| Engine | MergeTree |
-| Rows | 19,936 |
-| Size | 600.68 KiB |
-| Sorting Key | `host, market, ts` |
-| Primary Key | `host, market, ts` |
-
-**Columns:**
-
-| Column | Type | Description |
-|---|---|---|
-| `ts` | `DateTime64(3, 'UTC')` | Capture statistics timestamp (UTC). |
-| `host` | `LowCardinality(String)` | Capture host identifier. |
-| `market` | `LowCardinality(String)` | Market label used by the capture process. |
-| `symbols` | `UInt32` | Symbol count. |
-| `live_conns` | `UInt32` | Live connection count. |
-| `msgs` | `UInt64` | Message count. |
-| `book_ticker` | `UInt64` | Book ticker message count. |
-| `depth` | `UInt64` | Depth message count. |
-| `agg_trades` | `UInt64` | Aggregated trade message count. |
-| `reconnects` | `UInt64` | Reconnect count. |
-| `parse_errors` | `UInt64` | Parsing error count. |
-| `lag_avg_ms` | `Float64` | Average lag in milliseconds. |
-| `lag_max_ms` | `UInt64` | Maximum lag in milliseconds. |
-| `rows_sent` | `UInt64` | Count of rows sent. |
-| `insert_errors` | `UInt64` | Insertion error count. |
-| `dropped_rows` | `UInt64` | Dropped row count. |
-| `spool_bytes` | `UInt64` | Spool size in bytes. |
