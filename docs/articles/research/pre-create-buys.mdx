@@ -154,32 +154,34 @@ create sent another way.
 ### Which tools
 
 The count of buys is a rough mark. A finer one is how the create is built: the transaction version, the compute
-limit it asks for, and the account the tool pays its own fee to. The eight largest tools with a Hello Moon tip and
-the eight largest without, with two rates for each: launches bought before the create, and launches bought no
-later than 2 ms after it by the same front-running wallets.
+limit it asks for, and the account the tool pays its own fee to. Below are the eight largest tools with a Hello
+Moon tip and the eight largest without, with two rates for each: launches bought before the create, and launches
+bought no later than 2 ms after it.
+
+A launch team can produce both of these on its own, so two things are left out. The four transactions right
+behind the create do not count: a bundle is at most five transactions, and those places can be the creator's own
+bundle. And only wallets that bought before the create on at least ten different creators during the week count:
+one or two early buys can be the creator's friend.
 
 {sql example: examples/research/pre_create_buys/tools.sql | pinned | fold}
 
-**Without Hello Moon.** Seven of the eight tools are almost never bought before the create, 0 to 1.7 per thousand.
-One is: version 1 with a compute limit of 1,400,000, at 14.7 per thousand. It uses a new creator wallet for nearly
-every launch, 2,535 creators on 2,794 launches, which is how a bundled launch looks. Buys right after the create
-are more common, about 20 per thousand on four of the tools.
+**Without Hello Moon** there is almost nothing. Every large tool is bought before the create 0 to 1.7 times per
+thousand, and right after it 1 to 9 times.
 
-**With Hello Moon.** The rates are of another order, and they differ from tool to tool:
+**With Hello Moon** the rates are of another order, and they differ from tool to tool:
 
-- The largest tool, 30% of Hello Moon launches, is bought before the create 26 times per thousand and right after
-  it 81 times.
+- The largest tool, 30% of Hello Moon launches, is bought before the create 24 times per thousand and right after
+  it 29 times.
 - The second largest pays its fee to an account that starts with `uxto`. By the name it is most likely
   [Uxento](https://www.uxento.io), which calls itself the "#1 Deployer Platform"; we could not confirm the account
   from their site. All of its launches go through Hello Moon, 15% of the Hello Moon total, and they are almost
-  never bought before the create: 1.6 per thousand. Right after the create they are bought 53 times per thousand.
-  The Uxento app gives the creator "Bundle & Sniper wallets" with a "Block 0 bundle → Block 1-2 snipe" mode, so
-  part of those buys may be the creators' own.
+  never bought before the create: 1.1 per thousand. Right after the create they are bought 15 times per thousand.
+- Three smaller tools are bought before the create 24 to 48 times per thousand.
 - One tool is never bought early at all. It puts no buy into the create.
 
 So Hello Moon is not one stream. A sixth of it is a platform whose creates nobody gets in front of, and most of the
-rest comes from a few tools whose creates are front-run 25 to 50 times per thousand. Without Hello Moon the same
-thing is rare, with one exception.
+rest comes from a few tools whose creates are front-run 25 to 50 times per thousand. The same wallets do not do
+this to any large tool that sends another way.
 
 ## Too close after the create
 

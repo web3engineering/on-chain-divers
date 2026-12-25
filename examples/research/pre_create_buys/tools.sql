@@ -5,9 +5,13 @@
 -- transfer in the create that does not go to a landing service; accounts that start with
 -- "noz" are Nozomi tip accounts and are skipped too).
 -- For each tool: how many launches per 1,000 had a buy BEFORE the create, and how many had a
--- buy that reached our shred receiver no later than 2 ms AFTER it. Only buys by the wallets
--- that front-run creates are counted: a buy before the create on at least three different
--- creators during the week. Mayhem-mode launches are left out.
+-- buy that reached our shred receiver no later than 2 ms AFTER it.
+-- Two things are left out so that a launch team's own wallets do not count:
+--   * the four transactions right behind the create: a bundle is at most five transactions,
+--     so those places can belong to the creator's own bundle;
+--   * every wallet that has not bought before the create on at least ten different creators
+--     during the week: one or two early buys can be the creator's friend.
+-- Mayhem-mode launches are left out.
 WITH
     toDateTime('2026-12-17 00:00:00', 'UTC') AS t_from,
     toDateTime('2026-12-24 00:00:00', 'UTC') AS t_to,
@@ -38,7 +42,7 @@ WITH
     front_runners AS (
         SELECT wallet FROM buys
         WHERE slot < cslot OR tx_idx < cidx
-        GROUP BY wallet HAVING uniqExact(creator) >= 3
+        GROUP BY wallet HAVING uniqExact(creator) >= 10
     ),
     theirs AS (SELECT * FROM buys WHERE wallet IN (SELECT wallet FROM front_runners)),
     seen AS (
@@ -46,9 +50,9 @@ WITH
         FROM indexer3_tx_timestamps_shreds_reflow_fra
         WHERE ts >= t_from - INTERVAL 1 MINUTE AND ts < t_to + INTERVAL 1 MINUTE
           AND (slot, tx_idx) GLOBAL IN (
-              SELECT toUInt64(slot), toUInt32(tx_idx) FROM theirs WHERE slot = cslot AND tx_idx > cidx
+              SELECT toUInt64(slot), toUInt32(tx_idx) FROM theirs WHERE slot = cslot AND tx_idx > cidx + 4
               UNION DISTINCT
-              SELECT toUInt64(cslot), toUInt32(cidx) FROM theirs WHERE slot = cslot AND tx_idx > cidx)
+              SELECT toUInt64(cslot), toUInt32(cidx) FROM theirs WHERE slot = cslot AND tx_idx > cidx + 4)
         GROUP BY slot, tx_idx
     ),
     before AS (SELECT DISTINCT mint FROM theirs WHERE slot < cslot OR tx_idx < cidx),
@@ -57,7 +61,7 @@ WITH
         FROM theirs AS a
         JOIN seen AS s ON s.slot = a.slot AND s.tx_idx = a.tx_idx
         JOIN seen AS c ON c.slot = a.cslot AND c.tx_idx = a.cidx
-        WHERE a.slot = a.cslot AND a.tx_idx > a.cidx AND dateDiff('microsecond', c.seen_at, s.seen_at) <= 2000
+        WHERE a.slot = a.cslot AND a.tx_idx > a.cidx + 4 AND dateDiff('microsecond', c.seen_at, s.seen_at) <= 2000
     )
 SELECT
     if(via_hello_moon, 'Hello Moon', 'not Hello Moon') AS route,

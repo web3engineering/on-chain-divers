@@ -682,33 +682,38 @@ create sent another way.
 ### Which tools
 
 The count of buys is a rough mark. A finer one is how the create is built: the transaction version, the compute
-limit it asks for, and the account the tool pays its own fee to. The eight largest tools with a Hello Moon tip and
-the eight largest without, with two rates for each: launches bought before the create, and launches bought no
-later than 2 ms after it by the same front-running wallets.
+limit it asks for, and the account the tool pays its own fee to. Below are the eight largest tools with a Hello
+Moon tip and the eight largest without, with two rates for each: launches bought before the create, and launches
+bought no later than 2 ms after it.
 
-<Example file={"examples/research/pre_create_buys/tools.sql"} href={"https://github.com/web3engineering/on-chain-divers/blob/master/examples/research/pre_create_buys/tools.sql"} ranAt={"2026-12-24 23:35 UTC"} rowCount={16} shown={12} snapshot={false}>
+A launch team can produce both of these on its own, so two things are left out. The four transactions right
+behind the create do not count: a bundle is at most five transactions, and those places can be the creator's own
+bundle. And only wallets that bought before the create on at least ten different creators during the week count:
+one or two early buys can be the creator's friend.
+
+<Example file={"examples/research/pre_create_buys/tools.sql"} href={"https://github.com/web3engineering/on-chain-divers/blob/master/examples/research/pre_create_buys/tools.sql"} ranAt={"2026-12-25 00:14 UTC"} rowCount={16} shown={12} snapshot={false}>
 
 <ExampleResult>
 
 | `route` | `tool` | `launches` | `creators` | `pct_of_route` | `bought_before_per_1000` | `bought_right_after_per_1000` |
 | :-- | :-- | --: | --: | --: | --: | --: |
-| not Hello Moon | v1, CU limit 500000, fee to KfHbT5… | 7,979 | 4,142 | 7 | 0.8 | 23.1 |
-| not Hello Moon | v1, CU limit 600000, fee to nobody | 5,417 | 2,416 | 4.7 | 1.1 | 22.5 |
-| not Hello Moon | v1, CU limit 500000, fee to nobody | 4,324 | 2,535 | 3.8 | 0 | 2.1 |
-| not Hello Moon | v0, CU limit 0, fee to nobody | 3,593 | 2,126 | 3.1 | 0.8 | 19.8 |
-| not Hello Moon | v-1, CU limit 0, fee to nobody | 3,376 | 1,525 | 3 | 0 | 3.3 |
-| not Hello Moon | v0, CU limit 400000, fee to nobody | 2,904 | 980 | 2.5 | 1.7 | 16.2 |
-| not Hello Moon | v1, CU limit 1400000, fee to nobody | 2,794 | 2,535 | 2.4 | 14.7 | 5 |
-| not Hello Moon | v0, CU limit 320000, fee to nobody | 2,234 | 1,049 | 2 | 0.4 | 11.6 |
-| Hello Moon | v1, CU limit 300000, fee to nobody | 11,822 | 1,862 | 29.7 | 26.4 | 80.9 |
-| Hello Moon | v0, CU limit 0, fee to uxtoRP… | 6,124 | 1,265 | 15.4 | 1.6 | 53.4 |
-| Hello Moon | v1, CU limit 1000000, fee to nobody | 1,882 | 333 | 4.7 | 48.4 | 63.8 |
+| not Hello Moon | v1, CU limit 500000, fee to KfHbT5… | 7,979 | 4,142 | 7 | 0.5 | 9 |
+| not Hello Moon | v1, CU limit 600000, fee to nobody | 5,417 | 2,416 | 4.7 | 0 | 4.8 |
+| not Hello Moon | v1, CU limit 500000, fee to nobody | 4,324 | 2,535 | 3.8 | 0 | 1.4 |
+| not Hello Moon | v0, CU limit 0, fee to nobody | 3,593 | 2,126 | 3.1 | 0.8 | 5 |
+| not Hello Moon | v-1, CU limit 0, fee to nobody | 3,376 | 1,525 | 3 | 0 | 0.6 |
+| not Hello Moon | v0, CU limit 400000, fee to nobody | 2,904 | 980 | 2.5 | 1.7 | 4.1 |
+| not Hello Moon | v1, CU limit 1400000, fee to nobody | 2,794 | 2,535 | 2.4 | 0.7 | 1.4 |
+| not Hello Moon | v0, CU limit 320000, fee to nobody | 2,234 | 1,049 | 2 | 0.4 | 4 |
+| Hello Moon | v1, CU limit 300000, fee to nobody | 11,822 | 1,862 | 29.7 | 24.5 | 29.3 |
+| Hello Moon | v0, CU limit 0, fee to uxtoRP… | 6,124 | 1,265 | 15.4 | 1.1 | 15 |
+| Hello Moon | v1, CU limit 1000000, fee to nobody | 1,882 | 333 | 4.7 | 48.4 | 41.4 |
 | Hello Moon | v1, CU limit 600000, fee to devAAv… | 1,283 | 420 | 3.2 | 0 | 0 |
 
 </ExampleResult>
 
 <details className="oa-example__fold">
-<summary>Show the query (73 lines)</summary>
+<summary>Show the query (77 lines)</summary>
 
 ```sql
 -- Launches split by the tool that built the create, with and without a Hello Moon tip.
@@ -718,9 +723,13 @@ later than 2 ms after it by the same front-running wallets.
 -- transfer in the create that does not go to a landing service; accounts that start with
 -- "noz" are Nozomi tip accounts and are skipped too).
 -- For each tool: how many launches per 1,000 had a buy BEFORE the create, and how many had a
--- buy that reached our shred receiver no later than 2 ms AFTER it. Only buys by the wallets
--- that front-run creates are counted: a buy before the create on at least three different
--- creators during the week. Mayhem-mode launches are left out.
+-- buy that reached our shred receiver no later than 2 ms AFTER it.
+-- Two things are left out so that a launch team's own wallets do not count:
+--   * the four transactions right behind the create: a bundle is at most five transactions,
+--     so those places can belong to the creator's own bundle;
+--   * every wallet that has not bought before the create on at least ten different creators
+--     during the week: one or two early buys can be the creator's friend.
+-- Mayhem-mode launches are left out.
 WITH
     toDateTime('2026-12-17 00:00:00', 'UTC') AS t_from,
     toDateTime('2026-12-24 00:00:00', 'UTC') AS t_to,
@@ -751,7 +760,7 @@ WITH
     front_runners AS (
         SELECT wallet FROM buys
         WHERE slot < cslot OR tx_idx < cidx
-        GROUP BY wallet HAVING uniqExact(creator) >= 3
+        GROUP BY wallet HAVING uniqExact(creator) >= 10
     ),
     theirs AS (SELECT * FROM buys WHERE wallet IN (SELECT wallet FROM front_runners)),
     seen AS (
@@ -759,9 +768,9 @@ WITH
         FROM indexer3_tx_timestamps_shreds_reflow_fra
         WHERE ts >= t_from - INTERVAL 1 MINUTE AND ts < t_to + INTERVAL 1 MINUTE
           AND (slot, tx_idx) GLOBAL IN (
-              SELECT toUInt64(slot), toUInt32(tx_idx) FROM theirs WHERE slot = cslot AND tx_idx > cidx
+              SELECT toUInt64(slot), toUInt32(tx_idx) FROM theirs WHERE slot = cslot AND tx_idx > cidx + 4
               UNION DISTINCT
-              SELECT toUInt64(cslot), toUInt32(cidx) FROM theirs WHERE slot = cslot AND tx_idx > cidx)
+              SELECT toUInt64(cslot), toUInt32(cidx) FROM theirs WHERE slot = cslot AND tx_idx > cidx + 4)
         GROUP BY slot, tx_idx
     ),
     before AS (SELECT DISTINCT mint FROM theirs WHERE slot < cslot OR tx_idx < cidx),
@@ -770,7 +779,7 @@ WITH
         FROM theirs AS a
         JOIN seen AS s ON s.slot = a.slot AND s.tx_idx = a.tx_idx
         JOIN seen AS c ON c.slot = a.cslot AND c.tx_idx = a.cidx
-        WHERE a.slot = a.cslot AND a.tx_idx > a.cidx AND dateDiff('microsecond', c.seen_at, s.seen_at) <= 2000
+        WHERE a.slot = a.cslot AND a.tx_idx > a.cidx + 4 AND dateDiff('microsecond', c.seen_at, s.seen_at) <= 2000
     )
 SELECT
     if(via_hello_moon, 'Hello Moon', 'not Hello Moon') AS route,
@@ -790,26 +799,23 @@ LIMIT 8 BY route
 
 </Example>
 
-**Without Hello Moon.** Seven of the eight tools are almost never bought before the create, 0 to 1.7 per thousand.
-One is: version 1 with a compute limit of 1,400,000, at 14.7 per thousand. It uses a new creator wallet for nearly
-every launch, 2,535 creators on 2,794 launches, which is how a bundled launch looks. Buys right after the create
-are more common, about 20 per thousand on four of the tools.
+**Without Hello Moon** there is almost nothing. Every large tool is bought before the create 0 to 1.7 times per
+thousand, and right after it 1 to 9 times.
 
-**With Hello Moon.** The rates are of another order, and they differ from tool to tool:
+**With Hello Moon** the rates are of another order, and they differ from tool to tool:
 
-- The largest tool, 30% of Hello Moon launches, is bought before the create 26 times per thousand and right after
-  it 81 times.
+- The largest tool, 30% of Hello Moon launches, is bought before the create 24 times per thousand and right after
+  it 29 times.
 - The second largest pays its fee to an account that starts with `uxto`. By the name it is most likely
   [Uxento](https://www.uxento.io), which calls itself the "#1 Deployer Platform"; we could not confirm the account
   from their site. All of its launches go through Hello Moon, 15% of the Hello Moon total, and they are almost
-  never bought before the create: 1.6 per thousand. Right after the create they are bought 53 times per thousand.
-  The Uxento app gives the creator "Bundle & Sniper wallets" with a "Block 0 bundle → Block 1-2 snipe" mode, so
-  part of those buys may be the creators' own.
+  never bought before the create: 1.1 per thousand. Right after the create they are bought 15 times per thousand.
+- Three smaller tools are bought before the create 24 to 48 times per thousand.
 - One tool is never bought early at all. It puts no buy into the create.
 
 So Hello Moon is not one stream. A sixth of it is a platform whose creates nobody gets in front of, and most of the
-rest comes from a few tools whose creates are front-run 25 to 50 times per thousand. Without Hello Moon the same
-thing is rare, with one exception.
+rest comes from a few tools whose creates are front-run 25 to 50 times per thousand. The same wallets do not do
+this to any large tool that sends another way.
 
 ## Too close after the create
 
