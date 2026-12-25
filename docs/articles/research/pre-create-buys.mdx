@@ -183,6 +183,23 @@ So Hello Moon is not one stream. A sixth of it is a platform whose creates nobod
 rest comes from a few tools whose creates are front-run 25 to 50 times per thousand. The same wallets do not do
 this to any large tool that sends another way.
 
+### The same tool on two routes
+
+That still leaves the question open. If a tool sends everything through Hello Moon, as Uxento does, nothing can
+tell the tool from the route. But the tools that are front-run do not: one launch in five to eight of theirs goes
+through another landing service or with no tip. If the tool leaked, its creates would be bought early on every
+route. If the route leaked, only the Hello Moon part would be.
+
+{sql example: examples/research/pre_create_buys/tools_two_routes.sql | pinned | fold}
+
+The same tool sent another way is bought before the create several times less often: 7 per thousand against 24 for
+the largest tool, 8 against 48 for the next, none in 237 launches against 24 for the third. A tool that is not
+front-run through Hello Moon is not front-run elsewhere either, 0.8 on both routes.
+
+This is the strongest evidence we have that the route matters and not only the tool. It is not a clean experiment:
+the launches on other routes are few, 240 to 1,550 per tool, and the teams that pick another landing service may
+not be the same teams.
+
 ## Too close after the create
 
 A failed buy before the create is the mistake, not the trade. The trade is a buy that lands right behind the create.

@@ -1,0 +1,106 @@
+{
+ "example": "examples/research/pre_create_buys/tools_two_routes.sql",
+ "sha256": "012709788a011396b43957ff6be6fa9511a26e3477c44b310d975ed6a0e0e430",
+ "ran_at": "2026-12-25 00:49 UTC",
+ "columns": [
+  "tool",
+  "route",
+  "launches",
+  "creators",
+  "bought_before",
+  "bought_before_per_1000",
+  "bought_right_after_per_1000"
+ ],
+ "rows": [
+  [
+   "v1, CU limit 300000, fee to nobody",
+   "any other route",
+   1551,
+   322,
+   11,
+   7.1,
+   9.7
+  ],
+  [
+   "v1, CU limit 300000, fee to nobody",
+   "Hello Moon",
+   11822,
+   1862,
+   290,
+   24.5,
+   29.3
+  ],
+  [
+   "v0, CU limit 0, fee to nobody",
+   "any other route",
+   3593,
+   2126,
+   3,
+   0.8,
+   5.0
+  ],
+  [
+   "v0, CU limit 0, fee to nobody",
+   "Hello Moon",
+   1207,
+   298,
+   1,
+   0.8,
+   3.3
+  ],
+  [
+   "v1, CU limit 1400000, fee to nobody",
+   "any other route",
+   2794,
+   2535,
+   2,
+   0.7,
+   1.4
+  ],
+  [
+   "v1, CU limit 1400000, fee to nobody",
+   "Hello Moon",
+   1093,
+   376,
+   10,
+   9.1,
+   13.7
+  ],
+  [
+   "v1, CU limit 1000000, fee to nobody",
+   "any other route",
+   258,
+   88,
+   2,
+   7.8,
+   15.5
+  ],
+  [
+   "v1, CU limit 1000000, fee to nobody",
+   "Hello Moon",
+   1882,
+   333,
+   91,
+   48.4,
+   41.4
+  ],
+  [
+   "v1, CU limit 1200000, fee to nobody",
+   "any other route",
+   237,
+   84,
+   0,
+   0.0,
+   16.9
+  ],
+  [
+   "v1, CU limit 1200000, fee to nobody",
+   "Hello Moon",
+   943,
+   348,
+   23,
+   24.4,
+   27.6
+  ]
+ ]
+}
