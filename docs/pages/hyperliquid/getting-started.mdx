@@ -1,0 +1,88 @@
+# Getting Started
+
+Your OnChain Divers credentials give you read-only access to the ClickHouse database. You can connect with any tool that supports ClickHouse, including a desktop SQL client, a Python script, or HTTP.
+
+Connection details, including the server address, username and password, are provided when you receive access.
+
+- Hyperliquid datasets: `hl`
+- Binance datasets: `binance`
+
+## DBeaver
+
+We recommend getting started with [DBeaver Community Edition](https://dbeaver.io/download/), a free SQL client.
+
+1. Download and install DBeaver.
+2. Select **Database → New Database Connection**.
+3. Choose **ClickHouse** as the connection type.
+4. Enter the connection settings provided with your credentials.
+
+| Setting | Value |
+|---|---|
+| Host | Your provided server address |
+| Port | 8123 (HTTP) |
+| Database | hl |
+| Username | Your provided username |
+| Password | Your provided password |
+
+5. Click **Test Connection**. Download the ClickHouse driver if prompted.
+6. Click **Finish** to save the connection.
+7. Open an SQL editor and run your first query:
+
+```sql
+SELECT now() AS server_time;
+```
+
+You can query both schemas using fully qualified table names such as `hl.fills` and `binance.book_ticker`.
+
+## Python
+
+Install the ClickHouse Python client:
+
+```bash
+pip install clickhouse-connect
+```
+
+Configure the connection details locally using environment variables.
+
+```python
+import os
+import clickhouse_connect
+
+client = clickhouse_connect.get_client(
+    host=os.environ["CLICKHOUSE_HOST"],
+    port=int(os.environ.get("CLICKHOUSE_PORT", "8123")),
+    username=os.environ["CLICKHOUSE_USERNAME"],
+    password=os.environ["CLICKHOUSE_PASSWORD"],
+    database="hl",
+)
+
+try:
+    result = client.query("SELECT now() AS server_time")
+    print(result.result_rows)
+finally:
+    client.close()
+```
+
+## HTTP
+
+You can also use ClickHouse directly over its HTTP interface. Configure your credentials locally as environment variables.
+
+```bash
+curl --user "$CLICKHOUSE_USERNAME:$CLICKHOUSE_PASSWORD" \
+  "http://$CLICKHOUSE_HOST:${CLICKHOUSE_PORT:-8123}/" \
+  --data-binary 'SELECT now() AS server_time'
+```
+
+Use the connection details supplied by OnChain Divers. HTTP is not encrypted; use a trusted network or a secure connection option approved by your provider.
+
+## AI Agents
+
+Connect your favorite AI agent (Claude Code, Codex, etc.) to a locally configured ClickHouse connection to explore database schemas, write SQL queries, run research and test hypotheses.
+
+Keep credentials in local environment variables or an untracked local configuration file. Do not commit credentials to GitHub or include them in prompts.
+
+## Next Steps
+
+- [Explore SQL examples](/hyperliquid/examples).
+- [Browse tables and column descriptions](/hyperliquid/tables).
+- [Learn about L4 order books](/hyperliquid/order-book).

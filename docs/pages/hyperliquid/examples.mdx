@@ -1,104 +1,166 @@
-# Verified HyperLiquid examples
+# Hyperliquid Query Examples
 
-## Largest recent fills
+Run these SQL examples directly against the Hyperliquid Indexer using your ClickHouse connection. All times in the examples are UTC.
 
-The query reads the current raw fill table and retains wallet, fee, builder,
-TWAP and liquidation context through the underlying row.
+The queries use short time windows, specific markets, or a single snapshot. Change the date, market, wallet address, or snapshot height for your own research. For datasets with rolling retention, choose dates that are still within the available historical window. LIMIT bounds the output, not necessarily the amount of data read.
+
+## 1. Historical Trade Fills
+
+Retrieve individual trade executions from the historical fills dataset, available since July 27, 2025.
 
 ```sql
 SELECT
     utc_fill_dttm,
-    fill_id,
-    wallet_address,
     coin,
+    wallet_address,
     side,
     price,
     size,
-    price * size AS notional,
+    order_id
+FROM hl.raw_node_fills_by_block
+WHERE utc_fill_dt = '2025-07-28'
+  AND utc_fill_dttm >= '2025-07-28 12:00:00'
+  AND utc_fill_dttm < '2025-07-28 12:01:00'
+LIMIT 20;
+```
+
+## 2. Trade Executions and Position Data
+
+Inspect BTC fills, including the wallet's position before execution, realized PnL and trading fee. Trade fills represent individual wallet-side executions; when calculating market-wide trading volume, account for the two sides of each trade.
+
+```sql
+SELECT
+    block_time,
+    coin,
+    user,
+    side,
+    px,
+    sz,
+    start_position,
     closed_pnl,
-    fee,
-    liquidation_user
-FROM hyperliquid.raw_node_fills_by_block
-PREWHERE utc_fill_dt >= today() - 1
-ORDER BY notional DESC
-LIMIT 100
+    fee
+FROM hl.fills
+WHERE coin = 'BTC'
+  AND block_time >= '2026-12-24 12:00:00'
+  AND block_time < '2026-12-24 12:01:00'
+LIMIT 20;
 ```
 
-Source: `examples/hyperliquid/largest_recent_fills.sql`.
+## 3. L4 Order Book Snapshot
 
-## Raw order-book archive
+Inspect individual resting bid orders in a BTC snapshot, starting with the highest prices.
 
-The example supports a local directory or a configurable HTTP archive listing:
+Use a snapshot height and UTC date within the 30 days that snapshots are kept. The height and date shown below are historical example values; replace them as the window rolls forward.
 
-```dotenv
-HYPERLIQUID_ORDER_BOOKS=https://captures.example.com/hyperliquid/
+```sql
+SELECT
+    seed_time,
+    coin,
+    oid,
+    user,
+    side,
+    px,
+    sz
+FROM hl.book_seeds
+WHERE seed_height = 1268800000
+  AND toDate(seed_time) = '2026-12-23'
+  AND coin = 'BTC'
+  AND side = 'B'
+ORDER BY px DESC
+LIMIT 10;
 ```
 
-### 1. Scan the raw filesystem
+Equal-priced orders are not sorted by queue priority in this example. Change the side to A and sort prices in ascending order to inspect asks.
 
-```sh
-python3 examples/orderbooks/hyperliquid.py scan
+## 4. L2 Order Book and Spread
+
+Retrieve the best bid, best ask, their aggregated sizes and the bid-ask spread from verified L2 order book data. A row is written only when the top 20 levels of the market change, so some blocks have no row.
+
+```sql
+SELECT
+    block_time,
+    coin,
+    bids[1].px AS best_bid,
+    asks[1].px AS best_ask,
+    bids[1].sz AS bid_size,
+    asks[1].sz AS ask_size,
+    best_ask - best_bid AS spread
+FROM hl.l2_top20_verified
+WHERE coin = 'BTC'
+  AND block_time >= '2026-12-24 12:00:00'
+  AND block_time < '2026-12-24 12:01:00'
+  AND notEmpty(bids)
+  AND notEmpty(asks)
+LIMIT 20;
 ```
 
-The recursive listing includes MessagePack ABCI checkpoints under `abci/` and
-compressed hourly JSON streams under `book_diffs/`, `order_statuses/`, and
-`fills/`.
+## 5. Order Status Events
 
-### 2. Download a checkpoint and its hourly diffs
+Inspect lifecycle events for a specific wallet and market, including order IDs, status, order type, price and size. Replace the example wallet address with the wallet you want to study.
 
-Choose paths returned by the scanner. Nested paths are allowed, but traversal
-outside the configured archive is rejected.
-
-```sh
-python3 examples/orderbooks/hyperliquid.py download \
-  abci/CHECKPOINT.rmp /tmp/checkpoint.rmp
-python3 examples/orderbooks/hyperliquid.py download \
-  book_diffs/YYYYMMDD/HOUR.zst /tmp/book-diffs.zst
+```sql
+SELECT
+    block_time,
+    user,
+    oid,
+    coin,
+    side,
+    status,
+    order_type,
+    limit_px,
+    sz
+FROM hl.order_statuses
+WHERE user = '0x6ba889db7f923622d3548f621ecc2054b80c1817'
+  AND coin = 'BTC'
+  AND block_time >= '2026-12-24 11:58:00'
+  AND block_time < '2026-12-24 12:02:00'
+ORDER BY block_time
+LIMIT 20;
 ```
 
-The same-origin, traversal and 64 MiB bounds used by the Polymarket downloader
-also apply here.
+## 6. Funding Payments
 
-### 3. Reconstruct directly from the raw formats
+Inspect wallet-level BTC funding payments, including the funding rate and position size.
 
-```sh
-python3 examples/orderbooks/hyperliquid.py reconstruct-raw \
-  /tmp/checkpoint.rmp BTC ACTION_ASSET SIZE_DECIMALS \
-  /tmp/book-diffs.zst
+```sql
+SELECT
+    block_time,
+    coin,
+    user,
+    funding_amount,
+    funding_rate,
+    szi
+FROM hl.funding_deltas
+WHERE coin = 'BTC'
+  AND block_time >= '2026-12-24 12:00:00'
+  AND block_time < '2026-12-24 12:05:00'
+LIMIT 20;
 ```
 
-`ACTION_ASSET` and `SIZE_DECIMALS` are the historical numeric asset encoding and
-size precision from that checkpoint's metadata. The replay reader seeks directly
-to the selected spot or perpetual book inside the MessagePack checkpoint rather
-than loading the entire checkpoint into memory. It then streams the zstd hourly
-envelopes and applies matching `raw_book_diff` records by order ID. Each diff:
+## 7. Binance Best Bid and Ask
 
-- inserts a new order with its order ID, side, price and size;
-- changes the remaining size of an existing order; or
-- removes the order ID.
+Retrieve Binance USD-M futures best bid and ask updates for BTCUSDT, including exchange event time, local receive time and the spread.
 
-Only after replay are live orders aggregated into price levels. This preserves
-correctness for partial fills and cancellation of one order among several at the
-same price. The output reports timestamp, best bid, best ask and live order
-count.
-
-The strict build executes scan, bounded download and reconstruction against both
-a deterministic JSONL recovery sequence and a generated MessagePack checkpoint
-plus raw hourly diff stream. It also recursively scans the configured live
-HyperLiquid archive, so storage-layout drift fails the docs build.
-
-### Timestamp-bounded raw replay
-
-To reconstruct the BTC perpetual book at a target time from an ABCI MessagePack
-checkpoint plus the hourly diff files that follow it:
-
-1. load the order-level checkpoint state for action asset `0`;
-2. ignore diff blocks already represented by the checkpoint;
-3. apply raw diffs up to the target time; and
-4. require live orders and a non-crossed `best_bid < best_ask` result.
-
-```sh
-python3 examples/orderbooks/hyperliquid.py reconstruct-raw-at \
-  /tmp/checkpoint.rmp BTC 0 5 TARGET_UTC \
-  /tmp/book-diffs-1.zst /tmp/book-diffs-2.zst
+```sql
+SELECT
+    event_time,
+    recv_time,
+    symbol,
+    bid_px,
+    bid_qty,
+    ask_px,
+    ask_qty,
+    ask_px - bid_px AS spread
+FROM binance.book_ticker
+WHERE market = 'usdm'
+  AND symbol = 'BTCUSDT'
+  AND recv_time >= '2026-12-24 12:00:00'
+  AND recv_time < '2026-12-24 12:01:00'
+LIMIT 20;
 ```
+
+Use the same time window in Example 4 to explore Hyperliquid and Binance quotes. These are separate samples, not time-aligned observations: account for timestamp semantics and instrument mapping before conducting cross-exchange analysis.
+
+## Advanced Research
+
+For a more comprehensive example combining block-level trades, order statuses, verified L2 data, funding and Binance market data, see [ZEC breakout research](https://onchaindivers.com/research/zec-breakout).

@@ -1,264 +1,207 @@
-# HyperLiquid Tables
+# Hyperliquid Tables
 
-HyperLiquid tables and views covering raw fills, aggregated orders, wallet state, perpetual DEX metadata and outcome market metadata.
+Reference for the Hyperliquid Indexer. The ClickHouse connection provides access to Hyperliquid datasets in `hl` and matched Binance market data in `binance`.
 
-*Last updated: 2026-12-14 00:08 UTC*
+## TL;DR
 
-import { ClickHouseSqlExample } from '../../components/ClickHouseSqlExample'
+- **Historical trade fills:** since July 27, 2025.
+- **L4 order book:** since December 16, 2026. Incremental changes are kept for 21 days, snapshots for 30 days.
+- **L2 order book:** since December 16, 2026, with 60-day rolling retention.
+- **Order statuses:** since December 16, 2026, with 21-day rolling retention.
+- **Wallet-level fills, TWAP statuses and funding payments:** since December 16, 2026.
+- **Binance Spot & USD-M Futures:** 180-day rolling retention (data collection began December 17, 2026).
 
-## Tables and views (9)
+All datasets are available directly through ClickHouse.
 
-| Table | Rows | Size |
-|-------|------|------|
-| [agg_fulfilled_order](#agg_fulfilled_order) | 0 | 0 B |
-| [outcome_coin_meta](#outcome_coin_meta) | — | View |
-| [outcome_deployer_meta](#outcome_deployer_meta) | 4 | 1.3 KB |
-| [outcome_meta](#outcome_meta) | 48,541 | 1.5 MB |
-| [outcome_question_meta](#outcome_question_meta) | 401 | 35.7 KB |
-| [perp_dex_meta](#perp_dex_meta) | 10 | 4.1 KB |
-| [raw_node_fills_by_block](#raw_node_fills_by_block) | 4,382,304,855 | 323.04 GB |
-| [view_perpetual_wallet](#view_perpetual_wallet) | — | View |
-| [view_wallet_position](#view_wallet_position) | — | View |
+## Tables and views (18)
+
+### L4 Order Book
+
+| Table | Purpose | Size |
+|---|---|---:|
+| `hl.book_seeds` | Order-level snapshots | 10.66 GiB |
+| `hl.book_diffs` | Incremental order book changes | 113.86 GiB |
+
+### L2 Order Book
+
+| Table | Purpose | Size |
+|---|---|---:|
+| `hl.l2_top20_verified` | Top-20 L2 books filtered using validation results | — |
+
+### Trades and Orders
+
+| Table | Purpose | Size |
+|---|---|---:|
+| `hl.raw_node_fills_by_block` | Historical block-level trade fills | 331.58 GiB |
+| `hl.fills` | Wallet-level trade executions | 4.82 GiB |
+| `hl.order_statuses` | Order lifecycle events | 366.58 GiB |
+| `hl.twap_statuses` | TWAP status and execution progress | 6.14 MiB |
+
+### Funding and Fees
+
+| Table | Purpose | Size |
+|---|---|---:|
+| `hl.funding_deltas` | Funding payments and rates | 1.45 GiB |
+| `hl.fill_fees` | Builder, deployer and priority fee fields per fill | 1.05 GiB |
+
+### Blocks and Events
+
+| Table | Purpose | Size |
+|---|---|---:|
+| `hl.blocks` | Block metadata and node-side timing | 245.13 MiB |
+| `hl.misc_events` | Additional node event payloads | 103.96 MiB |
+
+### Market Metadata and Data Quality
+
+| Table | Purpose | Size |
+|---|---|---:|
+| `hl.seed_markets` | Snapshot market metadata | 3.42 MiB |
+| `hl.l2_intervals` | Reconstruction validation results | 46.97 KiB |
+
+### Supporting Tables
+
+| Table | Purpose | Size |
+|---|---|---:|
+| `hl.l2_top20` | Stored L2 data underlying the verified view | 58.63 GiB |
+
+### Binance Market Data
+
+| Table | Purpose | Size |
+|---|---|---:|
+| `binance.agg_trades` | Aggregated Binance trades | 5.16 GiB |
+| `binance.book_ticker` | Best bid and ask updates | 55.83 GiB |
+| `binance.depth20` | 20 price levels per side, 100 ms updates, USD-M Futures only | 41.61 GiB |
+| `binance.universe` | Hyperliquid-to-Binance market mapping | 178.45 KiB |
+
+*Storage sizes reflect the December 24, 2026 metadata snapshot and change over time.*
+
+## Table reference
 
 ---
 
-### agg_fulfilled_order
+### hl.book_seeds
+
+Order-level snapshots containing individual resting orders, wallet addresses, prices, sizes and timestamps.
+
+**Historical coverage:** since December 16, 2026, with 30-day rolling retention.
 
 | Statistic | Value |
-|-----------|-------|
-| **Engine** | AggregatingMergeTree |
-| **Rows** | 0 |
-| **Size** | 0 B |
-| **Partition Key** | `toYYYYMM(utc_first_fill_dt)` |
-| **Sorting Key** | `wallet_address, order_id` |
-| **TTL** | `utc_first_fill_dt + toIntervalDay(90)` |
+|---|---|
+| Engine | MergeTree |
+| Rows | 414,800,041 |
+| Size | 10.66 GiB |
+| Partition Key | `toDate(seed_time)` |
+| Sorting Key | `seed_height, coin, side, px, oid` |
+| Primary Key | `seed_height, coin, side, px, oid` |
 
 **Columns:**
 
 | Column | Type | Description |
-|--------|------|-------------|
-| `utc_first_fill_dttm` | `SimpleAggregateFunction(min, DateTime64(3, 'UTC'))` | UTC datetime of the first fill for this order |
-| `utc_first_fill_dt` | `Date` | UTC date of the first fill (for partitioning) |
-| `order_id` | `Int64` | Unique order identifier |
-| `wallet_address` | `String` | Wallet address of the trader |
-| `coin` | `String` | Trading pair symbol (e.g., BTC, ETH) |
-| `side` | `String` | Trade side (Buy/Sell) |
-| `twap_id` | `Nullable(Int64)` | TWAP order identifier (if part of TWAP) |
-| `size` | `SimpleAggregateFunction(sum, Float64)` | Total filled size (in contracts) |
-| `volume` | `SimpleAggregateFunction(sum, Float64)` | Total filled volume in USD |
-| `closed_pnl` | `SimpleAggregateFunction(sum, Float64)` | Realized PnL from this order |
-
-**Example Query:**
-
-<ClickHouseSqlExample database="hyperliquid">
-SELECT * FROM hyperliquid.agg_fulfilled_order LIMIT 10
-</ClickHouseSqlExample>
+|---|---|---|
+| `seed_height` | `UInt64` | Snapshot block height. |
+| `seed_time` | `DateTime64(9, 'UTC')` | Snapshot timestamp, UTC. |
+| `coin` | `LowCardinality(String)` | Market/instrument identifier. |
+| `family` | `LowCardinality(String)` | Market family (perp, hip3, spot, outcome observed in seed_markets). |
+| `oid` | `UInt64` | Order identifier. |
+| `user` | `String` | Wallet address. |
+| `side` | `Enum8('B' = 1, 'A' = 2)` | B = bid/buy; A = ask/sell. |
+| `px` | `Decimal(38, 10)` | Price. |
+| `sz` | `Decimal(38, 10)` | Resting order size. |
+| `orig_sz` | `Decimal(38, 10)` | Original order size field. |
+| `order_ts_ms` | `UInt64` | Order timestamp in milliseconds. |
+| `tif` | `LowCardinality(Nullable(String))` | Time-in-force value. |
 
 ---
 
-### outcome_coin_meta
+### hl.book_diffs
 
-One row per outcome side from outcome_meta FINAL. Maps fill coin identifiers to readable metadata; coin is '#' followed by outcome * 10 + side. Side indices start at zero and template side names are resolved with attrs.
+Incremental order book changes at individual order level. Event types are new, update and remove.
+
+**Historical coverage:** since December 16, 2026, with 21-day rolling retention.
 
 | Statistic | Value |
-|-----------|-------|
-| **Type** | View (computed at query time) |
+|---|---|
+| Engine | MergeTree |
+| Rows | 6,723,944,741 |
+| Size | 113.86 GiB |
+| Partition Key | `toDate(block_time)` |
+| Sorting Key | `coin, block_number, src_file, src_line, ev_idx` |
+| Primary Key | `coin, block_number, src_file, src_line, ev_idx` |
 
 **Columns:**
 
 | Column | Type | Description |
-|--------|------|-------------|
-| `coin` | `String` | Fill coin identifier: '#' followed by the decimal value of outcome * 10 + side |
-| `outcome` | `UInt32` | Numeric outcome-market identifier |
-| `side` | `Int64` | Zero-based side index within the outcome market |
-| `side_name` | `String` | Readable side name after template substitution |
-| `name` | `String` | Outcome market name |
-| `description` | `String` | Outcome market description |
-| `attrs` | `Map(String, String)` | Outcome metadata attributes |
-| `question` | `Nullable(UInt32)` | Parent question identifier, when present |
-| `is_fallback` | `Bool` | Whether this is a fallback outcome |
-| `quote_token` | `LowCardinality(String)` | Quote token for the outcome market |
-| `venue` | `LowCardinality(Nullable(String))` | Associated outcome venue, when known |
-| `first_seen_at` | `DateTime('UTC')` | UTC timestamp when the outcome was first observed |
-| `updated_at` | `DateTime('UTC')` | UTC timestamp of the source metadata update |
-
-**Example Query:**
-
-<ClickHouseSqlExample database="hyperliquid">
-SELECT * FROM hyperliquid.outcome_coin_meta LIMIT 10
-</ClickHouseSqlExample>
+|---|---|---|
+| `block_number` | `UInt64` | Hyperliquid block number. |
+| `block_time` | `DateTime64(9, 'UTC')` | Block timestamp, UTC. |
+| `src_file` | `LowCardinality(String)` | Source file identifier. |
+| `src_line` | `UInt64` | Source line number. |
+| `ev_idx` | `UInt16` | Event index. |
+| `user` | `String` | Wallet address. |
+| `oid` | `UInt64` | Order identifier. |
+| `coin` | `LowCardinality(String)` | Market/instrument identifier. |
+| `side` | `Enum8('B' = 1, 'A' = 2)` | B = bid/buy; A = ask/sell. |
+| `px` | `Decimal(38, 10)` | Price. |
+| `kind` | `Enum8('new' = 1, 'update' = 2, 'remove' = 3)` | Event type: new, update or remove. Updates are about 0.5% of rows. |
+| `new_sz` | `Nullable(Decimal(38, 10))` | Size after the event: the size of a new order, or the remaining size after an update. Empty for remove. |
+| `orig_sz` | `Nullable(Decimal(38, 10))` | Size before an update. Empty for new and remove. |
+| `insert_before` | `Nullable(UInt64)` | Queue position hint on a new order: the order ID it was placed in front of. |
 
 ---
 
-### outcome_deployer_meta
+### hl.l2_top20_verified
 
-Outcome deployer and venue metadata. Use FINAL for the current version per deployer and venue.
+Recommended L2 view for research. The reconstructed order book is checked against the next snapshot. The view joins l2_top20 to the latest validation result per seed_from and excludes markets listed in coins_mismatched, as well as intervals with no matching validation record.
 
-| Statistic | Value |
-|-----------|-------|
-| **Engine** | ReplacingMergeTree |
-| **Rows** | 4 |
-| **Size** | 1.3 KB |
-| **First Record** | 2026-12-14 |
-| **Last Record** | 2026-12-14 |
-| **Sorting Key** | `deployer, venue` |
+A market gets a row at each snapshot height and at every block where its top 20 levels changed, not at every block. The book at block B is the last row with `block_number <= B`.
+
+**Historical coverage:** since December 16, 2026, with 60-day rolling retention.
 
 **Columns:**
 
 | Column | Type | Description |
-|--------|------|-------------|
-| `deployer` | `String` | Outcome deployer address |
-| `venue` | `LowCardinality(String)` | Venue associated with the deployer |
-| `sub_deployers` | `String` | Serialized sub-deployer metadata |
-| `updated_at` | `DateTime('UTC')` | UTC metadata update timestamp and replacement version |
-
-**Example Query:**
-
-<ClickHouseSqlExample database="hyperliquid">
-SELECT * FROM hyperliquid.outcome_deployer_meta LIMIT 10
-</ClickHouseSqlExample>
+|---|---|---|
+| `coin` | `LowCardinality(String)` | Market/instrument identifier. |
+| `block_number` | `UInt64` | Hyperliquid block number. |
+| `block_time` | `DateTime64(9, 'UTC')` | Block timestamp, UTC. |
+| `interval_from` | `UInt64` | Reference to the interval start; joins to l2_intervals.seed_from. |
+| `bids` | `Array(Tuple(px Decimal(38, 10), sz Decimal(38, 10), n UInt32))` | Bid levels, each containing price (px), aggregated size (sz) and order count (n). |
+| `asks` | `Array(Tuple(px Decimal(38, 10), sz Decimal(38, 10), n UInt32))` | Ask levels, each containing price (px), aggregated size (sz) and order count (n). |
 
 ---
 
-### outcome_meta
+### hl.raw_node_fills_by_block
 
-Outcome market metadata, including side templates, attributes, quote asset and optional question linkage. Use FINAL for the current version per outcome.
+Block-level trade fills available since July 27, 2025. Includes wallet address, pre-trade position, realized PnL, fees, order identifiers and nullable TWAP identifiers. Supports custom wallet, order and position analysis; it is not a table of position snapshots.
+
+**Historical coverage:** Available since July 27, 2025.
 
 | Statistic | Value |
-|-----------|-------|
-| **Engine** | ReplacingMergeTree |
-| **Rows** | 48,541 |
-| **Size** | 1.5 MB |
-| **First Record** | 2026-10-09 |
-| **Last Record** | 2026-12-14 |
-| **Sorting Key** | `outcome` |
+|---|---|
+| Engine | ReplacingMergeTree |
+| Rows | 4,486,222,802 |
+| Size | 331.58 GiB |
+| Partition Key | `utc_fill_dt` |
+| Sorting Key | `block_id, block_tx_idx` |
+| Primary Key | `block_id, block_tx_idx` |
 
 **Columns:**
 
 | Column | Type | Description |
-|--------|------|-------------|
-| `outcome` | `UInt32` | Numeric outcome-market identifier |
-| `name` | `String` | Outcome market name |
-| `description` | `String` | Outcome market description |
-| `attrs` | `Map(String, String)` | Outcome attributes used by metadata and side-name templates |
-| `side_names` | `Array(String)` | Ordered outcome side names or templates; side indices start at zero |
-| `quote_token` | `LowCardinality(String)` | Quote token for the outcome market |
-| `venue` | `LowCardinality(Nullable(String))` | Associated outcome venue, when known |
-| `deployer_fee_scale` | `Nullable(Float64)` | Deployer fee scale reported in metadata, when available |
-| `question` | `Nullable(UInt32)` | Parent question identifier, when present |
-| `is_fallback` | `Bool` | Whether this is a fallback outcome |
-| `first_seen_at` | `DateTime('UTC')` | UTC timestamp when the outcome was first observed |
-| `updated_at` | `DateTime('UTC')` | UTC metadata update timestamp and replacement version |
-
-**Example Query:**
-
-<ClickHouseSqlExample database="hyperliquid">
-SELECT * FROM hyperliquid.outcome_meta LIMIT 10
-</ClickHouseSqlExample>
-
----
-
-### outcome_question_meta
-
-Outcome questions and their named, settled and fallback outcome identifiers. Use FINAL for the current version per question.
-
-| Statistic | Value |
-|-----------|-------|
-| **Engine** | ReplacingMergeTree |
-| **Rows** | 401 |
-| **Size** | 35.7 KB |
-| **First Record** | 2026-10-09 |
-| **Last Record** | 2026-12-13 |
-| **Sorting Key** | `question` |
-
-**Columns:**
-
-| Column | Type | Description |
-|--------|------|-------------|
-| `question` | `UInt32` | Numeric question identifier |
-| `name` | `String` | Question name |
-| `description` | `String` | Question description |
-| `attrs` | `Map(String, String)` | Question metadata attributes |
-| `fallback_outcome` | `Nullable(UInt32)` | Fallback outcome identifier, when present |
-| `named_outcomes` | `Array(UInt32)` | Outcome identifiers attached to this question |
-| `settled_named_outcomes` | `Array(UInt32)` | Named outcome identifiers recorded as settled |
-| `first_seen_at` | `DateTime('UTC')` | UTC timestamp when the question was first observed |
-| `updated_at` | `DateTime('UTC')` | UTC metadata update timestamp and replacement version |
-
-**Example Query:**
-
-<ClickHouseSqlExample database="hyperliquid">
-SELECT * FROM hyperliquid.outcome_question_meta LIMIT 10
-</ClickHouseSqlExample>
-
----
-
-### perp_dex_meta
-
-Perpetual DEX metadata with deployer, oracle/fee accounts, collateral token and asset counts. Use FINAL for the current version per dex_name.
-
-| Statistic | Value |
-|-----------|-------|
-| **Engine** | ReplacingMergeTree |
-| **Rows** | 10 |
-| **Size** | 4.1 KB |
-| **First Record** | 2026-12-13 |
-| **Last Record** | 2026-12-13 |
-| **Sorting Key** | `dex_name` |
-
-**Columns:**
-
-| Column | Type | Description |
-|--------|------|-------------|
-| `dex_name` | `String` | Perpetual DEX namespace |
-| `dex_index` | `UInt16` | Numeric DEX index |
-| `full_name` | `String` | Human-readable DEX name |
-| `deployer` | `String` | DEX deployer address |
-| `oracle_updater` | `Nullable(String)` | Oracle updater address, when configured |
-| `fee_recipient` | `Nullable(String)` | Fee recipient address, when configured |
-| `collateral_token` | `Int32` | Collateral token index |
-| `n_assets` | `UInt32` | Number of assets reported for the DEX |
-| `n_live_assets` | `UInt32` | Number of live assets reported for the DEX |
-| `sub_deployers` | `String` | Serialized sub-deployer metadata |
-| `updated_at` | `DateTime` | Metadata update timestamp and replacement version |
-
-**Example Query:**
-
-<ClickHouseSqlExample database="hyperliquid">
-SELECT * FROM hyperliquid.perp_dex_meta LIMIT 10
-</ClickHouseSqlExample>
-
----
-
-### raw_node_fills_by_block
-
-| Statistic | Value |
-|-----------|-------|
-| **Engine** | ReplacingMergeTree |
-| **Rows** | 4,382,304,855 |
-| **Size** | 323.04 GB |
-| **First Record** | 2025-07-27 |
-| **Last Record** | 2026-12-14 |
-| **Partition Key** | `utc_fill_dt` |
-| **Sorting Key** | `block_id, block_tx_idx` |
-
-**Columns:**
-
-| Column | Type | Description |
-|--------|------|-------------|
+|---|---|---|
 | `utc_fill_dttm` | `DateTime64(3, 'UTC')` | UTC datetime of the fill (millisecond precision) |
 | `utc_fill_dt` | `Date` | UTC date of the fill (for partitioning) |
-| `fill_id` | `Int64` | Unique fill identifier |
+| `fill_id` | `Int64` | Trade identifier. The two sides of a trade share it, so it is not unique per row |
 | `fill_hash` | `String` | Hash of the fill |
-| `fill_type` | `String` | Type of fill (trade, liquidation, etc.) |
+| `fill_type` | `String` | Direction label: `Open Long`, `Close Long`, `Open Short`, `Close Short`, `Long > Short`, `Short > Long`, `Buy` and `Sell` (spot), `Settlement` and others |
 | `utc_block_dttm` | `DateTime64(9, 'UTC')` | UTC datetime of the block (nanosecond precision) |
 | `block_id` | `Int64` | HyperLiquid block number |
-| `block_tx_idx` | `UInt16` | Transaction index within the block |
+| `block_tx_idx` | `UInt16` | Sequence number of the fill within the block |
 | `wallet_address` | `String` | Wallet address of the trader |
-| `coin` | `String` | Trading pair symbol (e.g., BTC, ETH) |
+| `coin` | `String` | Market identifier (e.g., `BTC`, `xyz:SOXL`, `@123`) |
 | `price` | `Float64` | Execution price |
-| `size` | `Float64` | Fill size (in contracts) |
-| `side` | `String` | Trade side (Buy/Sell) |
+| `size` | `Float64` | Fill size, in units of the coin |
+| `side` | `String` | `B` = buy, `A` = sell |
 | `start_position` | `Float64` | Position size before fill |
 | `closed_pnl` | `Float64` | Realized PnL from this fill |
 | `order_id` | `Int64` | Order identifier |
@@ -272,71 +215,487 @@ SELECT * FROM hyperliquid.perp_dex_meta LIMIT 10
 | `liquidation_mark_px` | `Nullable(Float64)` | Mark price at liquidation |
 | `liquidation_method` | `Nullable(String)` | Liquidation method used |
 | `twap_id` | `Nullable(Int64)` | TWAP order identifier |
-| `deployer_fee` | `Nullable(Float64)` | Deployer fee for spot tokens |
+| `deployer_fee` | `Nullable(Float64)` | Deployer fee, charged on HIP-3 builder-deployed markets |
 | `priority_gas` | `Nullable(Float64)` | Priority gas fee paid for inclusion (in USDC) |
-| `sub_builders` | `String` | Default: `''` |
-
-**Example Query:**
-
-<ClickHouseSqlExample database="hyperliquid">
-SELECT * FROM hyperliquid.raw_node_fills_by_block LIMIT 10
-</ClickHouseSqlExample>
+| `sub_builders` | `String` | Sub-builder list as raw JSON; empty when the fill has none |
 
 ---
 
-### view_perpetual_wallet
+### hl.fills
+
+Trade fills with separate records for each side, wallet, pre-fill position, realized PnL and taker attribution.
+
+**Historical coverage:** Available since December 16, 2026.
 
 | Statistic | Value |
-|-----------|-------|
-| **Type** | View (computed at query time) |
+|---|---|
+| Engine | MergeTree |
+| Rows | 69,631,047 |
+| Size | 4.82 GiB |
+| Partition Key | `toDate(block_time)` |
+| Sorting Key | `coin, user, block_number, src_line, ev_idx` |
+| Primary Key | `coin, user, block_number, src_line, ev_idx` |
 
 **Columns:**
 
 | Column | Type | Description |
-|--------|------|-------------|
-| `wallet_address` | `String` | Wallet address of the trader |
-| `total_pnl` | `Float64` | Total realized profit and loss across all positions |
-| `total_volume` | `Float64` | Total trading volume in USD |
-| `cnt_unique_orders` | `UInt64` | Count of unique orders placed |
-| `last_utc_order_dt` | `SimpleAggregateFunction(max, Date)` | UTC date of the most recent order |
-| `win_count` | `UInt64` | Number of profitable trades |
-| `total_count` | `UInt64` | Total number of completed trades |
-| `sum_order_roi` | `Float64` | Sum of return on investment across all orders |
-| `sum_profitable_pnl` | `Float64` | Sum of PnL from profitable trades |
-| `cnt_profitable_orders` | `UInt64` | Count of profitable orders |
-| `sum_unprofitable_pnl` | `Float64` | Sum of PnL from unprofitable trades (negative) |
-| `cnt_unprofitable_orders` | `UInt64` | Count of unprofitable orders |
-| `cnt_unique_coins` | `UInt64` | Number of unique trading pairs traded |
-| `cnt_trade_days` | `UInt64` | Number of distinct days with trading activity |
-| `roi_quantiles` | `Array(Float64)` | ROI distribution quantiles for the wallet |
-
-**Example Query:**
-
-<ClickHouseSqlExample database="hyperliquid">
-SELECT * FROM hyperliquid.view_perpetual_wallet LIMIT 10
-</ClickHouseSqlExample>
+|---|---|---|
+| `block_number` | `UInt64` | Hyperliquid block number. |
+| `block_time` | `DateTime64(9, 'UTC')` | Block timestamp, UTC. |
+| `src_file` | `LowCardinality(String)` | Source file identifier. |
+| `src_line` | `UInt64` | Source line number. |
+| `ev_idx` | `UInt16` | Event index. |
+| `user` | `String` | Wallet address. |
+| `coin` | `LowCardinality(String)` | Market/instrument identifier. |
+| `px` | `Decimal(38, 10)` | Price. |
+| `sz` | `Decimal(38, 10)` | Executed fill size. |
+| `side` | `Enum8('B' = 1, 'A' = 2)` | B = bid/buy; A = ask/sell. |
+| `time_ms` | `UInt64` | Fill event timestamp in milliseconds. |
+| `start_position` | `Decimal(38, 10)` | Position before the trade. |
+| `dir` | `LowCardinality(String)` | Direction label: `Open Long`, `Close Long`, `Open Short`, `Close Short`, `Long > Short`, `Short > Long`; `Buy` and `Sell` on spot. |
+| `closed_pnl` | `Decimal(38, 10)` | Realized PnL. |
+| `hash` | `String` | Hash. |
+| `oid` | `UInt64` | Order identifier. |
+| `crossed` | `Bool` | Whether the fill was on the taker side. |
+| `fee` | `Decimal(38, 10)` | Trading fee. |
+| `fee_token` | `LowCardinality(String)` | Fee token. |
+| `tid` | `UInt64` | Trade identifier, shared by the two sides of a trade. |
+| `cloid` | `Nullable(String)` | Client order identifier, nullable. |
+| `twap_id` | `Nullable(UInt64)` | TWAP identifier. |
+| `priority_gas` | `Nullable(Decimal(38, 10))` | Priority gas field. |
+| `builder_fee` | `Nullable(Decimal(38, 10))` | Builder fee. |
+| `deployer_fee` | `Nullable(Decimal(38, 10))` | Deployer fee, charged on HIP-3 builder-deployed markets. Filled since December 19, 2026; for earlier fills see `hl.fill_fees`. |
+| `builder` | `Nullable(String)` | Builder identifier. |
 
 ---
 
-### view_wallet_position
+### hl.order_statuses
+
+Order status events and attributes.
+
+**Historical coverage:** since December 16, 2026, with 21-day rolling retention.
 
 | Statistic | Value |
-|-----------|-------|
-| **Type** | View (computed at query time) |
+|---|---|
+| Engine | MergeTree |
+| Rows | 8,384,286,774 |
+| Size | 366.58 GiB |
+| Partition Key | `toDate(block_time)` |
+| Sorting Key | `user, block_number, src_line, ev_idx` |
+| Primary Key | `user, block_number, src_line, ev_idx` |
 
 **Columns:**
 
 | Column | Type | Description |
-|--------|------|-------------|
-| `wallet_address` | `String` | Wallet address of the trader |
-| `coin` | `String` | Trading pair symbol (e.g., BTC, ETH) |
-| `last_position_size` | `Float64` | Current position size (positive=long, negative=short) |
-| `last_position_update_dttm` | `DateTime64(3, 'UTC')` | UTC datetime of the last position update |
-
-**Example Query:**
-
-<ClickHouseSqlExample database="hyperliquid">
-SELECT * FROM hyperliquid.view_wallet_position LIMIT 10
-</ClickHouseSqlExample>
+|---|---|---|
+| `block_number` | `UInt64` | Hyperliquid block number. |
+| `block_time` | `DateTime64(9, 'UTC')` | Block timestamp, UTC. |
+| `local_time` | `DateTime64(9, 'UTC')` | Node wall-clock time when the event was written. |
+| `event_time` | `DateTime64(9, 'UTC')` | Event timestamp. |
+| `src_file` | `LowCardinality(String)` | Source file identifier. |
+| `src_line` | `UInt64` | Source line number. |
+| `ev_idx` | `UInt16` | Event index. |
+| `user` | `String` | Wallet address. |
+| `status` | `LowCardinality(String)` | Order status as the node reports it: `open`, `filled`, `canceled`, `reduceOnlyCanceled`, `selfTradeCanceled`, `triggered`, and rejections such as `badAloPxRejected`, `iocCancelRejected`, `perpMarginRejected`, `minTradeNtlRejected`. |
+| `coin` | `LowCardinality(String)` | Market/instrument identifier. |
+| `side` | `Enum8('B' = 1, 'A' = 2)` | B = bid/buy; A = ask/sell. |
+| `limit_px` | `Decimal(38, 10)` | Limit price. |
+| `sz` | `Decimal(38, 10)` | Remaining order size at this event. |
+| `orig_sz` | `Decimal(38, 10)` | Original order size field. |
+| `oid` | `UInt64` | Order identifier. |
+| `cloid` | `Nullable(String)` | Client order identifier, nullable. |
+| `order_ts_ms` | `UInt64` | Order timestamp in milliseconds. |
+| `tif` | `LowCardinality(Nullable(String))` | Time in force: `Alo` (post-only), `Gtc`, `Ioc`, `FrontendMarket`. |
+| `order_type` | `LowCardinality(String)` | Order type label. |
+| `reduce_only` | `Bool` | Reduce-only flag. |
+| `is_trigger` | `Bool` | Trigger order flag. |
+| `trigger_px` | `Decimal(38, 10)` | Trigger price. |
+| `trigger_condition` | `LowCardinality(String)` | Trigger condition label. |
+| `is_position_tpsl` | `Bool` | Position TP/SL flag. |
+| `children` | `String` | Child orders (TP/SL) as raw JSON, usually `[]`. |
+| `hash` | `Nullable(String)` | Hash. |
+| `builder` | `Nullable(String)` | Builder identifier. |
 
 ---
+
+### hl.twap_statuses
+
+TWAP status and execution progress fields.
+
+**Historical coverage:** Available since December 16, 2026.
+
+| Statistic | Value |
+|---|---|
+| Engine | MergeTree |
+| Rows | 213,557 |
+| Size | 6.14 MiB |
+| Partition Key | `toYYYYMM(block_time)` |
+| Sorting Key | `twap_id, block_number, src_line, ev_idx` |
+| Primary Key | `twap_id, block_number, src_line, ev_idx` |
+
+**Columns:**
+
+| Column | Type | Description |
+|---|---|---|
+| `block_number` | `UInt64` | Hyperliquid block number. |
+| `block_time` | `DateTime64(9, 'UTC')` | Block timestamp, UTC. |
+| `src_file` | `LowCardinality(String)` | Source file identifier. |
+| `src_line` | `UInt64` | Source line number. |
+| `ev_idx` | `UInt16` | Event index. |
+| `twap_id` | `UInt64` | TWAP identifier. |
+| `status` | `LowCardinality(String)` | `activated`, `finished`, `terminated`, `waitingForTrigger` or `error`. |
+| `error` | `Nullable(String)` | Error field, nullable. |
+| `user` | `String` | Wallet address. |
+| `coin` | `LowCardinality(String)` | Market/instrument identifier. |
+| `side` | `Enum8('B' = 1, 'A' = 2)` | B = bid/buy; A = ask/sell. |
+| `sz` | `Decimal(38, 10)` | Total TWAP order size. |
+| `executed_sz` | `Decimal(38, 10)` | Executed size. |
+| `executed_ntl` | `Decimal(38, 10)` | Executed notional. |
+| `minutes` | `UInt32` | TWAP duration in minutes. |
+| `reduce_only` | `Bool` | Reduce-only flag. |
+| `randomize` | `Bool` | Randomization flag. |
+| `start_ts_ms` | `UInt64` | Start timestamp in milliseconds. |
+| `trigger` | `Nullable(String)` | Nullable trigger field. |
+| `stop_px` | `Nullable(String)` | Stop price, nullable. |
+
+---
+
+### hl.funding_deltas
+
+Wallet-level funding payments and associated rates and position fields.
+
+**Historical coverage:** Available since December 16, 2026.
+
+| Statistic | Value |
+|---|---|
+| Engine | MergeTree |
+| Rows | 65,671,723 |
+| Size | 1.45 GiB |
+| Partition Key | `toYYYYMM(block_time)` |
+| Sorting Key | `coin, block_number, user, delta_idx` |
+| Primary Key | `coin, block_number, user, delta_idx` |
+
+**Columns:**
+
+| Column | Type | Description |
+|---|---|---|
+| `block_number` | `UInt64` | Hyperliquid block number. |
+| `block_time` | `DateTime64(9, 'UTC')` | Block timestamp, UTC. |
+| `src_file` | `LowCardinality(String)` | Source file identifier. |
+| `src_line` | `UInt64` | Source line number. |
+| `ev_idx` | `UInt16` | Event index. |
+| `delta_idx` | `UInt32` | Funding delta index. |
+| `user` | `String` | Wallet address. |
+| `coin` | `LowCardinality(String)` | Market/instrument identifier. |
+| `funding_amount` | `Decimal(38, 10)` | Funding payment amount. |
+| `szi` | `Decimal(38, 10)` | Position size field. |
+| `funding_rate` | `Decimal(38, 12)` | Funding rate. |
+
+---
+
+### hl.fill_fees
+
+Builder, deployer and priority fee fields for every fill since December 16, 2026. `hl.fills` carries the same fields only from December 19, 2026, so use this table for the first days.
+
+| Statistic | Value |
+|---|---|
+| Engine | MergeTree |
+| Rows | 38,748,228 |
+| Size | 1.05 GiB |
+| Partition Key | `toDate(block_time)` |
+| Sorting Key | `coin, user, block_number, src_line, ev_idx` |
+| Primary Key | `coin, user, block_number, src_line, ev_idx` |
+
+**Columns:**
+
+| Column | Type | Description |
+|---|---|---|
+| `block_number` | `UInt64` | Hyperliquid block number. |
+| `block_time` | `DateTime64(9, 'UTC')` | Block timestamp, UTC. |
+| `src_file` | `LowCardinality(String)` | Source file identifier. |
+| `src_line` | `UInt64` | Source line number. |
+| `ev_idx` | `UInt16` | Event index. |
+| `user` | `String` | Wallet address. |
+| `coin` | `LowCardinality(String)` | Market/instrument identifier. |
+| `tid` | `UInt64` | Trade identifier. |
+| `oid` | `UInt64` | Order identifier. |
+| `crossed` | `Bool` | Whether the fill was on the taker side. |
+| `priority_gas` | `Nullable(Decimal(38, 10))` | Priority gas field. |
+| `builder_fee` | `Nullable(Decimal(38, 10))` | Builder fee. |
+| `deployer_fee` | `Nullable(Decimal(38, 10))` | Deployer fee. |
+| `builder` | `Nullable(String)` | Builder identifier. |
+
+---
+
+### hl.blocks
+
+Block metadata and node-side timing.
+
+| Statistic | Value |
+|---|---|
+| Engine | ReplacingMergeTree |
+| Rows | 9,646,368 |
+| Size | 245.13 MiB |
+| Partition Key | `toYYYYMM(block_time)` |
+| Sorting Key | `block_number` |
+| Primary Key | `block_number` |
+
+**Columns:**
+
+| Column | Type | Description |
+|---|---|---|
+| `block_number` | `UInt64` | Hyperliquid block number. |
+| `block_time` | `DateTime64(9, 'UTC')` | Block timestamp, UTC. |
+| `begin_block_wall_time` | `DateTime64(9, 'UTC')` | Node-side wall-clock timestamp at the start of block processing. |
+| `apply_duration` | `Float64` | Block application duration. |
+| `evm_block_num` | `UInt64` | EVM block number. |
+| `hardfork_version` | `UInt32` | Hardfork version identifier. |
+
+---
+
+### hl.misc_events
+
+Additional event categories and serialized payload.
+
+| Statistic | Value |
+|---|---|
+| Engine | MergeTree |
+| Rows | 958,289 |
+| Size | 103.96 MiB |
+| Partition Key | `toYYYYMM(block_time)` |
+| Sorting Key | `kind, block_number, src_line, ev_idx` |
+| Primary Key | `kind, block_number, src_line, ev_idx` |
+
+**Columns:**
+
+| Column | Type | Description |
+|---|---|---|
+| `block_number` | `UInt64` | Hyperliquid block number. |
+| `block_time` | `DateTime64(9, 'UTC')` | Block timestamp, UTC. |
+| `src_file` | `LowCardinality(String)` | Source file identifier. |
+| `src_line` | `UInt64` | Source line number. |
+| `ev_idx` | `UInt16` | Event index. |
+| `kind` | `LowCardinality(String)` | Event category: `LedgerUpdate`, `Funding`, `Delegation`, `CDeposit`, `CWithdrawal`, `ValidatorRewards`, `DelegatorRewards`, `CreateSubAccount` and others. |
+| `hash` | `String` | Hash. |
+| `payload` | `String` | Serialized payload. |
+
+---
+
+### hl.seed_markets
+
+Market metadata associated with seed heights: price and size precision, market family and DEX. Repeated rows across snapshots are expected; some markets have zero orders.
+
+| Statistic | Value |
+|---|---|
+| Engine | MergeTree |
+| Rows | 1,542,318 |
+| Size | 3.42 MiB |
+| Sorting Key | `coin, seed_height` |
+| Primary Key | `coin, seed_height` |
+
+**Columns:**
+
+| Column | Type | Description |
+|---|---|---|
+| `seed_height` | `UInt64` | Snapshot block height. |
+| `seed_time` | `DateTime64(9, 'UTC')` | Snapshot timestamp, UTC. |
+| `coin` | `LowCardinality(String)` | Market/instrument identifier. |
+| `family` | `LowCardinality(String)` | Market family (perp, hip3, spot, outcome observed in seed_markets). |
+| `dex` | `LowCardinality(String)` | DEX namespace, when applicable. |
+| `asset` | `UInt32` | Numeric asset identifier. |
+| `pxdec` | `UInt8` | Price precision metadata for the market. |
+| `szdec` | `UInt8` | Size precision metadata for the market. |
+| `orders` | `UInt32` | Number of orders reported for this snapshot and market. |
+
+---
+
+### hl.l2_intervals
+
+Recorded validation results between consecutive order book snapshots. The reconstructed order book is checked against the next snapshot; mismatching markets are recorded in coins_mismatched.
+
+| Statistic | Value |
+|---|---|
+| Engine | ReplacingMergeTree |
+| Rows | 848 |
+| Size | 46.97 KiB |
+| Sorting Key | `seed_from, seed_to` |
+| Primary Key | `seed_from, seed_to` |
+
+**Columns:**
+
+| Column | Type | Description |
+|---|---|---|
+| `seed_from` | `UInt64` | Starting seed reference. |
+| `seed_to` | `UInt64` | Ending seed reference. |
+| `status` | `LowCardinality(String)` | Validation result; `ok` when the reconstructed book equals the next snapshot. |
+| `orders_checked` | `UInt64` | Count of orders checked during validation. |
+| `orders_matched` | `UInt64` | Count of matched orders. |
+| `orders_mismatched` | `UInt64` | Count of mismatched orders. |
+| `coins_mismatched` | `Array(String)` | List of market identifiers with detected mismatches. |
+| `diffs` | `UInt64` | Diff count. |
+| `rows` | `UInt64` | Row count. |
+| `unknown_coin_diffs` | `UInt64` | Unknown-coin diff counter. |
+| `inexact_px` | `UInt64` | Inexact-price counter. |
+| `inexact_sz` | `UInt64` | Inexact-size counter. |
+| `dup_new` | `UInt64` | Duplicate-new-event counter. |
+| `unknown_update` | `UInt64` | Unknown-update counter. |
+| `unknown_remove` | `UInt64` | Unknown-remove counter. |
+| `side_px_mismatch` | `UInt64` | Side/price mismatch counter. |
+| `level_underflow` | `UInt64` | Level-underflow counter. |
+| `zero_size_new` | `UInt64` | Zero-size new-event counter. |
+| `took_ms` | `UInt64` | Processing duration in milliseconds. |
+| `processed_at` | `DateTime64(3, 'UTC')` | Validation processing timestamp. |
+
+---
+
+### hl.l2_top20
+
+Stored top-20 price-level order book data underlying hl.l2_top20_verified. For research requiring the recorded validation filter, query hl.l2_top20_verified instead.
+
+A market gets a row at each snapshot height and at every block where its top 20 levels changed, not at every block. The book at block B is the last row with `block_number <= B`.
+
+**Historical coverage:** since December 16, 2026, with 60-day rolling retention.
+
+| Statistic | Value |
+|---|---|
+| Engine | ReplacingMergeTree |
+| Rows | 731,601,940 |
+| Size | 58.63 GiB |
+| Partition Key | `toDate(block_time)` |
+| Sorting Key | `coin, block_number` |
+| Primary Key | `coin, block_number` |
+
+**Columns:**
+
+| Column | Type | Description |
+|---|---|---|
+| `coin` | `LowCardinality(String)` | Market/instrument identifier. |
+| `block_number` | `UInt64` | Hyperliquid block number. |
+| `block_time` | `DateTime64(9, 'UTC')` | Block timestamp, UTC. |
+| `interval_from` | `UInt64` | Reference to the interval start; joins to l2_intervals.seed_from. |
+| `bids` | `Array(Tuple(px Decimal(38, 10), sz Decimal(38, 10), n UInt32))` | Bid levels, each containing price (px), aggregated size (sz) and order count (n). |
+| `asks` | `Array(Tuple(px Decimal(38, 10), sz Decimal(38, 10), n UInt32))` | Ask levels, each containing price (px), aggregated size (sz) and order count (n). |
+
+---
+
+### binance.agg_trades
+
+Aggregated trade executions for Binance Spot and USD-M futures instruments matched to Hyperliquid markets.
+
+| Statistic | Value |
+|---|---|
+| Engine | MergeTree |
+| Rows | 196,300,339 |
+| Size | 5.16 GiB |
+| Partition Key | `toDate(recv_time)` |
+| Sorting Key | `market, symbol, trade_time, agg_id` |
+| Primary Key | `market, symbol, trade_time, agg_id` |
+
+**Columns:**
+
+| Column | Type | Description |
+|---|---|---|
+| `market` | `Enum8('usdm' = 1, 'spot' = 2)` | Binance market type: usdm (USD-M futures) or spot. |
+| `symbol` | `LowCardinality(String)` | Binance trading symbol. |
+| `agg_id` | `UInt64` | Aggregate trade identifier. |
+| `px` | `Decimal(38, 10)` | Trade price. |
+| `qty` | `Decimal(38, 10)` | Aggregated trade quantity. |
+| `first_trade_id` | `UInt64` | First trade identifier in the aggregate. |
+| `last_trade_id` | `UInt64` | Last trade identifier in the aggregate. |
+| `trade_time` | `DateTime64(3, 'UTC')` | Exchange trade timestamp (UTC, millisecond resolution). |
+| `event_time` | `DateTime64(3, 'UTC')` | Exchange event timestamp (UTC, millisecond resolution). |
+| `recv_time` | `DateTime64(6, 'UTC')` | Local receive timestamp (UTC, microsecond resolution). |
+| `buyer_is_maker` | `Bool` | Whether the buyer is the maker. |
+| `conn_id` | `UInt32` | Capture connection identifier. |
+
+---
+
+### binance.book_ticker
+
+Best bid and ask updates on each change, including price, quantity, exchange timestamps and local receive time.
+
+| Statistic | Value |
+|---|---|
+| Engine | MergeTree |
+| Rows | 3,342,876,254 |
+| Size | 55.83 GiB |
+| Partition Key | `toDate(recv_time)` |
+| Sorting Key | `market, symbol, recv_time, update_id` |
+| Primary Key | `market, symbol, recv_time, update_id` |
+
+**Columns:**
+
+| Column | Type | Description |
+|---|---|---|
+| `market` | `Enum8('usdm' = 1, 'spot' = 2)` | Binance market type: usdm (USD-M futures) or spot. |
+| `symbol` | `LowCardinality(String)` | Binance trading symbol. |
+| `update_id` | `UInt64` | Order book update identifier. |
+| `event_time` | `DateTime64(3, 'UTC')` | Exchange event timestamp (UTC, millisecond resolution). |
+| `trans_time` | `DateTime64(3, 'UTC')` | Exchange transaction timestamp (UTC, millisecond resolution). |
+| `recv_time` | `DateTime64(6, 'UTC')` | Local receive timestamp (UTC, microsecond resolution). |
+| `bid_px` | `Decimal(38, 10)` | Best bid price. |
+| `bid_qty` | `Decimal(38, 10)` | Quantity at the best bid. |
+| `ask_px` | `Decimal(38, 10)` | Best ask price. |
+| `ask_qty` | `Decimal(38, 10)` | Quantity at the best ask. |
+| `conn_id` | `UInt32` | Capture connection identifier. |
+
+---
+
+### binance.depth20
+
+Binance USD-M Futures order book depth with 20 price levels per side, updated every 100 ms. Spot depth is not collected.
+
+| Statistic | Value |
+|---|---|
+| Engine | MergeTree |
+| Rows | 538,838,830 |
+| Size | 41.61 GiB |
+| Partition Key | `toDate(recv_time)` |
+| Sorting Key | `market, symbol, recv_time` |
+| Primary Key | `market, symbol, recv_time` |
+
+**Columns:**
+
+| Column | Type | Description |
+|---|---|---|
+| `market` | `Enum8('usdm' = 1, 'spot' = 2)` | Binance market type: usdm (USD-M futures) or spot. |
+| `symbol` | `LowCardinality(String)` | Binance trading symbol. |
+| `event_time` | `DateTime64(3, 'UTC')` | Exchange event timestamp (UTC, millisecond resolution). |
+| `trans_time` | `DateTime64(3, 'UTC')` | Exchange transaction timestamp (UTC, millisecond resolution). |
+| `recv_time` | `DateTime64(6, 'UTC')` | Local receive timestamp (UTC, microsecond resolution). |
+| `first_update_id` | `UInt64` | First order book update identifier in the message. |
+| `final_update_id` | `UInt64` | Final order book update identifier in the message. |
+| `prev_final_update_id` | `UInt64` | Previous final order book update identifier. |
+| `bids` | `Array(Tuple(px Decimal(38, 10), qty Decimal(38, 10)))` | Bid levels, each containing price (px) and quantity (qty). |
+| `asks` | `Array(Tuple(px Decimal(38, 10), qty Decimal(38, 10)))` | Ask levels, each containing price (px) and quantity (qty). |
+| `conn_id` | `UInt32` | Capture connection identifier. |
+
+---
+
+### binance.universe
+
+Mapping between Hyperliquid coins and Binance symbols, including instrument multipliers.
+
+| Statistic | Value |
+|---|---|
+| Engine | MergeTree |
+| Rows | 12,365 |
+| Size | 178.45 KiB |
+| Sorting Key | `market, symbol, discovered_at` |
+| Primary Key | `market, symbol, discovered_at` |
+
+**Columns:**
+
+| Column | Type | Description |
+|---|---|---|
+| `discovered_at` | `DateTime64(3, 'UTC')` | Timestamp when the mapping was recorded. |
+| `host` | `LowCardinality(String)` | Capture host identifier. |
+| `market` | `Enum8('usdm' = 1, 'spot' = 2)` | Binance market type: usdm (USD-M futures) or spot. |
+| `symbol` | `LowCardinality(String)` | Binance trading symbol. |
+| `hl_coin` | `LowCardinality(String)` | Corresponding Hyperliquid market identifier. |
+| `hl_dex` | `LowCardinality(String)` | Hyperliquid DEX namespace. |
+| `binance_mult` | `Float64` | Binance-side multiplier for instrument mapping. |
+| `hl_mult` | `Float64` | Hyperliquid-side multiplier for instrument mapping. |
+| `hl_mid` | `Float64` | Hyperliquid mid-price field. |
+| `binance_px` | `Float64` | Binance price field. |
+| `reason` | `LowCardinality(String)` | Mapping reason label. |
