@@ -26,12 +26,14 @@ export default defineConfig({
       ],
     },
     {
-      text: 'HyperLiquid Indexer',
-      collapsed: false,
-      items: [
-        { text: 'Overview', link: '/hyperliquid/' },
-        { text: 'Query Examples', link: '/hyperliquid/examples' },
-        { text: 'Table Reference', link: '/hyperliquid/tables' },
+      text: 'Hyperliquid Indexer',
+  collapsed: false,
+  items: [
+    { text: 'Overview', link: '/hyperliquid/' },
+    { text: 'Getting Started', link: '/hyperliquid/getting-started' },
+    { text: 'L4 Order Book', link: '/hyperliquid/order-book' },
+    { text: 'Query Examples', link: '/hyperliquid/examples' },
+    { text: 'Table Reference', link: '/hyperliquid/tables' },
       ],
     },
     {
