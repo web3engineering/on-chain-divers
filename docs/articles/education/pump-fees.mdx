@@ -1,6 +1,6 @@
 ---
 title: Pump.fun and PumpSwap fees
-description: What a trade on Pump.fun and PumpSwap really costs. Protocol, creator and LP fees, the block 0 fee, market-cap tiers, cashback, Holder Rewards and tokens with their own transfer fee, with the formula that ties our columns together and trades taken apart lamport by lamport. Every query on the page is run on each build.
+description: What a trade on Pump.fun and PumpSwap really costs. Protocol, creator and LP fees, the block 0 fee, market-cap tiers, cashback, Holder Rewards, v2 fees kept in the pool, multi-hop routes, hand-made pools and tokens with their own transfer fee, checked against the chain lamport by lamport, and who earns the fees. Every query on the page is run on each build.
 ---
 
 import {
@@ -17,6 +17,7 @@ import {
   NextReads,
   ArticleCTA,
 } from '../../components/article/Article'
+import { FeeFlow, RouteDiagram } from '../../components/article/figures'
 
 <Article>
 
@@ -30,7 +31,7 @@ import {
   apart lamport by lamport.
 </Dek>
 
-<Meta published="23 Dec 2026" readTime="14 min read" level="Intermediate" />
+<Meta published="23 Dec 2026" readTime="18 min read" level="Intermediate" />
 
 ## Who has to care about fees
 
@@ -170,6 +171,34 @@ You do not have to look the rate up. Every swap row carries the rates it paid, i
 The largest group pays 1.20% per swap, which is 2.40% for a buy and a sell. The 70 biggest coins pay 0.30%. A fast
 trader pays four times less for the same round trip on a big coin than on a small one.
 
+### Where every lamport goes
+
+Four real trades, each split into the parts it paid. The width of a block is its share of the fees, the colour says
+who gets it, and the name under it is the column of `pumpswap_all_swaps` that holds it.
+
+{sql example: examples/education/pump_fees/pumpswap_fee_flow.sql | pinned | fold | view=flow | table=no}
+
+Three things change from trade to trade:
+
+- **When the fees leave.** The v1 instructions (`buy`, `sell`, `buy_exact_quote_in`) pay Pump.fun and the creator inside
+  the trade. The v2 instructions (`buy_v2`, `sell_v2`, `buy_exact_quote_in_v2`, since 2 October 2026) and
+  `multi_hop_swap` leave both fees in the pool's SOL vault until a separate sweep transaction collects them. The
+  striped blocks are those fees, and `fees_retained_in_pool` is their sum. You can tell the two apart by
+  `protocol_fee_recipient`: on v2 it is `11111111111111111111111111111111`. The buyback part of the protocol fee always
+  leaves at once.
+- **Who gets the creator fee.** The creator (`coin_creator_fees`), the trader on a cashback coin (`cash_back_fees`, and
+  then `coin_creator_fees` is 0), or the holders on a Holder Rewards coin (still `coin_creator_fees`; find these coins by
+  `is_holder_reward = 1` in `pumpfun_token_creation`).
+- **Nothing else.** The trader total is always the curve price plus the fees on a buy, or minus the fees on a sell.
+
+The numbers are not only consistent with each other. The next script reads the same transactions back from a public
+RPC and compares the real token balance changes with our columns, lamport by lamport:
+
+{python example: examples/education/pump_fees/pumpswap_onchain_check.py | pinned | fold | rows=18}
+
+Every check matches. The pool's SOL vault grows by `pool_quote_amount` (the curve price plus the LP fee) plus
+`fees_retained_in_pool`, and everything else that left during the trade is exactly the fees that were not retained.
+
 ### One buy, line by line
 
 All the amount columns of `pumpswap_all_swaps` fit into one short rule. On a buy, every fee is a share of
@@ -178,8 +207,8 @@ All the amount columns of `pumpswap_all_swaps` fit into one short rule. On a buy
 {sql example: examples/education/pump_fees/pumpswap_buy.sql | pinned | fold}
 
 The `check` column recomputes each line and compares it with the stored value. The buyer paid the curve amount plus
-exactly 1.00%. Of the three fees only the LP fee stays in the pool, so the pool grew by the curve amount plus the LP
-fee.
+exactly 1.00%. Of the three fees only the LP fee stays in the pool's reserves, so the reserves grew by the curve
+amount plus the LP fee.
 
 ### One sell, line by line
 
@@ -232,10 +261,79 @@ sell:  user_quote_amount = s - fees
 
 pool SOL after a buy   = pool SOL before + s + lp_fee
 pool SOL after a sell  = pool SOL before - s + lp_fee
+
+pool_quote_amount      = s + lp_fee (buy), s - lp_fee (sell)
+fees_retained_in_pool  = protocol_fee - buy_back_fees + coin_creator_fees   (v2 and multi_hop_swap; 0 on v1)
+pool's SOL vault       = pool_quote_token_reserves_after + fees_retained_in_pool
+curve SOL              = pool_quote_token_reserves_after + virtual_quote_reserves
 ```
 
 `buy_back_fees` is a part of `protocol_fee`, so do not add it again. On top of both come the network fee in `fee`
 and whatever the transaction sent to tip accounts and terminals.
+
+<Notice label="Two columns to avoid">
+  `quote_token_amount` is the raw number from the program's event, and its meaning depends on the instruction: on
+  `buy`, `sell`, `buy_v2` and `sell_v2` it is the curve price, on `buy_exact_quote_in` and multi-hop buys it is
+  everything the trader paid. Use `swap_quote_amount` and `user_quote_amount` instead.
+  `quote_token_amount_without_lp_fee` and `pool_quote_token_reserves_after` changed their meaning on 23 August 2026
+  (slot 441,034,885). Before that day the first one still included the LP fee on buys, and the second one was not
+  the reserve the next trade prices against. For older rows compute the reserve after as
+  `pool_quote_token_reserves_before ± pool_quote_amount`. The columns `swap_quote_amount`, `user_quote_amount` and
+  `pool_quote_amount` are correct on every row.
+</Notice>
+
+### One trade through several pools
+
+`multi_hop_swap` runs one trade through up to seven pools in a single instruction, for example SOL into a coin and
+that coin into another coin that is priced in the first one. Every pool is its own row, numbered by `hop`, with the
+same signature:
+
+{sql example: examples/education/pump_fees/pumpswap_multi_hop.sql | pinned | view=route}
+
+The coins bought in hop 1 never reach the trader's wallet. They go from the vault of the first pool straight into the
+vault of the second, and the amount matches to the last unit: `base_token_amount` of one hop is `user_quote_amount`
+of the next. Each hop pays the fees of its own pool, in that pool's quote token. To get the trade as the trader saw
+it, take `user_quote_amount` of hop 1 and the output of the last hop. The on-chain check above covers both hops of
+this route.
+
+### Pools that Pump.fun did not make
+
+Most PumpSwap pools come from a coin finishing its bonding curve: the coin is the base, SOL is the quote, and the
+fees follow the market-cap table above. But anybody can create a PumpSwap pool by hand, for any two tokens. Such
+pools pay a flat 0.25% LP fee and 0.05% protocol fee and no creator fee, and whoever created the pool holds its LP
+tokens.
+
+{sql example: examples/education/pump_fees/pumpswap_pool_kinds.sql | pinned}
+
+Two things stand out. First, most hand-made pools are reversed: SOL is the base and a coin is the quote. In those rows
+`direction = 'B'` means buying SOL, `base_token_amount` is in SOL, and `swap_quote_amount`, the fees and the reserves
+are all in units of the coin. Filter on `quote_token` before you add up SOL. Second, a quarter of the swaps in these
+pools are a buy and a sell of the same pool in one transaction. That is volume made, not traded. If the same
+operator holds the LP tokens, the 0.25% LP fee comes back to it, and the round trip costs it only the 0.05% protocol
+fee.
+
+### Who earns the fees
+
+Creator fees and LP fees are income for somebody. The same table answers who.
+
+**Creators.** Group the creator fees by `coin_creator`:
+
+{sql example: examples/education/pump_fees/pumpswap_top_creators.sql | pinned}
+
+A single coin can pay its creator hundreds of SOL a day. Addresses with tens of coins are usually platforms or
+fee-sharing setups, not one developer. `waiting_sol` is the part that sits in the pool vaults until a sweep. The top
+row is a Holder Rewards coin, so its fees go to the holders, not to the address shown. Add the bonding curve part from
+`pumpfun_v2_swaps` to see a creator's whole income.
+
+**Liquidity providers.** The LP fee stays in the pool and belongs to all LP tokens in proportion. Anybody can deposit
+into any PumpSwap pool, so the LP fee divided by the pool's liquidity is the yield a depositor would have earned:
+
+{sql example: examples/education/pump_fees/pumpswap_lp_yield.sql | pinned}
+
+Busy pools paid their LPs 9% to 17% in one day. The last column is the catch: an LP holds half its money in the coin,
+and many of these coins fell by more than half on the same day. A fee of 10% does not cover a price fall of 80%. In a
+pool made by the bonding curve, the LP tokens of the migration are burned, so most of its LP fee is never paid to
+anybody and stays in the pool for good.
 
 ## Fees that come back
 

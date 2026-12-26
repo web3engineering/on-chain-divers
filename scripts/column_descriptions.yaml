@@ -208,10 +208,10 @@ solana:
     is_cashback_enabled: "Whether cashback was enabled for creation"
 
   pumpswap_all_swaps: &pumpswap_columns
-    _description: "PumpSwap swaps with separate curve, LP-pool and user quote amounts. Use pool_quote_amount for pricing-reserve movement and user_quote_amount for user cash flow. The quote-flow migration corrected newly written buy amounts and post-swap reserves; older rows can retain the previous semantics."
+    _description: "PumpSwap swaps. Use swap_quote_amount for volume and price, user_quote_amount for what the trader paid or got, and pool_quote_amount for the change in pool reserves. In hand-made pools SOL can be the base token. Explained with real trades on /education/pump-fees."
     quote_token_amount_limit: "Maximum quote token amount limit"
     quote_token_amount: "Raw event quote amount; its meaning varies between regular, exact-quote and routed buys. Use the explicit flow columns for accounting"
-    quote_token_amount_without_lp_fee: "Newly written buys: net curve amount (swap_quote_amount); sells: pool_quote_amount. Historical buys used the raw event amount including LP fees"
+    quote_token_amount_without_lp_fee: "From 2026-08-23 (slot 441,034,885): buys hold the net curve amount (swap_quote_amount), sells pool_quote_amount. Earlier buys hold the raw event amount including the LP fee"
     pool_quote_amount: "Raw quote amount entering LP liquidity on a buy or leaving it on a sell; reconciles the pricing-reserve movement"
     swap_quote_amount: "Quote amount priced on the curve, excluding all fees"
     user_quote_amount: "Total quote paid by the user on buys or received on sells, including the effect of all fees"
@@ -226,7 +226,7 @@ solana:
     pool_base_token_reserves_before: "Pool base token reserves before swap"
     pool_quote_token_reserves_before: "Pool quote token reserves before swap"
     pool_base_token_reserves_after: "Pool base token reserves after swap"
-    pool_quote_token_reserves_after: "Post-swap pricing reserve; add fees_retained_in_pool for the quote vault balance. Historical rows written before the quote-flow correction used the raw quote_token_amount"
+    pool_quote_token_reserves_after: "Post-swap pricing reserve; add fees_retained_in_pool for the quote vault balance. Rows before 2026-08-23 (slot 441,034,885) used the raw quote_token_amount; for them compute pool_quote_token_reserves_before plus (buy) or minus (sell) pool_quote_amount"
     lp_fee_basis_points: "LP fee in basis points"
     lp_fee: "LP fee amount"
     protocol_fee_basis_points: "Protocol fee in basis points"

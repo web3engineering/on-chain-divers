@@ -1,0 +1,232 @@
+{
+ "example": "examples/education/pump_fees/pumpswap_fee_flow.sql",
+ "sha256": "fe96c5b21ae938fbabaf425184c2521e2dbd4573e70d5198d866d84a24594928",
+ "ran_at": "2026-12-26 18:42 UTC",
+ "columns": [
+  "trade",
+  "direction",
+  "part",
+  "column",
+  "lamports",
+  "goes_to",
+  "paid"
+ ],
+ "rows": [
+  [
+   "1. v1 buy",
+   "B",
+   "trader total",
+   "user_quote_amount",
+   992933316,
+   "trader",
+   ""
+  ],
+  [
+   "1. v1 buy",
+   "B",
+   "curve price",
+   "swap_quote_amount",
+   981159402,
+   "curve",
+   ""
+  ],
+  [
+   "1. v1 buy",
+   "B",
+   "LP fee",
+   "lp_fee",
+   1962319,
+   "pool (LP)",
+   "stays in the pool"
+  ],
+  [
+   "1. v1 buy",
+   "B",
+   "protocol fee",
+   "protocol_fee - buy_back_fees",
+   245290,
+   "Pump.fun",
+   "in the trade"
+  ],
+  [
+   "1. v1 buy",
+   "B",
+   "buyback",
+   "buy_back_fees",
+   245290,
+   "buyback",
+   "in the trade"
+  ],
+  [
+   "1. v1 buy",
+   "B",
+   "creator fee",
+   "coin_creator_fees",
+   9321015,
+   "creator",
+   "in the trade"
+  ],
+  [
+   "2. v2 buy, same coin",
+   "B",
+   "trader total",
+   "user_quote_amount",
+   1020191742,
+   "trader",
+   ""
+  ],
+  [
+   "2. v2 buy, same coin",
+   "B",
+   "curve price",
+   "swap_quote_amount",
+   1008094605,
+   "curve",
+   ""
+  ],
+  [
+   "2. v2 buy, same coin",
+   "B",
+   "LP fee",
+   "lp_fee",
+   2016190,
+   "pool (LP)",
+   "stays in the pool"
+  ],
+  [
+   "2. v2 buy, same coin",
+   "B",
+   "protocol fee",
+   "protocol_fee - buy_back_fees",
+   252024,
+   "Pump.fun",
+   "after a sweep"
+  ],
+  [
+   "2. v2 buy, same coin",
+   "B",
+   "buyback",
+   "buy_back_fees",
+   252024,
+   "buyback",
+   "in the trade"
+  ],
+  [
+   "2. v2 buy, same coin",
+   "B",
+   "creator fee",
+   "coin_creator_fees",
+   9576899,
+   "creator",
+   "after a sweep"
+  ],
+  [
+   "3. cashback coin, sell",
+   "S",
+   "trader total",
+   "user_quote_amount",
+   1316329103,
+   "trader",
+   ""
+  ],
+  [
+   "3. cashback coin, sell",
+   "S",
+   "curve price",
+   "swap_quote_amount",
+   1332316907,
+   "curve",
+   ""
+  ],
+  [
+   "3. cashback coin, sell",
+   "S",
+   "LP fee",
+   "lp_fee",
+   2664634,
+   "pool (LP)",
+   "stays in the pool"
+  ],
+  [
+   "3. cashback coin, sell",
+   "S",
+   "protocol fee",
+   "protocol_fee - buy_back_fees",
+   333080,
+   "Pump.fun",
+   "in the trade"
+  ],
+  [
+   "3. cashback coin, sell",
+   "S",
+   "buyback",
+   "buy_back_fees",
+   333079,
+   "buyback",
+   "in the trade"
+  ],
+  [
+   "3. cashback coin, sell",
+   "S",
+   "cashback",
+   "cash_back_fees",
+   12657011,
+   "trader (cashback)",
+   "in the trade"
+  ],
+  [
+   "4. Holder Rewards coin, buy",
+   "B",
+   "trader total",
+   "user_quote_amount",
+   930000000,
+   "trader",
+   ""
+  ],
+  [
+   "4. Holder Rewards coin, buy",
+   "B",
+   "curve price",
+   "swap_quote_amount",
+   919426592,
+   "curve",
+   ""
+  ],
+  [
+   "4. Holder Rewards coin, buy",
+   "B",
+   "LP fee",
+   "lp_fee",
+   1838854,
+   "pool (LP)",
+   "stays in the pool"
+  ],
+  [
+   "4. Holder Rewards coin, buy",
+   "B",
+   "protocol fee",
+   "protocol_fee - buy_back_fees",
+   229857,
+   "Pump.fun",
+   "after a sweep"
+  ],
+  [
+   "4. Holder Rewards coin, buy",
+   "B",
+   "buyback",
+   "buy_back_fees",
+   229857,
+   "buyback",
+   "in the trade"
+  ],
+  [
+   "4. Holder Rewards coin, buy",
+   "B",
+   "creator fee",
+   "coin_creator_fees",
+   8274840,
+   "holders",
+   "after a sweep"
+  ]
+ ]
+}

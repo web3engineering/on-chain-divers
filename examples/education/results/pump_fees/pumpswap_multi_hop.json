@@ -1,0 +1,37 @@
+{
+ "example": "examples/education/pump_fees/pumpswap_multi_hop.sql",
+ "sha256": "16ee2350429feefebd22d9038a9f45dd25413b59f882505caf5e8aae61199ae8",
+ "ran_at": "2026-12-26 18:43 UTC",
+ "columns": [
+  "hop",
+  "pool",
+  "pays_token",
+  "pays",
+  "gets_token",
+  "gets",
+  "fees_pct",
+  "check"
+ ],
+ "rows": [
+  [
+   1,
+   "9WTHZuyJwCXwxKaunPaowBwv3iFdBGeEuBS9GykLPHmp",
+   "SOL",
+   0.2079,
+   "EWiVNxCqNatzV2paBHyfKUwGLnk7WKs9uZTA5jkTpump",
+   28891.190037,
+   0.05,
+   "ok: all of it pays hop 2"
+  ],
+  [
+   2,
+   "8E67pZ8NGSz92vGVCix4dSpHgMp9LvaCbM2xP14F4uqR",
+   "EWiVNxCqNatzV2paBHyfKUwGLnk7WKs9uZTA5jkTpump",
+   28891.190037,
+   "CULT9bTDd6UVVMfwNviBgfkNv5tARvDWoGreJRhentai",
+   1416670.189537,
+   0.5,
+   "last hop"
+  ]
+ ]
+}

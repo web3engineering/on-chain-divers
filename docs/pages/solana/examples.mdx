@@ -80,7 +80,8 @@ python3 scripts/verify_examples.py --strict-live
 The verifier fails if any returned row has a false reconciliation flag and
 reports its signature and failed identities. This check uses the explicit quote
 flow columns introduced by the indexer's quote-flow migration; the older
-`quote_token_amount_without_lp_fee` changed meaning for newly written buys.
+`quote_token_amount_without_lp_fee` changed meaning on 2026-08-23 (slot 441,034,885):
+before that day it still included the LP fee on buys.
 
 The Docker checker also runs offline regressions against 11 saved transaction
 cases, covering v1/v2 buys and sells, exact-quote buys, cashback, multi-hop swaps,

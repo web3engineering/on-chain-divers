@@ -1,0 +1,42 @@
+{
+ "example": "examples/education/pump_fees/pumpswap_pool_kinds.sql",
+ "sha256": "6b83b59d5f2725c87e4c2c4cd68c62e32a0aa28e8e74afc4dccb62518dd070d4",
+ "ran_at": "2026-12-26 18:43 UTC",
+ "columns": [
+  "kind",
+  "pools",
+  "swaps",
+  "wallets",
+  "round_trip_swaps_pct"
+ ],
+ "rows": [
+  [
+   "hand-made, reversed (SOL is the base)",
+   342,
+   455009,
+   64079,
+   24.4
+  ],
+  [
+   "Pump.fun, coin / SOL",
+   3096,
+   389213,
+   83821,
+   0.2
+  ],
+  [
+   "Pump.fun, coin / other quote",
+   1482,
+   38579,
+   6387,
+   5.8
+  ],
+  [
+   "hand-made, coin / quote",
+   547,
+   4244,
+   1295,
+   0.0
+  ]
+ ]
+}

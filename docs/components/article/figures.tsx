@@ -753,3 +753,127 @@ export function LineChart(props: LineChartProps) {
     </div>
   );
 }
+
+// ---------------------------------------------------------------------------
+// Where the SOL of a PumpSwap trade goes, drawn from the fee-flow example's rows
+// (trade, direction, part, column, lamports, goes_to, paid)
+// ---------------------------------------------------------------------------
+
+const FLOW_COLORS: Record<string, string> = {
+  'pool (LP)': '#2a78d6',
+  'Pump.fun': '#eb6834',
+  buyback: '#8b5cf6',
+  creator: '#1baf7a',
+  holders: '#d49a12',
+  'trader (cashback)': '#e0457b',
+};
+const flowColor = (to: string) => FLOW_COLORS[to] ?? '#8a95a5';
+const flowFill = (to: string, paid: string) => {
+  const c = flowColor(to);
+  return paid === 'after a sweep' ? `repeating-linear-gradient(135deg, ${c} 0 3px, transparent 3px 7px)` : c;
+};
+
+export function FeeFlow({ data, unit = 'SOL' }: { data: Row[]; unit?: string }) {
+  const trades: string[] = [];
+  for (const r of data) if (!trades.includes(String(r.trade))) trades.push(String(r.trade));
+  const used = new Set(data.filter((r) => r.goes_to in FLOW_COLORS).map((r) => String(r.goes_to)));
+  const fmt = (v: number) =>
+    (v / 1e9).toLocaleString('en-US', { minimumFractionDigits: 6, maximumFractionDigits: 6 });
+  return (
+    <div className="oa-flow">
+      <ul className="oa-legend oa-flow__legend">
+        {Object.keys(FLOW_COLORS)
+          .filter((k) => used.has(k))
+          .map((k) => (
+            <li key={k}>
+              <i className="oa-flow__swatch" style={{ background: flowColor(k) }} />
+              {k}
+            </li>
+          ))}
+        <li>
+          <i className="oa-flow__swatch" style={{ background: flowFill('', 'after a sweep'), borderColor: '#8a95a5' }} />
+          waits in the pool for a sweep
+        </li>
+      </ul>
+      {trades.map((t) => {
+        const rows = data.filter((r) => r.trade === t);
+        const total = Number(rows.find((r) => r.part === 'trader total')?.lamports ?? 0);
+        const curve = Number(rows.find((r) => r.part === 'curve price')?.lamports ?? 0);
+        const fees = rows.filter((r) => !['trader', 'curve'].includes(String(r.goes_to)));
+        const feeSum = fees.reduce((s, r) => s + Number(r.lamports), 0);
+        const buy = rows[0]?.direction === 'B';
+        return (
+          <div className="oa-flow__trade" key={t}>
+            <div className="oa-flow__head">
+              <b>{t}</b>
+              <span>
+                {buy ? 'trader paid' : 'trader got'} <b>{fmt(total)} {unit}</b> = {fmt(curve)} on the curve {buy ? '+' : '−'}{' '}
+                {fmt(feeSum)} fees ({((100 * feeSum) / curve).toFixed(2)}%)
+              </span>
+            </div>
+            <div className="oa-flow__bar" role="img" aria-label={`fees of ${t}`}>
+              {fees.map((r) => (
+                <span
+                  key={String(r.part)}
+                  style={{ flexGrow: Number(r.lamports), background: flowFill(String(r.goes_to), String(r.paid)), borderColor: flowColor(String(r.goes_to)) }}
+                  title={`${r.part}: ${fmt(Number(r.lamports))} ${unit}`}
+                />
+              ))}
+            </div>
+            <ul className="oa-flow__parts">
+              {fees.map((r) => (
+                <li key={String(r.part)}>
+                  <i className="oa-flow__swatch" style={{ background: flowFill(String(r.goes_to), String(r.paid)), borderColor: flowColor(String(r.goes_to)) }} />
+                  <span className="oa-flow__what">
+                    {r.part}
+                    {r.part !== r.goes_to && ` → ${r.goes_to}`}
+                  </span>
+                  <code>{r.column}</code>
+                  <b>{fmt(Number(r.lamports))}</b>
+                  <span className="oa-flow__when">{r.paid}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// The pools one multi_hop_swap passes, drawn from the route example's rows
+// (hop, pool, pays_token, pays, gets_token, gets, fees_pct, check)
+// ---------------------------------------------------------------------------
+
+const tokenName = (t: unknown) => (String(t) === 'SOL' ? 'SOL' : shortAddr(String(t)));
+const amount = (v: unknown) => Number(v).toLocaleString('en-US', { maximumFractionDigits: 4 });
+
+export function RouteDiagram({ data }: { data: Row[] }) {
+  const hops = [...data].sort((a, b) => Number(a.hop) - Number(b.hop));
+  if (hops.length === 0) return null;
+  return (
+    <ol className="oa-pipe oa-route" style={{ ['--oa-c' as string]: '#2a78d6' }}>
+      <li className="oa-pipe__node">
+        <code>
+          {amount(hops[0].pays)} {tokenName(hops[0].pays_token)}
+        </code>
+        <span>the trader pays</span>
+      </li>
+      {hops.map((h, i) => (
+        <li className="oa-pipe__node" key={String(h.hop)}>
+          <div className="oa-pipe__edge">
+            <b>hop {String(h.hop)}</b>
+            <span>
+              pool {shortAddr(String(h.pool))} · fees {Number(h.fees_pct).toFixed(2)}%
+            </span>
+          </div>
+          <code>
+            {amount(h.gets)} {tokenName(h.gets_token)}
+          </code>
+          <span>{i === hops.length - 1 ? 'the trader gets' : `✓ all of it pays hop ${Number(h.hop) + 1}, never in the wallet`}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}

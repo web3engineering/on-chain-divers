@@ -1,0 +1,140 @@
+{
+ "example": "examples/education/pump_fees/pumpswap_onchain_check.py",
+ "sha256": "713b278942ed99da00e49ddd89f913e493e711e2f20684c4f3c6a1ae56d6eb7c",
+ "ran_at": "2026-12-26 18:43 UTC",
+ "columns": [
+  "trade",
+  "check",
+  "on_chain",
+  "from_our_columns",
+  "match"
+ ],
+ "rows": [
+  [
+   "1. v1 buy",
+   "pool quote vault",
+   983121721,
+   983121721,
+   "ok"
+  ],
+  [
+   "1. v1 buy",
+   "pool base vault",
+   -1246195353596,
+   -1246195353596,
+   "ok"
+  ],
+  [
+   "1. v1 buy",
+   "paid out in the trade",
+   9811595,
+   9811595,
+   "ok"
+  ],
+  [
+   "2. v2 buy",
+   "pool quote vault",
+   1019939718,
+   1019939718,
+   "ok"
+  ],
+  [
+   "2. v2 buy",
+   "pool base vault",
+   -1875922189065,
+   -1875922189065,
+   "ok"
+  ],
+  [
+   "2. v2 buy",
+   "paid out in the trade",
+   252024,
+   252024,
+   "ok"
+  ],
+  [
+   "3. cashback sell",
+   "pool quote vault",
+   -1329652273,
+   -1329652273,
+   "ok"
+  ],
+  [
+   "3. cashback sell",
+   "pool base vault",
+   2167419452686,
+   2167419452686,
+   "ok"
+  ],
+  [
+   "3. cashback sell",
+   "paid out in the trade",
+   13323170,
+   13323170,
+   "ok"
+  ],
+  [
+   "4. Holder Rewards buy",
+   "pool quote vault",
+   929770143,
+   929770143,
+   "ok"
+  ],
+  [
+   "4. Holder Rewards buy",
+   "pool base vault",
+   -358919012083,
+   -358919012083,
+   "ok"
+  ],
+  [
+   "4. Holder Rewards buy",
+   "paid out in the trade",
+   229857,
+   229857,
+   "ok"
+  ],
+  [
+   "5. multi-hop, hop 1",
+   "pool quote vault",
+   207848051,
+   207848051,
+   "ok"
+  ],
+  [
+   "5. multi-hop, hop 1",
+   "pool base vault",
+   -28891190037,
+   -28891190037,
+   "ok"
+  ],
+  [
+   "5. multi-hop, hop 1",
+   "paid out in the trade",
+   51949,
+   51949,
+   "ok"
+  ],
+  [
+   "5. multi-hop, hop 2",
+   "pool quote vault",
+   28891190037,
+   28891190037,
+   "ok"
+  ],
+  [
+   "5. multi-hop, hop 2",
+   "pool base vault",
+   -1416670189537,
+   -1416670189537,
+   "ok"
+  ],
+  [
+   "5. multi-hop, hop 2",
+   "paid out in the trade",
+   0,
+   0,
+   "ok"
+  ]
+ ]
+}

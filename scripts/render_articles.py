@@ -28,7 +28,7 @@ Options, separated by `|`:
     table=no      with a figure view: draw only the figure, without the table of rows.
     db=hl         run a SQL example on the Hyperliquid L4 database (ocd.hl_query).
     db=ink        run a SQL example on the EVM indexer (ocd.evm_query); addresses link to the Ink explorer.
-    view=NAME     table (default), heatmap, pipe, cross, auctions or lines (a figure drawn from the rows).
+    view=NAME     table (default), heatmap, pipe, cross, auctions, lines, flow or route (a figure drawn from the rows).
     key=value     passed to the view component (for example x=, y=, value=).
 
 Examples live under examples/education/ or examples/research/. Each result is
@@ -70,7 +70,7 @@ EVM_EXPLORERS = {"ink": "https://explorer.inkonchain.com/address/"}
 PLAIN_INT_COLUMNS = re.compile(r"(^|_)(slot|idx|index|version|hop|bucket)$")
 
 
-VIEWS = {"heatmap": "Heatmap", "pipe": "PipeDiagram", "cross": "CrossDiagram", "auctions": "AuctionTimeline", "lines": "LineChart"}
+VIEWS = {"heatmap": "Heatmap", "pipe": "PipeDiagram", "cross": "CrossDiagram", "auctions": "AuctionTimeline", "lines": "LineChart", "flow": "FeeFlow", "route": "RouteDiagram"}
 
 
 class ExampleError(RuntimeError):
